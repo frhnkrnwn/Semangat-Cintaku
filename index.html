@@ -3,21 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
-  <title>Untuk Kamu</title>
-  <link rel="stylesheet" href="style.css?v=level6" />
+  <title>Semangat, Mi Amor ❤️ — Untuk Shalmaria</title>
+  <meta name="description" content="Sebuah halaman kecil penuh sayang, dari Farhan untuk Shalmaria Lastrima (Mi Amor)." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css?v=bubududu1" />
 </head>
 <!--
   Name: Mohamad Farhan
   Template: Untuk Kamu (supportive message edition)
+  Upgrade: Semangat-Cintaku — tema Bubu Dudu, untuk Shalmaria Lastrima (Mi Amor)
 -->
 <body>
   <div id="starsLayer" aria-hidden="true"></div>
   <div id="particles-js"></div>
+  <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+  <div id="rainLayer" aria-hidden="true"></div>
 
   <audio id="bgMusic" preload="auto"></audio>
 
+  <!-- ================= GERBANG PASSCODE ================= -->
+  <div id="gate" class="gate" role="dialog" aria-label="Gerbang passcode">
+    <div class="gate-card">
+      <div class="gate-bears">
+        <img src="bubu/bubu-pegang.gif" alt="Bubu memegang boneka Yier kecil" class="gate-bear" />
+        <img src="bubu/bubu-pegang2.gif" alt="Yier memegang boneka Bubu kecil" class="gate-bear" />
+      </div>
+      <img id="gateReaction" class="gate-reaction" src="bubu/bubu-khawatir.gif" alt="" hidden />
+      <img id="gateSuccessBear" class="gate-reaction" src="bubu/bubu-halo.gif" alt="" hidden />
+      <h2 class="gate-title">Ada surat buat kamu 💌</h2>
+      <p class="gate-hint">Masukin passcode-nya dulu yaa..<br />Petunjuk: <strong>tanggal spesial kita 💌 (DDMM)</strong></p>
+      <div class="gate-dots" id="gateDots" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <p class="gate-msg" id="gateMsg" aria-live="polite"></p>
+      <div class="gate-pad" id="gatePad">
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <button type="button" data-key="clear" class="pad-fn">Hapus</button>
+        <button type="button" data-key="0">0</button>
+        <button type="button" data-key="back" class="pad-fn">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOP BAR (asli) ================= -->
   <div class="top-bar">
-    <button id="themeToggle" type="button" aria-label="Ganti warna">🎨</button>
+    <div class="top-left">
+      <button id="themeToggle" type="button" aria-label="Ganti warna">🎨</button>
+      <button id="nightToggle" type="button" aria-label="Mode malam">🌙</button>
+    </div>
     <div class="clock-wrap">
       <div id="clockTime">00:00:00</div>
       <div id="clockGreet">Hai</div>
@@ -30,8 +71,12 @@
 
   <!-- Panel ganti warna -->
   <div class="theme-panel" id="themePanel" aria-hidden="true">
-    <p class="theme-panel-title">Pilih warna</p>
+    <p class="theme-panel-title">Pilih warna tema</p>
     <div class="theme-swatches">
+      <button class="swatch" data-theme="krem" style="background:linear-gradient(135deg,#f7ead9,#ffd9a0)" title="Krem Bubu"></button>
+      <button class="swatch" data-theme="pink" style="background:linear-gradient(135deg,#ffd6e7,#ff8fab)" title="Pink Dudu"></button>
+      <button class="swatch" data-theme="cokelat" style="background:linear-gradient(135deg,#e8c39e,#b07d4f)" title="Cokelat Yier"></button>
+      <button class="swatch" data-theme="kuning" style="background:linear-gradient(135deg,#fff3d6,#ffe3a3)" title="Kuning Mentega"></button>
       <button class="swatch" data-theme="sunset" style="background:linear-gradient(135deg,#ff6a88,#a18cd1)"></button>
       <button class="swatch" data-theme="ocean" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"></button>
       <button class="swatch" data-theme="peach" style="background:linear-gradient(135deg,#ffb199,#ff0844)"></button>
@@ -39,27 +84,757 @@
       <button class="swatch" data-theme="mint" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"></button>
       <button class="swatch" data-theme="night" style="background:linear-gradient(135deg,#232946,#6b6f9e)"></button>
     </div>
+    <p class="theme-names">Krem Bubu · Pink Dudu · Cokelat Yier · Kuning Mentega</p>
     <label class="theme-custom-label" for="customColor">Warna sendiri</label>
     <input type="color" id="customColor" value="#ff6a88" />
   </div>
 
-  <section>
-    <div class="card">
-      <p class="eyebrow" id="eyebrowTrigger">Untuk kamu Shalmaria Lastrima, dari aku</p>
-      <h1 id="timeTitle">Hai, Sayang</h1>
-      <p id="timeMessage">Semoga harimu baik-baik aja ya.</p>
+  <main id="mainContent">
 
-      <p class="quote" id="quoteText"></p>
-      <p class="days-counter" id="daysCounter"></p>
-
-      <div class="btn-row">
-        <a href="https://wa.me/6282258934843?text=Makasih%20ya%20udah%20bikin%20ini" class="btn btn-big">Peluk aku dong 🤍</a>
-        <button type="button" id="jarBtn" class="btn btn-ghost">Ambil semangat 💌</button>
+    <!-- ================= PEMBUKA ================= -->
+    <section class="hero">
+      <div id="petalLayer" aria-hidden="true"></div>
+      <div class="card hero-card">
+        <img src="bubu/bubu-love.png" alt="Bubu dan Dudu berpelukan" class="hero-bears" id="heroBears" title="Psst… ketuk kami 7x, ada rahasia" />
+        <h1 class="typewriter-title"><span id="typewriter"></span><span class="caret">|</span></h1>
+        <figure class="special-frame">
+          <img class="frame-bear fb-left" src="bubu/bubu-pegang.gif" alt="" aria-hidden="true" />
+          <img class="frame-bear fb-right" src="bubu/bubu-pegang2.gif" alt="" aria-hidden="true" />
+          <span class="frame-badge">🤎 foto pertama 🤎</span>
+          <img id="heroPhoto" src="foto/foto-awal.jpg" alt="Foto pertama Shalmaria pas awal kenal — candid memakai kaos Wingstop" />
+          <figcaption><strong>Awal cerita kita 🤎</strong><br />Foto pertama pas kita baru kenal — dari momen sekecil ini, semuanya mulai.</figcaption>
+        </figure>
+        <p class="hero-sub">Halaman kecil ini aku buat khusus buat kamu. Isinya perjalanan mini — ada game, ada surat, ada foto-foto kamu. Pelan-pelan aja nikmatinnya ya, sayang.</p>
+        <button type="button" id="startMusicBtn" class="btn btn-big">▶ Putar Musik Buat Kamu 🎵</button>
+        <div class="player" id="player">
+          <div class="player-info">
+            <span id="trackTitle">Lagu 1</span>
+            <span id="trackState">berhenti</span>
+          </div>
+          <div class="player-progress" id="progressWrap" role="progressbar" aria-label="Progres lagu">
+            <div class="player-progress-fill" id="progressFill"></div>
+          </div>
+          <div class="player-btns">
+            <button type="button" id="playerPrev" aria-label="Lagu sebelumnya">⏮</button>
+            <button type="button" id="playerToggle" aria-label="Putar / jeda">▶</button>
+            <button type="button" id="playerNext" aria-label="Lagu berikutnya">⏭</button>
+            <button type="button" id="playerShuffle" aria-label="Acak urutan lagu">🔀</button>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- Strip film berjalan -->
+    <div class="film-marquee" aria-hidden="true"><div class="film-track" id="filmTrack"></div></div>
+
+    <!-- ================= KARTU SAPAAN (asli) ================= -->
+    <section>
+      <div class="card">
+        <p class="eyebrow" id="eyebrowTrigger">Untuk kamu Shalmaria Lastrima, dari aku</p>
+        <h1 id="timeTitle">Hai, Sayang</h1>
+        <p id="timeMessage">Semoga harimu baik-baik aja ya.</p>
+
+        <p class="quote" id="quoteText"></p>
+        <p class="days-counter" id="daysCounter"></p>
+        <p class="countdown" id="annivCountdown"></p>
+        <img src="bubu/bubu-santai.gif" alt="" class="card-bear" loading="lazy" />
+
+        <div class="btn-row">
+          <a href="https://wa.me/6282258934843?text=Makasih%20ya%20udah%20bikin%20ini" class="btn btn-big">Peluk aku dong 🤍</a>
+          <button type="button" id="jarBtn" class="btn btn-ghost">Ambil semangat 💌</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KUTIPAN HARI INI ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/bubu-pocky.gif" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Kutipan Buat Kamu Hari Ini</h2>
+          <img src="bubu/bubu-pocky.gif" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="daily-quote" id="dailyQuote"></p>
+        <p class="daily-note">Ganti tiap hari — kayak sayangku, selalu ada yang baru buat kamu.</p>
+      </div>
+    </section>
+
+    <!-- ================= GAME 1: RANGKAI BUKET ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/bubu-makan.gif" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Game 1: Rangkai Buket 💐</h2>
+          <img src="bubu/bubu-makan.gif" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Seret (atau ketuk) 6 benda ini ke keranjang buat ngerangkai buket spesial. Bubu &amp; Dudu yang bakal nganterin ke kamu!</p>
+        <div class="bouquet-items" id="bouquetItems">
+          <button type="button" class="b-item" data-item="🌸">🌸</button>
+          <button type="button" class="b-item" data-item="🌹">🌹</button>
+          <button type="button" class="b-item" data-item="🎁">🎁</button>
+          <button type="button" class="b-item" data-item="🍫">🍫</button>
+          <button type="button" class="b-item" data-item="🧸">🧸</button>
+          <button type="button" class="b-item" data-item="💌">💌</button>
+        </div>
+        <div class="basket" id="basket" aria-label="Keranjang buket">
+          <div class="basket-items" id="basketItems"></div>
+          <div class="basket-base">🧺</div>
+          <p class="basket-count" id="basketCount">0 / 6</p>
+        </div>
+        <div class="bouquet-done" id="bouquetDone" hidden>
+          <img src="bubu/bubu-mawar.gif" alt="Yier membawa mawar bertuliskan I LOVE YOU" class="done-bear" loading="lazy" />
+          <img src="bubu/bubu-cium.gif" alt="Bubu mencium Dudu" class="done-bear" loading="lazy" />
+          <p class="done-text">Buketnya jadi buat kamu, Mi Amor 💐❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAME 2: CARI SURAT ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/bubu-intip.gif" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Game 2: Cari Surat Tersembunyi 🔎</h2>
+          <img src="bubu/bubu-intip.gif" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Ada satu amplop surat 💌 dan satu foto kecil kamu yang disembunyiin di antara stiker Bubu Dudu ini. Temuin amplopnya buat buka suratnya ya!</p>
+        <p class="hunt-hint" id="huntHint">Ketuk stikernya satu-satu…</p>
+        <div class="hunt-grid" id="huntGrid"></div>
+        <p class="hunt-found" id="huntFound" hidden>📸 Kamu nemuin foto kecilmu juga! Bonus gemas.</p>
+      </div>
+    </section>
+
+    <!-- ================= SURAT ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/bubu-dekat.gif" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Surat Untuk Kamu</h2>
+          <img src="bubu/bubu-dekat.gif" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka amplop surat">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">💌</div>
+          <p class="envelope-label">Ketuk amplopnya buat buka</p>
+        </div>
+        <article class="letter" id="letter" hidden>
+          <h3 class="letter-title">Untuk Mi Amor-ku, Shalmaria Lastrima</h3>
+          <p>Sayang, makasih ya udah berjuang sejauh ini. Aku lihat sendiri capeknya kamu, begadangnya, air matanya — dan lihat sekarang, kamu berhasil sampai di garis ini. Sidangmu, gelarmu, semua itu bukti kamu sekuat itu.</p>
+          <p>Kalau suatu hari kamu capek lagi, ingat: kamu nggak pernah jalan sendirian. Ada aku, selalu, di setiap langkahmu. Semangat terus ya, cintaku. Perjalanan kita masih panjang, dan aku mau ada di semua babnya.</p>
+          <p class="letter-sign">— Dari yang paling sayang kamu,<br /><strong>Farhan ❤️</strong></p>
+          <img src="bubu/bubu-peluk2.webp" alt="Bubu dan Dudu berpelukan" class="letter-bear" loading="lazy" />
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= GALERI ================= -->
+    <section>
+      <div class="card card-wide">
+        <div class="section-head">
+          <img src="bubu/bubu-nonton.gif" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Galeri Mi Amor 📸</h2>
+          <img src="bubu/bubu-nonton.gif" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Koleksi foto favoritku dari kamu — dibuka sama foto awal kenal kita, ditutup sama foto-foto kita berdua. Ketuk buat lihat lebih besar.</p>
+        <div class="slideshow" id="slideshow">
+          <img id="slideImg" src="foto/foto-awal.jpg" alt="Slideshow foto Shalmaria" loading="lazy" />
+          <p class="slide-caption" id="slideCaption"></p>
+          <div class="slide-btns">
+            <button type="button" id="slideToggle" class="btn btn-ghost">⏸ Jeda Slideshow</button>
+          </div>
+        </div>
+        <div class="gallery-filters" id="galleryFilters">
+          <button type="button" data-filter="semua" class="gf-btn active">Semua</button>
+          <button type="button" data-filter="sidang" class="gf-btn">Sidang 🎓</button>
+          <button type="button" data-filter="jalan" class="gf-btn">Jalan-jalan</button>
+          <button type="button" data-filter="kerja" class="gf-btn">Kerja</button>
+          <button type="button" data-filter="kucing" class="gf-btn">Anak Bulu 🐱</button>
+          <button type="button" data-filter="berdua" class="gf-btn">Berdua 🤎</button>
+          <button type="button" data-filter="favorit" class="gf-btn">Favoritku ❤️</button>
+          <button type="button" id="galleryShuffle" class="gf-btn">🔀 Acak Galeri</button>
+        </div>
+        <div class="fotd-card">
+          <p class="gen-label">📸 Foto Hari Ini (dipilih tanggal buat kamu):</p>
+          <img id="fotdImg" src="foto/foto11.jpg" alt="Foto hari ini" loading="lazy" />
+          <p class="slide-caption" id="fotdCaption"></p>
+        </div>
+        <div class="ba-wrap" id="baWrap">
+          <p class="gen-label">Geser: sebelum ↔ sesudah dipoles ✨</p>
+          <div class="ba-stage">
+            <img class="ba-after" src="foto/foto112.jpg" alt="Foto sesudah dipoles" loading="lazy" />
+            <img class="ba-before" id="baBefore" src="foto/foto112.jpg" alt="Foto sebelum dipoles" loading="lazy" />
+            <input type="range" id="baRange" min="0" max="100" value="50" class="ba-range" aria-label="Geser perbandingan foto" />
+          </div>
+        </div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- ================= GENERATOR SEMANGAT ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/bubu-main.gif" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Mesin Penyemangat</h2>
+          <img src="bubu/bubu-main.gif" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <div class="gen-box">
+          <p class="gen-label">Lagi butuh dorongan?</p>
+          <img id="semangatBear" class="gen-bear" src="bubu/bubu-tenang.gif" alt="Yier menenangkan Bubu" hidden loading="lazy" />
+          <p class="gen-text" id="semangatText">Tekan tombolnya, biar aku yang nyemangatin kamu.</p>
+          <button type="button" id="semangatBtn" class="btn">Butuh Semangat? 💪❤️</button>
+        </div>
+        <div class="gen-box">
+          <p class="gen-label">Penasaran kenapa aku sayang kamu?</p>
+          <img id="alasanBear" class="gen-bear" src="bubu/bubu-gambar.gif" alt="Yier menggambar Bubu" hidden loading="lazy" />
+          <p class="gen-text" id="alasanText">Alasannya banyak banget. Coba tekan.</p>
+          <button type="button" id="alasanBtn" class="btn">Kenapa aku sayang kamu? 🥰</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PELUK VIRTUAL ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/bubu-peluk.gif" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Peluk Virtual 🤗</h2>
+          <img src="bubu/bubu-peluk.gif" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Jarak boleh jauh, pelukan nggak boleh putus. Tekan tombolnya, pelukannya langsung meluncur!</p>
+        <div class="hug-stage" id="hugStage">
+          <span class="hug-heart" id="hugHeart" hidden>❤️</span>
+          <img id="hugGif" src="bubu/bubu-peluk.gif" alt="Bubu memeluk Dudu" class="hug-gif" hidden loading="lazy" />
+        </div>
+        <button type="button" id="hugBtn" class="btn btn-big">Kirim Peluk 🤗</button>
+        <p class="hug-count" id="hugCount"></p>
+      </div>
+    </section>
+
+    <!-- ================= MODE PERAYAAN ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/bubu-boba.gif" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Mode Perayaan 🎉</h2>
+          <img src="bubu/bubu-boba.gif" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Buat ngerayain kamu — lulusan kesayanganku. Satu tombol, semua meledak!</p>
+        <img id="danceBear" alt="Bubu menari gembira" class="dance-bear" hidden />
+        <button type="button" id="celebrateBtn" class="btn btn-big">Rayakan! 🎆</button>
+      </div>
+    </section>
+
+    <!-- ================= BANNER MODE MALAM ================= -->
+    <section id="nightBanner" hidden>
+      <div class="card">
+        <h2 class="section-title">Selamat Malam, Mi Amor 🌙</h2>
+        <p class="section-desc">Udah malam… Bubu &amp; Dudu aja udah ngantuk. Kamu juga istirahat ya, mimpi indah — semoga mimpinya ada akunya.</p>
+        <img src="bubu/bubu-tidur.gif" alt="Bubu dan Dudu tidur bareng" class="done-bear" loading="lazy" />
+        <img src="bubu/bubu-malam.gif" alt="" class="done-bear" loading="lazy" />
+        <p class="daily-quote">“Tidur yang nyenyak ya, sayang. Besok aku sayang kamu lagi, lebih banyak dari hari ini.”</p>
+      </div>
+    </section>
+
+    <div class="mini-deco-row" aria-hidden="true">
+      <img src="bubu/mini/mini-peluk.png" alt="" loading="lazy" />
+      <img src="bubu/mini/mini-circle.png" alt="" loading="lazy" />
+      <img src="bubu/mini/mini-mawar.png" alt="" loading="lazy" />
     </div>
-  </section>
+
+    <!-- ================= KARTU GOSOK ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/mini/mini-halo.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Kartu Gosok Kejutan 🎫</h2>
+          <img src="bubu/mini/mini-halo.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Gosok kartunya pakai jarimu… ada foto + pesan rahasia di baliknya!</p>
+        <div class="scratch-wrap" id="scratchWrap">
+          <img src="foto/foto62.jpg" alt="Foto kejutan Shalmaria" class="scratch-under" />
+          <p class="scratch-msg">Buat pipi merona favoritku: kamu nggak perlu jadi siapa-siapa lagi buat bikin aku jatuh cinta tiap hari. 💗</p>
+          <canvas id="scratchCanvas" width="320" height="380"></canvas>
+        </div>
+        <p class="hunt-hint" id="scratchHint">Gosok terus sampai kebuka…</p>
+      </div>
+    </section>
+
+    <!-- ================= BALON PUJIAN ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/mini/mini-cium.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Balon Pujian 🎈</h2>
+          <img src="bubu/mini/mini-cium.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Pecahin balonnya satu-satu — tiap balon isinya pujian buat kamu!</p>
+        <div class="balloon-row" id="balloonRow"></div>
+        <img id="balloonBear" class="gen-bear" src="bubu/bubu-halo.gif" alt="" hidden loading="lazy" />
+        <p class="gen-text" id="balloonText">Balonnya masih utuh… pecahin dong!</p>
+        <button type="button" id="balloonReset" class="btn btn-ghost">Balon Baru 🎈</button>
+      </div>
+    </section>
+
+    <!-- ================= RODA KENCAN & PUJIAN ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/mini/mini-pocky.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Roda Kencan &amp; Pujian 🎡</h2>
+          <img src="bubu/mini/mini-pocky.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Putar rodanya! Isinya ide kencan kita + pujian — semua hasil putaran WAJIB diterima dengan senyum.</p>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer">▼</div>
+          <canvas id="wheelCanvas" width="300" height="300"></canvas>
+        </div>
+        <button type="button" id="wheelBtn" class="btn btn-big">Putar Rodanya! 🎡</button>
+        <p class="gen-text" id="wheelResult">Hasil putaranmu muncul di sini…</p>
+      </div>
+    </section>
+
+    <!-- ================= KUIS ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/mini/mini-tenang.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Kuis: Seberapa Kenal Kamu Sama Aku? 🧠</h2>
+          <img src="bubu/mini/mini-tenang.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <div id="quizBox">
+          <p class="quiz-prog" id="quizProg">Soal 1 dari 5</p>
+          <p class="quiz-q" id="quizQ"></p>
+          <div class="quiz-opts" id="quizOpts"></div>
+        </div>
+        <div id="quizResult" hidden>
+          <img src="bubu/bubu-love2.gif" alt="" class="done-bear" loading="lazy" />
+          <p class="done-text" id="quizScore"></p>
+          <p class="gen-text" id="quizPrize"></p>
+          <button type="button" id="quizRetry" class="btn btn-ghost">Main Lagi 🔁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PUZZLE FOTO AWAL ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/mini/mini-circle.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Puzzle Foto Pertama Kita 🧩</h2>
+          <img src="bubu/mini/mini-circle.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Geser kepingnya sampai foto awal kenal kita utuh lagi. Ketuk keping di sebelah kotak kosong.</p>
+        <div class="puzzle-grid" id="puzzleGrid"></div>
+        <p class="hunt-hint" id="puzzleMsg"></p>
+        <button type="button" id="puzzleShuffle" class="btn btn-ghost">Acak Lagi 🔀</button>
+      </div>
+    </section>
+
+    <div class="mini-deco-row" aria-hidden="true">
+      <img src="bubu/mini/mini-tidur.png" alt="" loading="lazy" />
+      <img src="bubu/mini/mini-pocky.png" alt="" loading="lazy" />
+      <img src="bubu/mini/mini-sedih.png" alt="" loading="lazy" />
+    </div>
+
+    <!-- ================= TAHAN HATI + METERAN CINTA ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/mini/mini-cium.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Uji Cinta 💓</h2>
+          <img src="bubu/mini/mini-cium.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <div class="gen-box">
+          <p class="gen-label">Tahan hatinya 3 detik, jangan lepas!</p>
+          <button type="button" id="holdHeart" class="hold-heart">❤️</button>
+          <div class="meter"><div class="meter-fill" id="holdFill"></div></div>
+          <div id="holdResult" hidden>
+            <img src="bubu/bubu-cium.gif" alt="Bubu mencium Dudu" class="done-bear" loading="lazy" />
+            <p class="done-text">I LOVE YOU, MI AMOR! 💥❤️</p>
+          </div>
+        </div>
+        <div class="gen-box">
+          <p class="gen-label">Meteran kecocokan: tahan sidik jarimu di sini 👇</p>
+          <button type="button" id="loveBtn" class="love-btn">👆 Tahan buat scan</button>
+          <div class="meter"><div class="meter-fill love" id="loveFill"></div></div>
+          <p class="gen-text" id="loveText">Hasil scan muncul di sini…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TANGKAP BINTANG + CIUMAN ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/mini/mini-halo.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Tangkap Bintang ⭐</h2>
+          <img src="bubu/mini/mini-halo.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Tangkap 10 bintang jatuh di kotak ini — ada permohonan rahasia di ujungnya.</p>
+        <div class="star-area" id="starArea"><p class="star-idle">Tekan mulai, bintangnya berjatuhan…</p></div>
+        <p class="hunt-hint" id="starMsg">Bintang tertangkap: 0 / 10</p>
+        <button type="button" id="starBtn" class="btn">Mulai Tangkap ⭐</button>
+        <div class="gen-box" style="margin-top:1.2rem">
+          <p class="gen-label">Meteran Ciuman Bubu Dudu 😘</p>
+          <div class="kiss-stage">
+            <img id="kissBearL" src="bubu/bubu-pegang.gif" alt="Bubu" loading="lazy" />
+            <span class="kiss-heart" id="kissHeart" hidden>💋</span>
+            <img id="kissBearR" src="bubu/bubu-pegang2.gif" alt="Dudu" loading="lazy" />
+          </div>
+          <button type="button" id="kissBtn" class="btn">Tahan biar mereka makin dekat…</button>
+          <p class="gen-text" id="kissText">Tahan tombolnya, jangan lepas sampai mereka ciuman!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TERMOMETER RINDU ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/mini/mini-sedih.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Termometer Rindu 🌡️</h2>
+          <img src="bubu/mini/mini-sedih.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Geser sejujur-jujurnya: seberapa kangen kamu sama aku sekarang?</p>
+        <img id="rinduBear" class="gen-bear" src="bubu/bubu-santai.gif" alt="" loading="lazy" />
+        <input type="range" id="rinduRange" min="0" max="100" value="30" class="rindu-range" />
+        <p class="gen-text" id="rinduText"></p>
+      </div>
+    </section>
+
+    <!-- ================= IDE KENCAN + KALENDER PINTU ================= -->
+    <section>
+      <div class="card card-wide">
+        <div class="section-head">
+          <img src="bubu/mini/mini-mawar.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Kencan &amp; Pintu Kejutan 🚪</h2>
+          <img src="bubu/mini/mini-mawar.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <div class="gen-box">
+          <p class="gen-label">Kencan kita berikutnya:</p>
+          <p class="gen-text" id="dateText">Tekan tombolnya, biar semesta yang milihin.</p>
+          <button type="button" id="dateBtn" class="btn">Pilih Kencan Buat Kita 🎲</button>
+        </div>
+        <p class="gen-label" style="margin-top:1rem">Kalender 14 Pintu — buka satu-satu, ada yang spesial buat hari ini:</p>
+        <div class="door-grid" id="doorGrid"></div>
+        <img id="doorBear" class="gen-bear" src="" alt="" hidden loading="lazy" />
+        <p class="gen-text" id="doorMsg">Pintu yang bercahaya itu pintu harimu. Buka ya!</p>
+      </div>
+    </section>
+
+    <div class="mini-deco-row" aria-hidden="true">
+      <img src="bubu/mini/mini-tenang.png" alt="" loading="lazy" />
+      <img src="bubu/mini/mini-circle.png" alt="" loading="lazy" />
+      <img src="bubu/mini/mini-cium.png" alt="" loading="lazy" />
+    </div>
+
+    <!-- ================= BOTOL PESAN + BUKU TAMU ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/mini/mini-peluk.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Botol Pesan &amp; Buku Tamu 🍾</h2>
+          <img src="bubu/mini/mini-peluk.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <div class="gen-box">
+          <p class="gen-label">Ada botol hanyut berisi pesan buat kamu:</p>
+          <button type="button" id="bottleBtn" class="bottle-btn">🌊🍾</button>
+          <p class="gen-text" id="bottleMsg">Ketuk botolnya buat buka pesannya…</p>
+        </div>
+        <div class="gen-box">
+          <p class="gen-label">Giliran kamu yang nulis surat buat aku 💌</p>
+          <textarea id="guestText" class="guest-text" rows="4" placeholder="Tulis pesanmu di sini, sayang…"></textarea>
+          <div class="btn-row" style="margin-top:0.8rem">
+            <button type="button" id="guestSave" class="btn">Simpan di Buku Tamu 📖</button>
+            <a id="guestWA" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp Farhan 💬</a>
+          </div>
+          <div id="guestList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERTIFIKAT + PHOTOBOOTH ================= -->
+    <section>
+      <div class="card card-wide">
+        <div class="section-head">
+          <img src="bubu/mini/mini-mawar.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Sertifikat &amp; Photobooth 🏆</h2>
+          <img src="bubu/mini/mini-mawar.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <div class="cert-card" id="certCard">
+          <img src="bubu/mini/mini-circle.png" alt="" class="cert-bear" />
+          <p class="cert-top">SERTIFIKAT PACAR TERBAIK</p>
+          <p class="cert-given">Diberikan dengan sepenuh hati kepada</p>
+          <p class="cert-name">Shalmaria Lastrima</p>
+          <p class="cert-body">atas prestasinya menjadi pacar paling penyayang, paling sabar, dan paling gemas — tanpa masa berlaku, tanpa bisa digantikan.</p>
+          <p class="cert-date" id="certDate"></p>
+          <p class="cert-sign">Farhan ❤️</p>
+        </div>
+        <p class="share-tip">Screenshot sertifikatnya buat dipajang. Kamu resmi, kok. 🏆</p>
+        <div class="booth-wrap">
+          <p class="gen-label">Photobooth Strip — 4 gaya Mi Amor:</p>
+          <div class="booth-strip" id="boothStrip"></div>
+          <button type="button" id="boothBtn" class="btn btn-ghost">Acak Foto Lagi 📸</button>
+          <p class="share-tip">Screenshot strip-nya, kayak habis photobooth beneran di mall!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KAPSUL WAKTU ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/mini/mini-tidur.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Kapsul Waktu ⏳</h2>
+          <img src="bubu/mini/mini-tidur.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <div class="capsule-card" id="capsuleCard">
+          <p class="capsule-seal">🔒 TERSEGEL</p>
+          <p class="capsule-title">Surat dari Farhan, buat dibuka 23 November 2027</p>
+          <p class="capsule-count" id="capsuleCountdown"></p>
+          <p class="capsule-teaser" id="capsuleTeaser" hidden>Ngintip dikit boleh… Isinya mulai dengan: “Kalau kamu baca ini, berarti kita udah 4 tahun — dan aku masih pilih kamu, lagi dan lagi.” Sisanya? Tunggu tanggalnya ya. 🤎</p>
+          <p class="capsule-hint">Psst… tahan kapsulnya lama-lama, siapa tahu bocor dikit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KARTU BAGIKAN ================= -->
+    <section>
+      <div class="card">
+        <div class="section-head">
+          <img src="bubu/bubu-love.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Kartu Buat Kamu</h2>
+          <img src="bubu/bubu-love.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <div class="share-card" id="shareCard">
+          <img class="share-photo" id="sharePhoto" src="foto/foto11.jpg" alt="Foto Shalmaria tersenyum di Jalan Braga" />
+          <p class="share-title">Untuk Mi Amor ❤️</p>
+          <p class="share-from">dari Farhan</p>
+          <p class="share-days" id="shareDays"></p>
+          <img class="share-qr" src="qr-hati.png" alt="QR hati menuju halaman ini" />
+          <p class="share-scan">Pindai QR hatinya buat balik ke sini kapan aja 💌</p>
+          <img src="bubu/bubu-cium2.gif" alt="" class="share-bear" loading="lazy" />
+        </div>
+        <div class="btn-row">
+          <a id="waShare" class="btn" href="#" target="_blank" rel="noopener">Bagikan ke WhatsApp 💬</a>
+          <button type="button" id="sharePhotoToggle" class="btn btn-ghost">Ganti foto kartu 🔁</button>
+        </div>
+        <p class="share-tip">Tips: screenshot kartu di atas buat dipajang di story kamu. 📱</p>
+      </div>
+    </section>
+
+    <!-- ================= DUNIA BUBU DUDU ================= -->
+    <section>
+      <div class="card card-wide">
+        <div class="section-head">
+          <img src="bubu/mini/mini-circle.png" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Dunia Bubu Dudu 🐼🐻</h2>
+          <img src="bubu/mini/mini-circle.png" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Dinding stiker Bubu (si panda putih) &amp; Dudu/Yier 一二 (si beruang cokelat) — kartun favoritmu, aku kumpulin semua di sini. Ketuk stikernya, mereka bereaksi!</p>
+        <div class="sticker-wall" id="stickerWall"></div>
+        <p class="gen-text" id="stickerMsg">Stikernya menunggu disentuh…</p>
+      </div>
+    </section>
+
+    <!-- ================= RUANG BERMAIN ================= -->
+    <section>
+      <div class="card card-wide">
+        <div class="section-head">
+          <img src="bubu/bubu-main.gif" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Ruang Bermain 🎮</h2>
+          <img src="bubu/bubu-main.gif" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">🧠 Memory Match — pasangkan foto-foto kamu!</p>
+          <div class="memory-grid" id="memoryGrid"></div>
+          <p class="hunt-hint" id="memoryMsg">Ketuk kartunya buat membalik.</p>
+          <button type="button" id="memoryReset" class="btn btn-ghost">Main Lagi 🔁</button>
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">🔨 Whack-a-Bear — pukul Bubu yang muncul (pelan-pelan, dia sensitif)!</p>
+          <div class="whack-grid" id="whackGrid"></div>
+          <p class="hunt-hint" id="whackMsg">Skor: 0</p>
+          <button type="button" id="whackBtn" class="btn btn-ghost">Mulai 20 Detik ⏱️</button>
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">💗 Tangkap Hati — kumpulkan 15 hati sebelum waktunya habis!</p>
+          <div class="star-area catch-area" id="catchArea"><p class="star-idle">Hatinya akan berjatuhan di sini…</p></div>
+          <p class="hunt-hint" id="catchMsg">Skor: 0</p>
+          <button type="button" id="catchBtn" class="btn btn-ghost">Mulai Tangkap 💗</button>
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">⭕ Tic-Tac-Toe Hati — kamu ❤️, Bubu 🤎. Menang dapat ciuman virtual!</p>
+          <div class="ttt-grid" id="tttGrid"></div>
+          <p class="hunt-hint" id="tttMsg">Giliran kamu, sayang.</p>
+          <button type="button" id="tttReset" class="btn btn-ghost">Ulang 🔁</button>
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">🔢 Tebak Angka Sayang — aku mikir angka 1–50. Tebak!</p>
+          <div class="guess-row">
+            <input type="number" id="guessInput" min="1" max="50" placeholder="1–50" class="guess-input" />
+            <button type="button" id="guessBtn" class="btn">Tebak!</button>
+          </div>
+          <p class="hunt-hint" id="guessMsg">Kesempatanmu nggak terbatas, kayak sayangku.</p>
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">🔤 Hangman Romantis — tebak kata rahasianya huruf demi huruf.</p>
+          <p class="hang-word" id="hangWord">_ _ _ _</p>
+          <div class="hang-keys" id="hangKeys"></div>
+          <p class="hunt-hint" id="hangMsg">Nyawa: 6 ❤️</p>
+          <button type="button" id="hangReset" class="btn btn-ghost">Kata Baru 🔁</button>
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">🔎 Word Search Cinta — temukan kata SAYANG, MI AMOR disembunyikan… eh, maksudnya kata-kata ini: CINTA, SAYANG, RINDU, PELUK, BUBU.</p>
+          <div class="ws-grid" id="wsGrid"></div>
+          <p class="hunt-hint" id="wsMsg">Ketuk huruf-hurufnya berurutan.</p>
+          <button type="button" id="wsReset" class="btn btn-ghost">Acak Baru 🔁</button>
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">⚡ Secepat Apa Kamu Kangen? — tunggu kotaknya jadi pink, lalu ketuk secepatnya!</p>
+          <button type="button" id="reactBox" class="react-box">Tekan untuk mulai…</button>
+          <p class="hunt-hint" id="reactMsg"></p>
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">🎲 Dadu Kencan — lempar dua dadu penentu nasib kencan kita.</p>
+          <p class="dice-show" id="diceShow">🎲 🎲</p>
+          <button type="button" id="diceBtn" class="btn">Lempar Dadu 🎲</button>
+          <p class="gen-text" id="diceResult">Hasilnya menentukan kencan kita berikutnya…</p>
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">🕹️ Mesin Capit Mini — capit hadiah buat kamu!</p>
+          <div class="claw-stage" id="clawStage">🧸 🎁 🍫 💌 🌹 🧋</div>
+          <button type="button" id="clawBtn" class="btn">Capit! 🕹️</button>
+          <p class="gen-text" id="clawMsg">Sekali capit, satu kejutan. Mesin ini selalu kasian sama kamu, jadi sering menang.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PABRIK KATA-KATA ================= -->
+    <section>
+      <div class="card card-wide">
+        <div class="section-head">
+          <img src="bubu/bubu-pocky.gif" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Pabrik Kata-Kata 💬</h2>
+          <img src="bubu/bubu-pocky.gif" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Semua kalimat di pabrik ini ditulis khusus buat kamu — nggak ada yang diulang dua kali berturut-turut, janji.</p>
+        <div class="word-grid">
+          <div class="gen-box"><p class="gen-label">Mesin Pujian 🌟</p><p class="gen-text" id="compText">…</p><button type="button" id="compBtn" class="btn">Puji Aku!</button></div>
+          <div class="gen-box"><p class="gen-label">Generator Nama Panggilan 🐣</p><p class="gen-text" id="nickText">…</p><button type="button" id="nickBtn" class="btn">Nama Baru!</button></div>
+          <div class="gen-box"><p class="gen-label">Pantun Buat Kamu 🎋</p><p class="gen-text" id="pantunText">…</p><button type="button" id="pantunBtn" class="btn">Pantun Lagi!</button></div>
+          <div class="gen-box"><p class="gen-label">Gombalan Hari Ini 😏</p><p class="gen-text" id="pickupText">…</p><button type="button" id="pickupBtn" class="btn">Gombalin!</button></div>
+          <div class="gen-box"><p class="gen-label">Afirmasi Pagi ☀️</p><p class="gen-text" id="affText">…</p><button type="button" id="affBtn" class="btn">Afirmasi!</button></div>
+          <div class="gen-box"><p class="gen-label">Fortune Cookie Cinta 🥠</p><p class="gen-text" id="fortuneText">…</p><button type="button" id="fortuneBtn" class="btn">Buka Cookie!</button></div>
+          <div class="gen-box"><p class="gen-label">Janji Hari Ini 🤙</p><p class="gen-text" id="promiseDayText">…</p><button type="button" id="promiseDayBtn" class="btn">Janji Apa?</button></div>
+          <div class="gen-box"><p class="gen-label">Kartu Obrolan 🃏</p><p class="gen-text" id="convText">…</p><button type="button" id="convBtn" class="btn">Ambil Kartu!</button></div>
+          <div class="gen-box"><p class="gen-label">Foto Acak + Kata 📷</p><img id="randPhotoImg" class="rand-photo" src="" alt="" hidden loading="lazy" /><p class="gen-text" id="randPhotoText">…</p><button type="button" id="randPhotoBtn" class="btn">Acak Foto!</button></div>
+          <div class="gen-box"><p class="gen-label">GIF Acak + Pesan 🎞️</p><img id="randGifImg" class="rand-photo" src="" alt="" hidden loading="lazy" /><p class="gen-text" id="randGifText">…</p><button type="button" id="randGifBtn" class="btn">Acak GIF!</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JELAJAH & KENANGAN ================= -->
+    <section>
+      <div class="card card-wide">
+        <div class="section-head">
+          <img src="bubu/bubu-kamar.gif" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Jelajah &amp; Kenangan 🗺️</h2>
+          <img src="bubu/bubu-kamar.gif" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="gen-text" id="mensiText"></p>
+        <p class="gen-text" id="exploreText"></p>
+        <div class="meter"><div class="meter-fill" id="exploreFill"></div></div>
+        <div class="badge-row" id="badgeRow"></div>
+
+        <div class="timeline">
+          <p class="gen-label">📖 Garis Waktu Kita</p>
+          <div class="tl-item"><span class="tl-dot">🤎</span><div><strong>Awal kenal — di Wingstop</strong><br />Foto pertama kita diambil di masa ini. Aku lihat kamu, dan entah kenapa langsung tahu: ini orangnya.</div></div>
+          <div class="tl-item"><span class="tl-dot">💌</span><div><strong>23 November 2023 — kita jadian</strong><br />Tanggal yang sekarang jadi passcode halaman ini. Hari pertama dari cerita favoritku.</div></div>
+          <div class="tl-item"><span class="tl-dot">🐱</span><div><strong>Keluarga kecil bertambah</strong><br />Anak bulu bermata biru-amber masuk ke hidup kita — dan langsung jadi bos kecil di rumah.</div></div>
+          <div class="tl-item"><span class="tl-dot">🎓</span><div><strong>Sidang &amp; gelar S.Psi</strong><br />Kamu berjuang, begadang, nangis — lalu lulus. Aku bangga setengah mati.</div></div>
+          <div class="tl-item"><span class="tl-dot">✨</span><div><strong>Hari ini</strong><br />Kamu lagi baca halaman ini. Bab kita masih ditulis, dan aku nggak sabar sama halaman berikutnya.</div></div>
+        </div>
+
+        <div class="accordion">
+          <p class="gen-label">💛 Hal-hal kecil tentang kamu (yang aku hafal di luar kepala)</p>
+          <details><summary>Senyum scrunch-mu</summary><p>Senyum yang muncul pas kamu lagi senang banget atau lagi nahan ketawa. Itu kelemahanku nomor satu.</p></details>
+          <details><summary>Ketawa meremmu</summary><p>Kalau udah ketawa sampai merem, berarti hariku berhasil. Misi harian: bikin itu terjadi.</p></details>
+          <details><summary>Versi ngantukmu</summary><p>Foto tidurmu adalah foto paling damai di galeri ini. Dunia boleh ribut, kamu tetap pulas.</p></details>
+          <details><summary>Versi pejuangmu</summary><p>Yang begadang buat skripsi, yang tetap masuk shift, yang nggak pernah benar-benar nyerah. Aku jatuh cinta ke semua versimu, tapi yang ini bikin aku paling hormat.</p></details>
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">✅ Bucket List Kencan Kita (centang yang udah kejadian — tersimpan otomatis)</p>
+          <div class="bucket-list" id="bucketList"></div>
+        </div>
+
+        <div class="gen-box">
+          <p class="gen-label">📜 Surat, dibaca kata per kata…</p>
+          <p class="gen-text" id="slowLetterText">Tekan tombolnya, surat mini ini kebuka pelan-pelan.</p>
+          <button type="button" id="slowLetterBtn" class="btn">Baca Pelan-pelan 💌</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Player mini lengket -->
+    <div class="sticky-player" id="stickyPlayer" hidden>
+      <button type="button" id="stickyToggle">♪</button>
+      <span id="stickyTitle">Lagu 1</span>
+      <button type="button" id="stickyNext">⏭</button>
+    </div>
+
+    <button type="button" id="topBtn" class="top-btn" aria-label="Kembali ke atas">🐻</button>
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-fill" id="scrollProgressFill"></div></div>
+
+    <footer class="site-footer">
+      <img src="bubu/bubu-tidur.gif" alt="" class="footer-bear" loading="lazy" />
+      <img src="bubu/bubu-malam.gif" alt="" class="footer-bear" loading="lazy" />
+      <img src="bubu/bubu-tidur2.gif" alt="" class="footer-bear" loading="lazy" />
+      <p>Dibuat dengan ❤️ oleh Farhan untuk Shalmaria Lastrima (Mi Amor)</p>
+      <div class="wa-btns">
+        <a class="btn btn-wa" href="https://wa.me/6282258934843?text=Aku%20kangen%20banget%20sama%20kamu%20%F0%9F%A5%BA%E2%9D%A4%EF%B8%8F" target="_blank" rel="noopener">🚨 Tombol Panik Rindu</a>
+        <a class="btn btn-wa" href="https://wa.me/6282258934843?text=Peluk%20sekarang%20juga%20dong%20%F0%9F%A4%97" target="_blank" rel="noopener">🤗 Peluk Sekarang</a>
+      </div>
+      <p class="gen-text" id="visitCount"></p>
+      <div class="util-row">
+        <button type="button" id="fontToggle" class="chip">🔠 Ukuran Huruf</button>
+        <button type="button" id="motionToggle" class="chip">🎞️ Kurangi Gerakan</button>
+        <button type="button" id="petalToggle" class="chip">🌸 Hujan Kelopak: ON</button>
+        <button type="button" id="rainModeBtn" class="chip">🌧️ Mode Hujan</button>
+        <button type="button" id="snowModeBtn" class="chip">❄️ Salju Hati</button>
+        <button type="button" id="shotModeBtn" class="chip">📸 Mode Screenshot</button>
+      </div>
+      <div class="homescreen-hint">📲 Tips: buka menu browser → "Tambahkan ke Layar Utama" biar halaman ini jadi aplikasi kecil di HP kamu.</div>
+      <p class="footer-sub">Bubu 🐼 &amp; Dudu (Yier 一二) 🐻 ikut nemenin di setiap sudut halaman ini.</p>
+    </footer>
+  </main>
 
   <div class="jar-toast" id="jarToast" aria-live="polite"></div>
+
+  <!-- Lightbox galeri -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup">✕</button>
+    <button type="button" class="lightbox-nav" id="lightboxPrev" aria-label="Foto sebelumnya">‹</button>
+    <figure class="lightbox-fig">
+      <img id="lightboxImg" src="" alt="Foto Shalmaria ukuran besar" />
+      <figcaption id="lightboxCaption"></figcaption>
+      <a id="lightboxDownload" class="btn" href="#" download style="margin-top:10px;min-width:0;padding:9px 20px;font-size:13px">⬇ Simpan Foto Ini</a>
+      <button type="button" id="lightboxFav" class="btn btn-ghost" style="margin-top:10px;min-width:0;padding:9px 20px;font-size:13px">🤍 Jadikan Favorit</button>
+    </figure>
+    <button type="button" class="lightbox-nav" id="lightboxNext" aria-label="Foto berikutnya">›</button>
+  </div>
 
   <!-- Pesan rahasia: muncul kalau baris "Untuk kamu..." di atas diketuk 5x -->
   <div class="secret-overlay" id="secretOverlay" aria-hidden="true">
@@ -70,7 +845,27 @@
     </div>
   </div>
 
+  <!-- Modal janji-janji Farhan (easter egg: ketuk Bubu Dudu di hero 7x) -->
+  <div class="secret-overlay" id="promiseOverlay" aria-hidden="true">
+    <div class="secret-box">
+      <p class="secret-label">Arsip Rahasia 🤎</p>
+      <h3 class="letter-title">Janji-janji Farhan</h3>
+      <ul class="promise-list">
+        <li>Aku janji selalu dengerin ceritamu sampai habis, bahkan yang menurutmu nggak penting.</li>
+        <li>Aku janji nemenin kamu di hari berat, bukan cuma di hari senang.</li>
+        <li>Aku janji nggak akan bosan bilang aku bangga sama kamu.</li>
+        <li>Aku janji menjaga anak bulu kita bareng-bareng, kayak keluarga kecil beneran.</li>
+        <li>Aku janji, setiap 23 November, kita rayakan — sekecil apa pun caranya.</li>
+        <li>Dan aku janji: pilihanku tetap kamu. Kemarin, hari ini, dan di semua bab berikutnya.</li>
+      </ul>
+      <button type="button" id="promiseClose" class="btn btn-ghost">Tutup</button>
+    </div>
+  </div>
+
+  <div class="talk-bubble" id="talkBubble" aria-live="polite"></div>
+  <div id="fireflyLayer" aria-hidden="true"></div>
+
   <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-  <script src="script.js?v=level6"></script>
+  <script src="script.js?v=bubududu1"></script>
 </body>
 </html>
