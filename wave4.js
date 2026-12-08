@@ -1474,7 +1474,7 @@
       safe("kalender", gameKalender);
     }
     safe("gentrack", initGenTrack);
-    window.W4 = { state: S, addPoints: addPoints, save: save, version: "wave4" };
+    window.W4 = { state: S, addPoints: addPoints, save: save, version: "wave4", features: FEATURES, gamePlayed: gamePlayed, addInbox: addInbox };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
