@@ -1219,7 +1219,7 @@
     gBtn(c, "Mulai Cerita ▶", function () { gamePlayed("cerita"); show("start"); });
   }
 
-  const BINGO_ITEMS = ["Dapat chat pagi dari Farhan", "Dipeluk (asli/virtual)", "Makan enak hari ini", "Ketawa gara-gara Farhan", "Dibilang cantik", "Foto selfie bagus", "Dengerin lagu kita", "Bobok nyenyak", "Dikasih semangat", "Ngobrol sama anak bulu", "Jalan-jalan berdua", "Dibeliin jajan", "Nonton bareng", "Dapet kabar baik", "Video call-an", "Didoain Farhan", "Masak/mam bareng", "Denger kata tanen", "Senyum-senyum sendiri", "Ditemenin pas capek", "Dapet kejutan kecil", "Buktiin bisa sesuatu", "Istirahat cukup", "Dibilang Bebi", "Hari tanpa drama"];
+  const BINGO_ITEMS = ["Dapat chat pagi dari Farhan", "Dipeluk (asli/virtual)", "Makan enak hari ini", "Ketawa gara-gara Farhan", "Dibilang cantik", "Foto selfie bagus", "Dengerin lagu kita", "Bobok nyenyak", "Dikasih semangat", "Ngobrol sama anak bulu", "Jalan-jalan berdua", "Dibeliin jajan", "Nonton bareng", "Dapet kabar baik", "Video call-an", "Dapet surat dari Farhan", "Masak/mam bareng", "Denger kata tanen", "Senyum-senyum sendiri", "Ditemenin pas capek", "Dapet kejutan kecil", "Buktiin bisa sesuatu", "Istirahat cukup", "Dibilang Bebi", "Hari tanpa drama"];
   function gameBingo() {
     const c = gCard("🎱 Bingo Cinta", "Tandai momen manis yang beneran kejadian. Satu garis lurus = +20 poin. Kartu ini kesimpan, lanjutin kapan aja.");
     const grid = el("div", "w4-bingo");

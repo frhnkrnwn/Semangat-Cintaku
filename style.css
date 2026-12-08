@@ -34,7 +34,8 @@
 
 html, body {
   height: 100%;
-  overflow-x: hidden;
+  /* clip, bukan hidden: hidden mengubah body jadi wadah scroll sendiri dan mematikan window.scrollY */
+  overflow-x: clip;
 }
 
 body {
@@ -167,6 +168,9 @@ h1, h2, h3, .gate-title, .section-title, .letter-title, .share-title {
   100% { opacity: 0; transform: translate(-50%, -160%) scale(0.4); }
 }
 
+/* ===== Jaring pengaman: atribut hidden selalu menang atas display bawaan class ===== */
+[hidden] { display: none !important; }
+
 /* ===== Top bar ===== */
 .top-bar {
   position: fixed;
@@ -177,9 +181,14 @@ h1, h2, h3, .gate-title, .section-title, .letter-title, .share-title {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 14px 14px 0;
-  pointer-events: none;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, var(--card), var(--c1));
+  border-bottom: 2.5px solid var(--border-soft);
+  box-shadow: 0 4px 14px rgba(138, 90, 51, 0.12);
 }
+
+/* Konten tidak boleh tertutup top bar saat digulir ke sebuah section */
+section { scroll-margin-top: 86px; }
 
 .top-bar button { pointer-events: auto; }
 
@@ -308,7 +317,7 @@ h1, h2, h3, .gate-title, .section-title, .letter-title, .share-title {
 }
 
 /* ===== Tata letak seksi & kartu stiker ===== */
-main { position: relative; z-index: 2; }
+main { position: relative; z-index: 2; padding-bottom: 120px; }
 
 section {
   position: relative;
@@ -777,30 +786,39 @@ section.hero {
 .envelope {
   cursor: pointer;
   margin: 0.6rem auto 0;
-  max-width: 260px;
+  max-width: 280px;
+  position: relative;
   transition: transform 0.2s ease;
 }
 
-.envelope:hover { transform: scale(1.04) rotate(-1deg); }
+.envelope:hover { transform: scale(1.03) rotate(-1deg); }
+.envelope.found { animation: pulseNote 0.8s ease 3; }
 
 .envelope-body {
+  position: relative;
   font-size: 5.2rem;
   line-height: 1.1;
   background: linear-gradient(180deg, #fff, var(--pink));
   border: 3px solid var(--accent);
   border-radius: 18px;
-  padding: 14px 0 8px;
+  padding: 34px 0 10px;
   box-shadow: 0 8px 0 rgba(176, 125, 79, 0.25);
+  overflow: hidden;
 }
 
+/* Tutup amplop: menyatu dengan badan amplop, warna pink lembut tetap di semua tema */
 .envelope-flap {
-  width: 0; height: 0;
-  margin: 0 auto;
-  border-left: 60px solid transparent;
-  border-right: 60px solid transparent;
-  border-top: 38px solid var(--pink-deep);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: linear-gradient(180deg, #ffd9e4, #ff9fb8);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
   transition: transform 0.5s ease;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .envelope.opening .envelope-flap { transform: rotateX(180deg); }
@@ -821,6 +839,16 @@ section.hero {
 .letter p { font-size: 0.94rem; line-height: 1.75; margin-bottom: 0.8rem; }
 .letter-sign { text-align: right; margin-bottom: 0.4rem !important; }
 .letter-bear { display: block; width: 130px; margin: 0.4rem auto 0; }
+
+/* ---- Stiker dekoratif latar putih: ubin krem seragam, terbaca sebagai stiker di semua tema ---- */
+.section-bear, .share-bear, .frame-bear, .gate-bear, .gen-bear, .letter-bear, .dance-bear, .hug-gif, .feature-gif, .rain-item img {
+  background: #fffdf7;
+  border: 2.5px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(138, 90, 51, 0.16);
+  padding: 3px;
+}
+.feature-gif { max-width: 200px; width: 100%; display: block; margin: 6px auto; }
 
 /* ===== Galeri ===== */
 .slideshow {
@@ -1205,6 +1233,7 @@ body.night .gate { background: linear-gradient(165deg, #241a33, #171126); }
 body.night .theme-panel, body.night .jar-toast, body.night .secret-box { background: #322747; color: #ffe9f2; }
 body.night .share-card { background: linear-gradient(170deg, #322747, #4a2c44); }
 body.night .clock-wrap { background: rgba(50, 39, 71, 0.85); }
+body.night .top-bar { background: linear-gradient(180deg, #3a2c52, #2a1f3d); }
 
 #fireflyLayer { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
 
@@ -1735,6 +1764,7 @@ body.shot-mode .top-bar, body.shot-mode .theme-panel, body.shot-mode .sticky-pla
 
 /* ---- Header: tidak boleh tabrakan di layar kecil ---- */
 @media (max-width: 640px) {
+  section { scroll-margin-top: 100px; }
   .top-bar { flex-wrap: wrap; row-gap: 4px; padding: 8px 10px; }
   .top-bar .tb-group { gap: 6px; }
   .top-bar button { width: 38px; height: 38px; min-width: 38px; font-size: 15px; }
@@ -1781,7 +1811,7 @@ button, .btn { touch-action: manipulation; }
 }
 #surpriseBear img { width: 100%; height: 100%; object-fit: contain; }
 @keyframes surpriseBob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
-#idleBears { position: fixed; left: 8px; bottom: 8px; z-index: 60; display: flex; gap: 4px; pointer-events: none; }
+#idleBears { position: fixed; left: 8px; bottom: 76px; z-index: 60; display: flex; gap: 4px; pointer-events: none; }
 #idleBears img { width: 56px; height: 56px; object-fit: contain; animation: surpriseBob 1.2s ease-in-out infinite; }
 #idleBears img:nth-child(2) { animation-delay: .3s; }
 
@@ -1892,7 +1922,7 @@ html[data-theme="night"] .w4-box, html[data-theme="ocean"] .w4-box { background:
 .w4-letter .w4-letter-body { display: none; margin-top: 8px; font-size: 14px; line-height: 1.55; }
 .w4-letter.open .w4-letter-body { display: block; }
 .w4-unread { background: var(--pink-deep, #ff6b9d); color: #fff; border-radius: 999px; font-size: 11px; padding: 2px 8px; font-weight: 800; }
-.w4-pet-img { width: 150px; height: 150px; object-fit: contain; display: block; margin: 4px auto; }
+.w4-pet-img { width: 150px; height: 150px; object-fit: contain; display: block; margin: 4px auto; background: #fffdf7; border: 2.5px solid var(--border-soft); border-radius: 20px; box-shadow: 0 4px 12px rgba(138, 90, 51, 0.16); padding: 3px; }
 .w4-stat { display: grid; grid-template-columns: 74px 1fr 34px; align-items: center; gap: 8px; font-size: 13px; margin: 4px 0; }
 .w4-garden-stage { font-size: 64px; text-align: center; line-height: 1.15; }
 .w4-album { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
@@ -1902,7 +1932,7 @@ html[data-theme="night"] .w4-box, html[data-theme="ocean"] .w4-box { background:
 .w4-bear { position: absolute; right: 8px; bottom: 8px; width: 52px; height: 52px; object-fit: contain; cursor: pointer; z-index: 5; animation: w4Wiggle 2.4s ease-in-out infinite; filter: drop-shadow(0 3px 5px rgba(0,0,0,.3)); }
 @keyframes w4Wiggle { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) translateY(-3px); } }
 .w4-gacha-stage { text-align: center; }
-.w4-gacha-stage img { width: 170px; height: 170px; object-fit: contain; }
+.w4-gacha-stage img { width: 170px; height: 170px; object-fit: contain; background: #fffdf7; border: 2.5px solid var(--border-soft); border-radius: 20px; box-shadow: 0 4px 12px rgba(138, 90, 51, 0.16); padding: 3px; }
 .w4-rarity { font-weight: 900; font-size: 15px; }
 .w4-collect-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .w4-collect-strip img { width: 44px; height: 44px; object-fit: contain; background: #FFF6E9; border-radius: 8px; padding: 3px; }

@@ -486,6 +486,21 @@ const BUBU = {
   wrong: ["bubu/khawatir-alpha.webp", "bubu/sedih-alpha.webp", "bubu/datar-alpha.webp"]
 };
 
+/* ---- Penyelamat gambar stiker: gagal muat -> muat ulang sekali -> ganti stiker cadangan transparan ---- */
+document.addEventListener("error", function (e) {
+  const t = e.target;
+  if (!t || t.tagName !== "IMG") return;
+  const src = t.getAttribute("src") || "";
+  if (src.indexOf("bubu/") === -1 || src.indexOf("love-alpha") !== -1) return;
+  if (!t.dataset.heal) {
+    t.dataset.heal = "1";
+    t.src = src.split("?")[0] + "?r=" + Date.now();
+  } else if (!t.dataset.healed) {
+    t.dataset.healed = "1";
+    t.src = "bubu/love-alpha.webp";
+  }
+}, true);
+
 // ===== Latar hati interaktif (particles.js, asli) =====
 const particlesConfig = {
   particles: {
@@ -1309,10 +1324,16 @@ document.addEventListener("touchstart", startOnFirstInteraction);
           if (found) return;
           found = true;
           el.classList.add("hit");
-          hint.textContent = "KETEMU! 💌 Itu amplopnya — suratnya langsung kebuka di bawah ya…";
+          hint.textContent = "KETEMU! 💌 Amplopnya ketemu! Suratnya nunggu di bagian Surat di bawah — ketuk amplopnya buat buka ya…";
           bearRain(12);
           spawnConfetti(40);
-          setTimeout(openLetter, 900);
+          setTimeout(function () {
+            const env = document.getElementById("envelope");
+            if (env) {
+              env.classList.add("found");
+              env.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          }, 900);
         } else if (idx === photoPos) {
           el.classList.add("hit");
           if (foundNote) foundNote.hidden = false;
@@ -1337,9 +1358,16 @@ const letterEl = document.getElementById("letter");
 let letterOpened = false;
 
 function openLetter() {
-  if (letterOpened) return;
+  if (letterOpened) {
+    if (letterEl) letterEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
   letterOpened = true;
-  if (envelopeEl) envelopeEl.classList.add("opening");
+  if (envelopeEl) {
+    envelopeEl.classList.add("opening");
+    const lbl = envelopeEl.querySelector(".envelope-label");
+    if (lbl) lbl.textContent = "Suratnya udah kebuka 💌";
+  }
   setTimeout(function () {
     if (letterEl) {
       letterEl.hidden = false;
@@ -3047,7 +3075,7 @@ const WORDS = {
     "Di balik pintu ini ada papan tulis kecil bertuliskan: \"Peyuk gratis, ambil sepuasnya.\" Papan itu diganti setiap hari, penulisnya tetap sama."
   ],
   namaPanggilan: [
-    "Mi Amor", "Sayangku", "Cintaku", "Bubuuu", "Cantikku", "Manisku", "Kesayanganku",
+    "Mi Amor", "Sayangku", "Cintaku", "Bubu", "Cantikku", "Manisku", "Kesayanganku",
     "Bintangku", "Matahariku", "Rumahku", "Duniaku", "Juaraku", "Semangatku", "Neng Geulis"
   ,
     "Mulai hari ini kamu resmi kupanggil \"Duta Senyum\" — gelar kehormatan, tidak bisa diganggu gugat.",
@@ -3964,7 +3992,7 @@ const WORDS = {
     "Setiap 'lagi apa' yang aku kirim itu sebenarnya 'aku tanen' yang lagi nyamar. Kamu pasti udah hafal polanya.",
     "Tanen yang paling berat itu tanen pas lagi ramai — semua orang ada, tapi yang dicari tetap satu wajah: wajahmu.",
     "Aku tanen versi tenang: nggak drama, cuma duduk, ingat-ingat, dan senyum sendiri. Obatnya tetap sama: kamu.",
-    "Biar tanennya nggak sia-sia, aku ubah jadi doa baik buat kamu. Jadi setiap aku tanen, kamu dapat berkah. Menang banyak kamu.",
+    "Biar tanennya nggak sia-sia, aku ubah jadi kejutan baik buat kamu. Jadi setiap aku tanen, kamu dapat kiriman sayang. Menang banyak kamu.",
     "Tanen itu kayak lagu favorit yang keputar otomatis. Nggak aku minta, tapi aku juga nggak mau matikan.",
     "Kalau tanen ada suhunya, aku lagi demam tinggi. Kompresnya cuma satu: kabar dari kamu.",
     "Satu hari nggak ketemu rasanya kayak seminggu. Seminggu nggak ketemu jangan dibayangkan — aku nggak kuat."
@@ -4070,7 +4098,7 @@ const WORDS = {
     "Semoga tidurmu membawa kamu ke tempat yang tenang, dan bangunmu membawa kamu kembali ke aku. Paket lengkap.",
     "Mimpi indah, Bebi. Di dalam mimpi atau di luar mimpi, kamu tetap orang yang sama: favoritku.",
     "Malam ini, semoga kamu mimpi makan enak sepuasnya tanpa kenyang. Itu definisi bahagia versi perut, dan kamu pantas dapat itu.",
-    "Tidur yang nyenyak, mimpi yang indah, bangun yang segar. Tiga doa kecilku buat kamu malam ini, urutannya nggak boleh tertukar.",
+    "Tidur yang nyenyak, mimpi yang indah, bangun yang segar. Tiga harapan kecilku buat kamu malam ini, urutannya nggak boleh tertukar.",
     "Sampai jumpa di mimpi, Bebi. Aku tunggu di tempat biasa — yang ada kita berdua dan nggak ada jarak."
   ,
     "Semalam aku mimpi kita sepedaan di kebun binatang. Pas bangun aku senyum sendiri — terus langsung ingin mewujudkannya versi nyata. Kamu mau yang mana duluan?",
@@ -6044,7 +6072,7 @@ function bearRain(count) {
   genCard("Gombalan Receh 😜", "Receh tapi tulus. Efek samping: senyum-senyum sendiri.", "gombal", "Gombalin 😜");
   genCard("Pantun Mini Dua Baris 🎋", "Pantun pendek buat diselipin di chat.", "pantunMini", "Kasih Pantun 🎋");
   genCard("Kata Rindu 💭", "Buat hari-hari pas kita lagi jauh.", "rinduKata", "Ungkapin 💭");
-  genCard("Kata Mimpi ✨", "Doa kecil sebelum mimpi indah.", "mimpi", "Bisikin ✨");
+  genCard("Kata Mimpi ✨", "Harapan kecil sebelum mimpi indah.", "mimpi", "Bisikin ✨");
   genCard("Kata Peluk 🤗", "Peluk dalam bentuk kata, sah dipakai kapan aja.", "pelukKata", "Peluk 🤗");
   genCard("Kata Maaci 🥹", "Terima kasih versi paling tulus.", "maaciKata", "Bilang Maaci 🥹");
   genCard("Selamat Pagi Spesial 🌅", "Sapaan pagi yang nggak itu-itu aja.", "selamatPagi", "Sapa Pagi 🌅");
@@ -6089,7 +6117,7 @@ function bearRain(count) {
     const T = [
       "Pergi ke pasar beli pepaya,\npulangnya mampir beli kelapa.\nShalmaria senyum sedikit saja,\nhatiku langsung lupa dunia.",
       "Bunga melati di tepi taman,\nharumnya sampai ke ujung desa.\nShalmaria itu bukan sekadar teman,\ndia rumah, dia segalanya.",
-      "Naik perahu ke tengah danau,\nlihat bintang jatuh satu-satu.\nShalmaria, kalau kamu mau tahu,\ndoaku tiap malam selalu tentangmu.",
+      "Naik perahu ke tengah danau,\nlihat bintang jatuh satu-satu.\nShalmaria, kalau kamu mau tahu,\npikiranku tiap malam selalu tentangmu.",
       "Burung merpati terbang ke awan,\nhinggap sebentar di dahan jati.\nShalmaria lulusan kebanggaan,\nS.Psi cantik pemilik hati."
     ];
     let i = 0;
