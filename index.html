@@ -6,7 +6,7 @@
   <title>Semangat, Mi Amor ❤️ — Untuk Shalmaria</title>
   <meta name="description" content="Sebuah halaman kecil penuh sayang, dari Farhan untuk Shalmaria Lastrima (Mi Amor)." />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="style.css?v=bubududu2" />
+  <link rel="stylesheet" href="style.css?v=wave3" />
 </head>
 <!--
   Name: Mohamad Farhan
@@ -25,11 +25,11 @@
   <div id="gate" class="gate" role="dialog" aria-label="Gerbang passcode">
     <div class="gate-card">
       <div class="gate-bears">
-        <img src="bubu/bubu-pegang.gif" alt="Bubu memegang boneka Yier kecil" class="gate-bear" />
-        <img src="bubu/bubu-pegang2.gif" alt="Yier memegang boneka Bubu kecil" class="gate-bear" />
+        <img src="bubu/pegang-alpha.webp" alt="Bubu memegang boneka Yier kecil" class="gate-bear" />
+        <img src="bubu/pegang2-alpha.webp" alt="Yier memegang boneka Bubu kecil" class="gate-bear" />
       </div>
-      <img id="gateReaction" class="gate-reaction" src="bubu/bubu-khawatir.gif" alt="" hidden />
-      <img id="gateSuccessBear" class="gate-reaction" src="bubu/bubu-halo.gif" alt="" hidden />
+      <img id="gateReaction" class="gate-reaction" src="bubu/khawatir-alpha.webp" alt="" hidden />
+      <img id="gateSuccessBear" class="gate-reaction" src="bubu/halo-alpha.webp" alt="" hidden />
       <h2 class="gate-title">Ada surat buat kamu 💌</h2>
       <p class="gate-hint">Masukin passcode-nya dulu yaa..<br />Petunjuk: <strong>tanggal spesial kita 💌 (DDMM)</strong></p>
       <div class="lang-choice" data-nobotil>
@@ -98,12 +98,13 @@
   </div>
 
   <main id="mainContent">
+    <div id="seasonBanner" class="season-banner" hidden></div>
 
     <!-- ================= PEMBUKA ================= -->
     <section class="hero">
       <div id="petalLayer" aria-hidden="true"></div>
       <div class="card hero-card">
-        <img src="bubu/bubu-love.png" alt="Bubu dan Dudu berpelukan" class="hero-bears" id="heroBears" title="Psst… ketuk kami 7x, ada rahasia" />
+        <img src="bubu/love-alpha.webp" alt="Bubu dan Dudu berpelukan" class="hero-bears" id="heroBears" title="Psst… ketuk kami 7x, ada rahasia" />
         <h1 class="typewriter-title" data-bebi><span id="typewriter"></span><span class="caret">|</span></h1>
         <figure class="special-frame">
           <img class="frame-bear fb-left" src="bubu/bubu-pegang.gif" alt="" aria-hidden="true" />
@@ -143,7 +144,7 @@
     <section>
       <div class="card">
         <p class="eyebrow" id="eyebrowTrigger">Untuk kamu Shalmaria Lastrima, dari aku</p>
-        <h1 id="timeTitle">Hai, Sayang</h1>
+        <h1 id="timeTitle">Hai, Bebi</h1>
         <p id="timeMessage">Semoga harimu baik-baik aja ya.</p>
 
         <p class="quote" id="quoteText"></p>
@@ -556,7 +557,7 @@
         </div>
         <div class="gen-box">
           <p class="gen-label">Giliran kamu yang nulis surat buat aku 💌</p>
-          <textarea id="guestText" class="guest-text" rows="4" placeholder="Tulis pesanmu di sini, sayang…"></textarea>
+          <textarea id="guestText" class="guest-text" rows="4" placeholder="Tulis pesanmu di sini, Bebi…"></textarea>
           <div class="btn-row" style="margin-top:0.8rem">
             <button type="button" id="guestSave" class="btn">Simpan di Buku Tamu 📖</button>
             <a id="guestWA" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp Farhan 💬</a>
@@ -615,9 +616,9 @@
     <section>
       <div class="card">
         <div class="section-head">
-          <img src="bubu/bubu-love.png" alt="" class="section-bear" loading="lazy" />
+          <img src="bubu/love-alpha.webp" alt="" class="section-bear" loading="lazy" />
           <h2 class="section-title">Kartu Buat Kamu</h2>
-          <img src="bubu/bubu-love.png" alt="" class="section-bear flip" loading="lazy" />
+          <img src="bubu/love-alpha.webp" alt="" class="section-bear flip" loading="lazy" />
         </div>
         <div class="share-card" id="shareCard">
           <img class="share-photo" id="sharePhoto" src="foto/foto11.jpg" alt="Foto Shalmaria tersenyum di Jalan Braga" />
@@ -645,6 +646,8 @@
           <img src="bubu/mini/mini-circle.png" alt="" class="section-bear flip" loading="lazy" />
         </div>
         <p class="section-desc">Dinding stiker Bubu (si panda putih) &amp; Dudu/Yier 一二 (si beruang cokelat) — kartun favoritmu, aku kumpulin semua di sini. Ketuk stikernya, mereka bereaksi!</p>
+        <p class="wall-counter" id="wallCounter">Menghitung stiker…</p>
+        <div class="wall-chips" id="wallChips"></div>
         <div class="sticker-wall" id="stickerWall"></div>
         <p class="gen-text" id="stickerMsg">Stikernya menunggu disentuh…</p>
       </div>
@@ -800,6 +803,19 @@
       </div>
     </section>
 
+    <!-- ================= TAMAN BERMAIN BEBI ================= -->
+    <section>
+      <div class="card card-wide">
+        <div class="section-head">
+          <img src="bubu/love-alpha.webp" alt="" class="section-bear" loading="lazy" />
+          <h2 class="section-title">Taman Bermain Bebi 🎠</h2>
+          <img src="bubu/love-alpha.webp" alt="" class="section-bear flip" loading="lazy" />
+        </div>
+        <p class="section-desc">Taman main baru khusus buat Bebi: puluhan mainan kecil, generator kata manis, dan kejutan-kejutan receh. Pelan-pelan aja mainnya, semuanya dibuat sambil mikirin kamu. 🤎</p>
+        <div id="tbRoot"></div>
+      </div>
+    </section>
+
     <!-- Player mini lengket -->
     <div class="sticky-player" id="stickyPlayer" hidden>
       <button type="button" id="stickyToggle">♪</button>
@@ -879,6 +895,7 @@
   <div id="fireflyLayer" aria-hidden="true"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-  <script src="script.js?v=bubududu2"></script>
+  <script src="full-pool.js?v=wave3"></script>
+  <script src="script.js?v=wave3"></script>
 </body>
 </html>

@@ -146,7 +146,7 @@ const CONFIG = {
 const BUBU = {
   rain: ["bubu/bubu-peluk.gif", "bubu/bubu-cium2.gif", "bubu/bubu-halo.gif", "bubu/bubu-santai.gif", "bubu/bubu-pocky.gif", "bubu/bubu-cium3.gif", "bubu/bubu-lucu.gif", "bubu/bubu-kue.gif"],
   hunt: ["bubu/bubu-makan.gif", "bubu/bubu-main.gif", "bubu/bubu-boba.gif", "bubu/bubu-santai.gif", "bubu/bubu-insomnia.gif", "bubu/bubu-kue.gif", "bubu/bubu-lucu.gif", "bubu/bubu-ngantuk.gif", "bubu/bubu-intip.gif", "bubu/bubu-makan2.gif"],
-  wrong: ["bubu/bubu-khawatir.gif", "bubu/bubu-sedih.gif", "bubu/bubu-datar.gif"]
+  wrong: ["bubu/khawatir-alpha.webp", "bubu/sedih-alpha.webp", "bubu/datar-alpha.webp"]
 };
 
 // ===== Latar hati interaktif (particles.js, asli) =====
@@ -245,10 +245,10 @@ function customThemeFrom(hex) {
 // ===== Pesan sesuai jam dibuka (asli) =====
 const timeSlots = [
   { max: 4, title: "Selamat Dini Hari", message: "Udah larut banget nih. Kalau masih kebangun mikirin banyak hal, gapapa kok. Aku di sini kalau kamu butuh cerita." },
-  { max: 10, title: "Selamat Pagi, Sayang", message: "Selamat pagi cintaku, semangat aktifitas hari ini ya." },
-  { max: 15, title: "Selamat Siang, Sayang", message: "Selamat siang, jangan lupa makan ya. Sisa hari ini semoga lancar-lancar aja." },
-  { max: 18, title: "Selamat Sore, Sayang", message: "Sore-sore gini enaknya rebahan bentar, tarik napas, ngecas energi buat nanti malam." },
-  { max: 22, title: "Selamat Malam, Sayang", message: "Selamat malam sayang, makasih ya udah ngelewatin hari ini dengan baik." },
+  { max: 10, title: "Selamat Pagi, Bebi", message: "Selamat pagi cintaku, semangat aktifitas hari ini ya." },
+  { max: 15, title: "Selamat Siang, Bebi", message: "Selamat siang, jangan lupa makan ya. Sisa hari ini semoga lancar-lancar aja." },
+  { max: 18, title: "Selamat Sore, Bebi", message: "Sore-sore gini enaknya rebahan bentar, tarik napas, ngecas energi buat nanti malam." },
+  { max: 22, title: "Selamat Malam, Bebi", message: "Selamat malam, Bebi, makasih ya udah ngelewatin hari ini dengan baik." },
   { max: 24, title: "Selamat Istirahat", message: "Selamat istirahat sayangku cintakuu, aku bangga sama kamu. Love u." }
 ];
 
@@ -602,7 +602,7 @@ let gateInput = "";
 let wrongCount = 0;
 const WRONG_MSGS = [
   "Yah, salah. Bubu & Dudu jadi khawatir tuh… coba ingat-ingat lagi 🤎",
-  "Belum tepat, sayang. Petunjuknya: tanggal spesial kita (DDMM) 💌",
+  "Belum tepat, Bebi. Petunjuknya: tanggal spesial kita (DDMM) 💌",
   "Hampir! Tanggal jadian kita, dua angka tanggal + dua angka bulan yaa",
   "Salah lagi… Bubu mulai sedih. Pelan-pelan, kamu pasti ingat 🥺"
 ];
@@ -1108,7 +1108,7 @@ const SEMANGAT_LINES = [
   "Kalau dunia lagi jahat sama kamu, pulang ke aku. Di sini kamu selalu menang.",
   "Kamu itu kayak Bubu: kelihatannya lembut, tapi hatinya paling keras kepala soal berjuang.",
   "Tarik napas. Hembuskan. Sekarang ingat: ada Farhan yang selalu di tim kamu, no debat.",
-  "Bad day bukan bad life, sayang. Besok kita coba lagi, bareng-bareng.",
+  "Bad day bukan bad life, Bebi. Besok kita coba lagi, bareng-bareng.",
   "Kamu pernah nangis sambil tetap ngerjain semuanya sampai selesai. Itu bukan lemah — itu definisi tangguh.",
   "Fokus ke satu hal kecil yang bisa kamu selesaikan hari ini. Sisanya nyusul. Aku nemenin.",
   "Jangan bandingin prosesmu sama highlight orang lain. Cerita kamu ditulis dengan tinta yang lebih bagus.",
@@ -1681,6 +1681,256 @@ const WORDS = {
   namaPanggilan: [
     "Mi Amor", "Sayangku", "Cintaku", "Bubuuu", "Cantikku", "Manisku", "Kesayanganku",
     "Bintangku", "Matahariku", "Rumahku", "Duniaku", "Juaraku", "Semangatku", "Neng Geulis"
+  ],
+  bobok: [
+    "Udah malem, Bebi. Taruh HP-nya, tarik selimutnya, merem pelan-pelan — aku jagain dari jauh, semoga tidurmu nyenyak.",
+    "Sebelum bobok, ingat ini: hari ini kamu udah berusaha keras, dan aku bangga. Sisanya biar besok yang mikirin.",
+    "Bobok yang nyenyak ya. Kalau mimpi, semoga mimpinya aku — biar kita tetap ketemu walau lagi sama-sama merem.",
+    "Mata udah berat itu tandanya badan minta istirahat. Turuti ya, jangan dilawan. Aku nggak ke mana-mana, besok pagi aku masih di sini.",
+    "Selimutnya dipakai yang bener, bantalnya dipeluk yang erat. Anggap aja itu aku yang lagi meluk kamu dari jauh.",
+    "Hari ini mungkin nggak sempurna, tapi kamu tetap favoritku di semua versi hari. Sekarang bobok, kita perbaiki besok bareng-bareng.",
+    "Hitung domba boleh, hitung bintang boleh — tapi yang paling ampuh: ingat-ingat wajahku pas senyum ke kamu. Dijamin langsung ngantuk bahagia.",
+    "Bobok ya, Bebi. Dunia bisa nunggu sampai besok. Kamu nggak perlu nyelesain semuanya malam ini.",
+    "Kalau susah tidur, bayangin kita lagi duduk di Braga sore-sore, angin sepoi, kamu cerita apa aja dan aku dengerin. Pelan-pelan pasti merem.",
+    "Istirahat yang cukup itu juga bentuk sayang ke diri sendiri. Dan aku sayang kamu, jadi aku cerewet soal ini: bobok sekarang.",
+    "Malam ini bintang-bintang lagi jaga langit, aku lagi jaga hati kamu. Lengkap sudah penjagaannya. Merem sana.",
+    "Besok ada hari baru, peluang baru, dan aku yang baru juga — versi yang makin sayang. Tapi malam ini, kita istirahat dulu.",
+    "Jangan begadang mikirin hal yang belum tentu kejadian. Yang pasti kejadian cuma satu: besok aku tetap milih kamu.",
+    "Pejamkan mata, Bebi. Di antara semua hal yang terjadi hari ini, kamu tetap hal terbaik yang terjadi di hariku.",
+    "Tidur awal itu hadiah buat diri sendiri. Anggap perintah bobok ini sebagai hadiah juga — dari orang yang paling sayang sama kamu.",
+    "Kalau kebangun tengah malam, jangan panik. Baca pesan ini lagi, senyum, terus bobok lagi. Aku nemenin lewat kata-kata.",
+    "Badanmu udah kerja keras seharian, dari pagi sampai malam. Kasih dia istirahat yang layak. Bobok, Bebi, bobok.",
+    "Mimpi indah itu bonus, tidur nyenyak itu wajib. Semoga dua-duanya kamu dapat malam ini.",
+    "Satu hari lagi berhasil kamu lewati. Hebat. Sekarang tutup harinya dengan merem yang tenang — aku tutup hariku dengan mikirin kamu.",
+    "Selamat bobok, Bebi. Sampai ketemu di mimpi — aku yang pakai baju cokelat, kamu yang senyum scrunch itu."
+  ],
+  senyum: [
+    "Alasan senyum hari ini: ada orang namanya Shalmaria yang lagi baca ini sambil senyum juga. Tuh, kan, nular.",
+    "Senyum itu gratis, tapi senyummu mahal — soalnya langka dan cuma orang beruntung yang bisa lihat tiap hari. Aku orangnya.",
+    "Kalau hari ini berat, senyum aja dulu. Bukan karena semuanya baik-baik aja, tapi karena kamu lebih kuat dari yang kamu kira.",
+    "Senyummu itu alarm bahagiaku. Sekali bunyi, seharian aku ikut senyum-senyum sendiri kayak orang aneh. Nggak apa-apa, aku rela.",
+    "Satu senyum dari kamu bisa ngalahin kopi paling strong. Efeknya sama-sama bikin melek, tapi punyamu bikin nagih.",
+    "Dunia lagi butuh lebih banyak senyum, dan kamu punya stok paling bagus. Bagi-bagi dikit ya hari ini, mulai dari ke aku.",
+    "Senyum scrunch-mu itu senjata rahasia. Sekali keluar, semua masalahku langsung minta ampun.",
+    "Alasan senyum nomor 47: kamu punya aku. Alasan nomor 1 sampai 46 juga sama, cuma beda cara ngomongnya aja.",
+    "Kalau cermin bisa ngomong, dia pasti bilang: yang di depan saya ini alasan banyak orang senyum hari ini.",
+    "Senyum dulu sebelum mulai hari. Anggap itu pemanasan buat otot bahagia. Aku udah pemanasan dari tadi — mikirin kamu.",
+    "Hari yang dimulai dengan senyummu selalu jadi hari yang bagus. Makanya aku rajin bikin kamu senyum — ini investasi.",
+    "Nggak usah nunggu kabar baik buat senyum. Senyummu sendiri adalah kabar baiknya — buatku, setiap hari.",
+    "Alasan senyum: dari sekian miliar manusia, yang aku pilih tetap kamu. Dan kamu milih aku balik. Itu matematika paling membahagiakan.",
+    "Senyummu pas lagi nahan ketawa itu favoritku. Kayak ada rahasia kecil yang cuma kita berdua yang tahu.",
+    "Kalau senyummu bisa difoto terus dijual, aku bangkrut — karena aku yang bakal beli semuanya biar nggak ada yang lain punya.",
+    "Tarik napas, senyum, mulai lagi. Tiga langkah itu yang selalu nyelametin hari-hariku, dan gambar senyummu selalu ada di langkah kedua.",
+    "Alasan senyum hari ini sederhana: kita masih di cerita yang sama, halaman berapa pun ini. Dan ceritanya makin bagus.",
+    "Senyum itu bahasa yang dimengerti semua orang, tapi senyummu punya dialek khusus yang cuma aku yang paham artinya: pulang.",
+    "Pas kamu senyum, pipimu naik, matamu ikut senyum, dan hatiku langsung ikut-ikutan. Satu paket, nggak bisa dipisah.",
+    "Simpan senyum terbaikmu buat hari yang paling berat — tapi jangan khawatir, stoknya nggak bakal habis. Aku yang jadi pabriknya."
+  ],
+  pembukaChat: [
+    "Pagi, Bebi. Udah bangun? Aku udah kangen dari sebelum kamu bangun, ini rekor baru.",
+    "Lagi apa? Jawabannya boleh apa aja, yang penting kamu yang jawab.",
+    "Bebi, aku barusan lihat hal lucu dan refleks pertama aku adalah pengen kirim ke kamu. Selalu begitu.",
+    "Udah mam belum? Ini bukan basa-basi, ini survei penting dari orang yang sayang.",
+    "Hai. Nggak ada keperluan khusus, cuma pengen jadi notifikasi pertama yang bikin kamu senyum hari ini.",
+    "Bebi, cuaca hari ini biasa aja, tapi kalau kamu bales chat ini, langsung cerah.",
+    "Aku lagi di tengah hari yang sibuk, tapi selalu ada jeda buat satu hal: nanya kabar kamu.",
+    "Kamu tahu nggak, chat kamu itu kayak tombol pause — dunia boleh ribut, asal ada pesan dari kamu, semuanya jadi pelan dan tenang.",
+    "Misi hari ini: bikin Bebi senyum minimal tiga kali. Chat ini percobaan pertama.",
+    "Udah num belum? Ingat, badan yang bahagia itu badan yang cukup minum. Cerewetku ini bentuk sayang versi cair.",
+    "Bebi, kalau hari ini ada yang bikin kamu sebel, ceritain ke aku. Aku siap jadi tempat sampah emosi paling setia.",
+    "Barusan aku dengar lagu dan liriknya tentang kamu semua. Oke, mungkin nggak semua, tapi kepalaku yang bikin begitu.",
+    "Hai, Bebi. Aku cuma mau bilang: kamu kepikiran terus. Udah, itu aja. Lanjut aktivitas, jangan senyum-senyum sendiri.",
+    "Gimana tidurmu semalam? Mimpi apa? Kalau nggak mimpi aku, malam ini aku pesan tempat di mimpi kamu.",
+    "Bebi, ada kabar baik: hari ini aku masih sayang kamu. Ada kabar lebih baik: besok juga. Kabar terbaik: seterusnya.",
+    "Lagi di mana? Bukan mau ngontrol, cuma mau mastiin koordinat orang favoritku aman.",
+    "Chat ini dikirim dengan teknologi canggih bernama kangen. Mohon dibalas dengan teknologi bernama sayang.",
+    "Bebi, jangan lupa istirahat di sela-sela sibukmu. Aku titip badanmu ke kamu, jaga baik-baik ya, itu kesayanganku."
+  ],
+  menuMam: [
+    "Menu mam hari ini: bakso langganan kita, es teh manis, plus kamu di seberang meja. Itu menu paling lengkap.",
+    "Hari ini kita mam bubur ayam pakai sate usus, duduknya di tempat biasa — yang penting ngobrolnya lama.",
+    "Menu spesial: nasi padang rendang, kamu ambil kuahnya banyak-banyak kayak biasa. Aku yang bayar, kamu yang bahagia.",
+    "Mam siang ini: mie ayam bakso, pangsitnya buat aku, senyumnya buat aku juga. Adil kan?",
+    "Hari ini cheat day: martabak manis cokelat keju buat kita berdua. Dietnya mulai besok, seperti biasa, selalu besok.",
+    "Menu mam malem: sate ayam madura, lontongnya dua, ceritanya panjang. Pulang-pulang hati kenyang juga.",
+    "Bebi lagi pengen apa? Sebut aja, aku yang nyari, aku yang anter, aku yang nemenin mam. Kamu tugasnya menikmati.",
+    "Menu hari ini: ayam geprek level yang kamu kuat, es jeruk segar, dan aku yang siap ngasih minum pas kamu kepedesan.",
+    "Kita masak bareng hari ini: kamu yang arahin, aku yang eksekusi. Hasilnya enak atau nggak, ketawanya dijamin ada.",
+    "Mam hari ini: gado-gado langganan, kerupuknya ekstra. Sederhana, tapi sama kamu selalu terasa spesial.",
+    "Menu penutup wajib: es cendol atau es campur, diminum pelan-pelan sambil cerita hari ini ngapain aja.",
+    "Hari ini kita coba tempat baru yang kemarin kamu tunjuk itu. Kalau enak, jadi langganan. Kalau nggak, jadi cerita.",
+    "Mam siang: soto ayam kuah bening, sambalnya dikit aja, perasan jeruknya yang banyak — persis kayak yang kamu suka.",
+    "Menu mam spesial akhir pekan: nasi liwet, ayam goreng, lalapan, sambal terasi. Makan di rumah, santai, nggak buru-buru.",
+    "Bebi, hari ini jangan skip mam siang ya. Perut kosong bikin hati gampang sedih — dan aku nggak mau kamu sedih.",
+    "Menu hari ini dari aku: apa pun yang kamu mau, di mana pun kamu mau, selama sama aku. Itu menunya, titik.",
+    "Sarapan besok pagi: roti bakar cokelat + susu hangat, kita mam sambil nonton beruang kartun favoritmu. Deal?",
+    "Mam malem ini: indomie kuah telur kornet, dimakan pas hujan, berdua satu panci. Menu sederhana juara satu."
+  ],
+  cuacaHati: [
+    "Cuaca hati hari ini: cerah berawan, dengan peluang sayang 100% dan angin sepoi bernama Bebi.",
+    "Prakiraan hati: hujan rindu ringan sejak pagi, diperkirakan reda setelah satu pelukan virtual dari kamu.",
+    "Cuaca hati: mendung mikirin kamu, tapi setiap ada chat darimu, mataharinya langsung nongol.",
+    "Hari ini hati berawan manja — nggak sedih, cuma lagi pengen ditemenin kamu terus.",
+    "Cuaca hati: badai kangen kategori tiga. Berlindunglah di tempat aman: di pikiranku, kamu selalu aman di sana.",
+    "Prakiraan: suhu hati hangat 36 derajat, kelembapan penuh kenangan manis, tekanan udara stabil karena ada kamu.",
+    "Cuaca hati hari ini cerah sekali. Penyebabnya satu: kamu. Selalu kamu, nggak pernah yang lain.",
+    "Hati lagi gerimis tipis-tipis. Nggak apa-apa, gerimis juga bagian dari sayang — tandanya ada yang dikangeni.",
+    "Cuaca hati: pelangi setelah hujan. Kemarin berat, hari ini ada kamu, semuanya jadi berwarna lagi.",
+    "Prakiraan hati malam ini: langit jernih, bintang banyak, dan satu bulan bernama Bebi yang paling terang.",
+    "Cuaca hati: panas membara — bukan karena cuaca, karena semangatku buat bikin kamu bahagia hari ini.",
+    "Hari ini hati berkabut, jalannya pelan-pelan aja. Kamu pegang tanganku ya, biar nggak nyasar.",
+    "Cuaca hati: salju lembut — tenang, damai, dan pengennya cuma rebahan sambil mikirin kamu.",
+    "Prakiraan: angin kencang dari arah masa depan, membawa kabar baik buat kita berdua. Pegangan yang erat ya.",
+    "Cuaca hati hari ini: hujan deras kebahagiaan, banjir senyum di mana-mana, dan aku nggak mau evakuasi.",
+    "Hati lagi musim semi: semuanya tumbuh, semuanya mekar, dan bunganya semua bentuknya kayak kamu."
+  ],
+  ramalan: [
+    "Ramalan cinta hari ini: seseorang yang kamu sayang lagi mikirin kamu tepat di detik ini. Iya, aku. Selalu aku.",
+    "Bintang-bintang bilang: hari ini ada senyum tak terduga buatmu. Kemungkinan besar sumbernya dari orang yang ngirim ramalan ini.",
+    "Hari ini angka keberuntunganmu 23 — angka kita. Pakai buat hal baik, misalnya: senyum 23 kali, khusus buat aku.",
+    "Ramalan: sebuah chat sederhana hari ini bakal berubah jadi obrolan panjang yang bikin susah tidur karena bahagia.",
+    "Energi hari ini cocok buat memulai hal baru — kecuali satu hal yang nggak boleh diganti: pasanganmu. Yang itu permanen.",
+    "Bulan lagi sejajar sama hatimu: keputusan yang kamu ambil hari ini bakal berbuah manis. Percaya proses, percaya aku juga.",
+    "Ramalan cuaca hati: akan ada pelukan — kalau bukan yang asli, minimal yang virtual kelas satu dari aku.",
+    "Hari ini semesta lagi baik: hal yang kemarin bikin kamu khawatir bakal kelihatan jauh lebih ringan.",
+    "Kartu hari ini: Sang Penjaga — ada orang yang diam-diam selalu mastiin kamu mam, num, dan bobok bener. Kamu tahu orangnya.",
+    "Ramalan: rezeki hari ini datang dalam bentuk kecil-kecil — tawa kecil, kabar kecil, dan sayang yang nggak pernah kecil.",
+    "Hindari hari ini: overthinking sendirian. Anjurannya: cerita ke aku, kita pikirin berdua sampai enteng.",
+    "Bintang jatuh semalam bawa pesan: keinginanmu yang paling sering kamu bisikkan lagi dalam perjalanan pulang. Sabar ya.",
+    "Hari ini warna keberuntunganmu krem cokelat — warna kita, warna beruang kita. Pakai dan rasakan bedanya.",
+    "Ramalan sore: ada cemilan enak yang akan mampir ke hidupmu. Dan seseorang yang pengen nemenin kamu ngabisin itu.",
+    "Energi cinta hari ini 98%. Sisa 2% disisakan biar besok masih ada alasan buat naik lagi.",
+    "Pesan semesta: orang yang tepat nggak akan bikin kamu nebak-nebak. Aku di sini, jelas, dan nggak berencana pergi.",
+    "Hari ini cocok buat bilang kangen duluan. Jangan gengsi — yang di seberang sana juga lagi nahan kangen yang sama.",
+    "Ramalan malam: tidurmu nyenyak, mimpimu manis, dan pagimu dibuka dengan pesan dari orang favoritmu.",
+    "Satu hal akan jelas hari ini: seberapa jauh pun jaraknya, kamu selalu jadi pikiran pertamaku sebelum apa pun.",
+    "Ramalan penutup: tahun ini, tahun depan, dan seterusnya — pemeran utama di semua ramalan baikmu tetap sama: kita."
+  ],
+  gombal: [
+    "Kamu tahu nggak, Bebi, bedanya kamu sama matahari? Matahari menyinari dunia, kamu menyinari duniaku. Dunia orang lain urusan mereka.",
+    "Bebi, kamu itu kayak gravitasi — nggak kelihatan, tapi semua arahku selalu jatuh ke kamu.",
+    "Kalau aku jadi superhero, kekuatanku pasti langsung lemah tiap kamu senyum. Kryptonite-ku pipimu.",
+    "Kamu bukan Google, tapi semua yang aku cari ada di kamu. Termasuk yang aku nggak tahu aku cari.",
+    "Bebi, cintaku ke kamu itu kayak utang negara — nggak akan pernah lunas dan terus bertambah tiap tahun.",
+    "Kamu tahu kenapa aku nggak takut gelap? Karena senyummu selalu jadi lampunya. Klise, tapi beneran.",
+    "Kalau kangen itu olahraga, aku udah atlet nasional gara-gara kamu. Medali emas tiap hari.",
+    "Bebi, kamu itu kayak WiFi tetangga yang nggak dikunci — bikin aku selalu pengen nyambung terus. Bedanya, kamu memang buat aku.",
+    "Aku nggak percaya cinta pada pandangan pertama. Aku percayanya cinta pada setiap pandangan — asal yang dipandang kamu.",
+    "Kamu itu kayak lagu yang stuck di kepala. Bedanya, yang ini nggak pengen aku hilangin. Putar terus, repeat selamanya.",
+    "Bebi, kalau aku disuruh milih antara napas dan kamu, aku milih kamu — napas terakhir pun aku pakai buat bilang sayang.",
+    "Katanya rumah itu tempat hati berada. Berarti rumahku bukan bangunan — rumahku kamu, lengkap dengan senyum scrunch-nya.",
+    "Kamu jangan sering-sering senyum di tempat umum ya. Kasihan orang lain, mereka nggak punya kekebalan kayak aku.",
+    "Bebi, kamu itu definisi 'pas' — pas di hati, pas di pikiran, pas di masa depanku. Nggak kekecilan, nggak kegedean.",
+    "Kalau sayang bisa ditimbang, timbangan di pasar langsung jebol. Harus pakai timbangan truk, itu pun minta ampun.",
+    "Aku kira kopi itu yang bikin jantung berdebar. Ternyata kopi kalah jauh sama notifikasi chat dari kamu.",
+    "Bebi, matamu itu kayak halte — bikin aku selalu pengen berhenti dan nggak pengen jalan lagi ke mana-mana.",
+    "Dulu aku pikir 'sempurna' itu cuma kata di kamus. Sekarang aku tahu, dia punya nama: Shalmaria. Panggilannya Bebi."
+  ],
+  pantunMini: [
+    "Ke Braga beli jamu, hatiku pulang cuma ke kamu.",
+    "Makan bakso pakai sambal, lihat Bebi langsung gagal berpaling.",
+    "Anak itik berenang di rawa, lihat Bebi aku bahagia.",
+    "Beli jamu di pinggir kali, kamu yang terakhir, nggak ganti-ganti.",
+    "Burung nuri terbang ke awan, terima kasih sudah jadi pilihan.",
+    "Pagi-pagi minum susu hangat, ingat Bebi langsung semangat.",
+    "Layangan putus dikejar ke kali, bahuku siap jadi sandaran lagi.",
+    "Ke pasar beli pepaya manis, Bebi senyum hatiku luluh habis.",
+    "Naik kereta turun di Kota, cerita kita paling nyata.",
+    "Buah duku buah rambutan, jauh di badan dekat di ingatan.",
+    "Bunga mawar di tepi kali, sayangku awet sampai nanti.",
+    "Makan sate bumbu kacang, Bebi sendiri aku temani sayang.",
+    "Jalan-jalan ke Kota Tua, kapan kita jalan berdua?",
+    "Anak ayam turun sembilan, sayangku utuh sampai masa depan.",
+    "Beli donat isi cokelat, Bebi hebat, Bebi kuat.",
+    "Minum jamu terasa nikmat, ada Bebi dunia jadi hangat."
+  ],
+  rinduKata: [
+    "Tanen itu nggak kenal jam. Jam segini pun dia datang, duduk manis, dan nyebut nama kamu terus-terusan.",
+    "Kalau tanen bisa dikirim pakai ekspedisi, kamu udah kewalahan tanda tangan paket tiap hari.",
+    "Hari ini kadar tanenku 9 dari 10. Yang 1 poin sengaja aku simpan, biar besok masih ada alasan buat ketemu.",
+    "Tanen yang ini nggak bisa diobatin pakai apa pun, kecuali satu resep: suara kamu, senyum kamu, kamu.",
+    "Jarak cuma angka, Bebi. Tanenku nggak pernah mau belajar matematika — dia selalu ngerasa kamu dekat.",
+    "Aku lagi tanen, tapi tanen yang manis — soalnya setiap ingat kamu, yang muncul senyum duluan baru sesaknya.",
+    "Tanen itu bukti sederhana: ada orang yang tempatnya di hati nggak bisa digantikan siapa pun. Orang itu kamu.",
+    "Kalau kamu lagi tanen juga, berarti kita lagi saling narik dari dua arah. Suatu saat tarikannya menang dan kita ketemu.",
+    "Tanen malam ini aku titipkan ke bintang. Kalau kamu lihat bintang yang paling terang, itu titipanku yang sampai.",
+    "Nggak usah malu bilang tanen. Di kamus kita, tanen itu artinya sayang yang lagi nggak bisa diem.",
+    "Tanenku hari ini bentuknya pengen cerita banyak hal ke kamu — yang penting-penting sampai yang paling nggak penting.",
+    "Setiap 'lagi apa' yang aku kirim itu sebenarnya 'aku tanen' yang lagi nyamar. Kamu pasti udah hafal polanya.",
+    "Tanen yang paling berat itu tanen pas lagi ramai — semua orang ada, tapi yang dicari tetap satu wajah: wajahmu.",
+    "Aku tanen versi tenang: nggak drama, cuma duduk, ingat-ingat, dan senyum sendiri. Obatnya tetap sama: kamu.",
+    "Biar tanennya nggak sia-sia, aku ubah jadi doa baik buat kamu. Jadi setiap aku tanen, kamu dapat berkah. Menang banyak kamu.",
+    "Tanen itu kayak lagu favorit yang keputar otomatis. Nggak aku minta, tapi aku juga nggak mau matikan.",
+    "Kalau tanen ada suhunya, aku lagi demam tinggi. Kompresnya cuma satu: kabar dari kamu.",
+    "Satu hari nggak ketemu rasanya kayak seminggu. Seminggu nggak ketemu jangan dibayangkan — aku nggak kuat."
+  ],
+  mimpi: [
+    "Mimpi indah ya, Bebi. Semoga di mimpi itu kita lagi jalan di tempat favorit, dan kamu ketawa sampai merem kayak biasanya.",
+    "Semoga mimpimu malam ini selembut bantal — isinya hal-hal baik, orang-orang sayang, dan aku di salah satu sudutnya.",
+    "Kalau mimpi itu film, semoga malam ini film-mu genre bahagia dari awal sampai credits. Aku penonton sekaligus pemain pendukungnya.",
+    "Mimpi indah itu hak semua orang yang udah berjuang seharian. Kamu paling berhak. Selamat mimpi, Bebi.",
+    "Di mimpi nanti, kalau kamu ketemu aku, sapa ya. Aku yang di mimpi juga sayang kamu, konsisten di semua alam.",
+    "Semoga malam ini kamu mimpi liburan jauh yang menyenangkan — bangun-bangun badan seger, hati ikut seger.",
+    "Mimpi indah, Bebi. Dan kalau mimpinya terlalu indah sampai nggak mau bangun, ingat: di dunia nyata ada aku yang nungguin.",
+    "Semoga bintang-bintang malam ini ngirim mimpi paling manis ke alamat yang tepat: ke tidurmu.",
+    "Malam ini aku titip satu mimpi buat kamu: mimpi di mana semua yang kamu cita-citakan udah kejadian, dan kamu tersenyum bangga.",
+    "Mimpi indah ya. Besok ceritain ke aku kalau masih ingat — aku suka dengar cerita mimpi kamu, sekacau apa pun alurnya.",
+    "Kalau mimpi buruk berani mampir, dia harus lewat aku dulu. Dan aku nggak akan kasih izin. Malam ini khusus mimpi indah.",
+    "Semoga tidurmu membawa kamu ke tempat yang tenang, dan bangunmu membawa kamu kembali ke aku. Paket lengkap.",
+    "Mimpi indah, Bebi. Di dalam mimpi atau di luar mimpi, kamu tetap orang yang sama: favoritku.",
+    "Malam ini, semoga kamu mimpi makan enak sepuasnya tanpa kenyang. Itu definisi bahagia versi perut, dan kamu pantas dapat itu.",
+    "Tidur yang nyenyak, mimpi yang indah, bangun yang segar. Tiga doa kecilku buat kamu malam ini, urutannya nggak boleh tertukar.",
+    "Sampai jumpa di mimpi, Bebi. Aku tunggu di tempat biasa — yang ada kita berdua dan nggak ada jarak."
+  ],
+  pelukKata: [
+    "Peyuk virtual terkirim: hangatnya asli, jaraknya yang palsu. Nanti yang asli menyusul, janji.",
+    "Ini peyuk jarak jauh dengan kualitas terbaik: tanpa jeda, tanpa buffer, langsung sampai ke hati.",
+    "Peyuk ini berlaku 24 jam, bisa diperpanjang otomatis setiap kamu ingat aku. Syarat dan ketentuan: tidak ada.",
+    "Kalau peyuk bisa diukur, peyukku sekarang skala gempa — tapi gempa yang bikin tenang, bukan panik.",
+    "Peyuk buat Bebi yang lagi capek: dunia boleh berat, tapi di peyuk ini kamu boleh jadi ringan sebentar.",
+    "Satu peyuk, tanpa kata. Kadang yang paling dibutuhkan memang bukan nasihat, tapi lengan yang bilang 'aku di sini'.",
+    "Peyuk ini aku kirim pakai kurir tercepat bernama sayang. Estimasi sampai: sekarang juga. Cek hati kamu.",
+    "Peyuk spesial edisi hari ini: lebih erat dari kemarin, lebih hangat dari besok pagi. Edisi terbatas buat satu orang.",
+    "Kalau kamu lagi pengen nangis, peyuk ini juga berfungsi sebagai bahu. Pakai sepuasnya, nggak usah izin.",
+    "Peyuk dari jauh memang nggak sempurna, tapi niatnya 100%. Sisanya kita sempurnakan pas ketemu.",
+    "Ini peyuk 'selamat, kamu hebat' — buat semua hal yang berhasil kamu lewati hari ini tanpa menyerah.",
+    "Peyuk pengantar bobok: erat, hangat, dan ada bisikan kecil 'bobok ya, aku jagain'.",
+    "Setiap peyuk virtual yang aku kirim adalah janji: suatu hari nanti, versi aslinya yang akan sering datang.",
+    "Peyuk ini nggak pakai baterai, nggak perlu sinyal, dan nggak pernah lowbat. Sama kayak sayangku. Konsisten.",
+    "Peyuk buat Bebi yang lagi kangen rumah, kangen suasana, atau kangen aku — tiga-tiganya aku wakili di peyuk ini.",
+    "Terima peyuk ini sebagai tanda terima: tanda bahwa kamu diterima apa adanya, sepenuhnya, setiap hari."
+  ],
+  maaciKata: [
+    "Maaci ya, Bebi, udah milih aku di antara semua kemungkinan. Itu keputusan terbaik yang pernah menguntungkan aku.",
+    "Maaci udah selalu ada — pas aku senang kamu ikut senang, pas aku jatuh kamu nggak ikut pergi.",
+    "Maaci buat semua tawa yang kamu bagi. Kamu nggak tahu seberapa banyak hari buruk yang udah kamu selamatkan.",
+    "Maaci udah sabar sama aku — sama telat balesku, sama mood-ku, sama semua kurangku. Kamu luar biasa.",
+    "Maaci udah percaya sama aku. Kepercayaanmu itu amanah paling berat sekaligus paling membahagiakan.",
+    "Maaci buat semua hal kecil yang kamu lakukan tanpa pernah minta dihitung — aku hitung semuanya, diam-diam.",
+    "Maaci udah jadi rumah. Ke mana pun aku pergi, pulangnya selalu ke kamu — dan kamu selalu bukakan pintu.",
+    "Maaci udah ngajarin aku banyak hal: sabar, dengerin, dan bahwa sayang itu kata kerja, bukan cuma kata sifat.",
+    "Maaci buat foto-foto candid-mu yang memenuhi galeriku. Itu arsip kebahagiaan paling berharga yang aku punya.",
+    "Maaci udah bertahan di cerita ini sampai halaman kesekian. Masih panjang, dan aku bersyukur pemeran utamanya tetap kamu.",
+    "Maaci buat 'nggak apa-apa' kamu yang seringnya bohong — aku tahu kamu capek, dan aku berterima kasih kamu tetap kuat.",
+    "Maaci udah ketawa di leluconku yang sebenarnya nggak lucu-lucu amat. Itu bentuk sayang yang paling underrated.",
+    "Maaci, Bebi. Dua kata kecil buat utang rasa yang nggak akan pernah bisa aku bayar lunas — dan aku nggak keberatan.",
+    "Maaci udah jadi alasan aku pengen jadi versi terbaikku. Semua perbaikan diriku, sumbernya kamu."
+  ],
+  selamatPagi: [
+    "Pagi, Bebi! Matahari udah terbit, dan kabar baiknya: kamu masih jadi orang favoritku. Hari ke sekian, konsisten.",
+    "Selamat pagi! Hari ini kita mulai dengan tiga hal: senyum, sarapan, dan sayang. Urutannya boleh acak, yang penting lengkap.",
+    "Pagi, Bebi. Kopi boleh pahit, teh boleh tawar — harimu jangan. Harimu harus manis, kayak yang lagi baca ini.",
+    "Bangun, Bebi, dunia lagi nunggu senyummu biar bisa mulai berputar dengan benar.",
+    "Selamat pagi! Semoga hari ini isinya hal-hal baik: kabar baik, mam enak, dan chat panjang sama aku.",
+    "Pagi ini aku udah titip salam ke matahari buat kamu. Kalau terasa hangat, itu salamku yang sampai.",
+    "Pagi, Bebi! Ingat agenda hari ini: berjuang secukupnya, istirahat seperlunya, sayang aku sebanyak-banyaknya.",
+    "Selamat pagi buat orang yang bahkan pas baru bangun aja udah menang banyak di hatiku.",
+    "Hari baru, halaman baru. Kemarin yang berat tinggal di kemarin — hari ini kita tulis yang bagus-bagus aja.",
+    "Pagi, Bebi. Jangan lupa mam pagi ya. Mesin secanggih kamu tetap butuh bahan bakar.",
+    "Selamat pagi! Kalau hari ini ada tantangan, hadapi dengan ingat satu hal: kamu punya aku di barisan pendukung paling depan.",
+    "Pagi ini langit cerah, dan aku harap hatimu juga. Kalau belum, biar aku yang jadi cerahnya.",
+    "Bangun tidur, cek HP, baca ini, senyum. Ritual pagi yang benar menurut penelitianku sendiri. Selamat pagi, Bebi.",
+    "Selamat pagi! Hari ini aku ramal kamu bakal hebat seperti biasa. Ramalanku nggak pernah meleset soal ini."
   ]
 }
 
@@ -1737,7 +1987,7 @@ function renderBadges() {
     ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
     ctx.fillStyle = "#8A5A33"; ctx.font = "bold 20px 'Baloo 2', sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("✨ Gosok di sini, sayang ✨", cv.width / 2, cv.height / 2 - 6);
+    ctx.fillText("✨ Gosok di sini, Bebi ✨", cv.width / 2, cv.height / 2 - 6);
     ctx.font = "15px 'Baloo 2', sans-serif";
     ctx.fillText("ada kejutan di baliknya…", cv.width / 2, cv.height / 2 + 22);
     erased = 0;
@@ -1790,7 +2040,7 @@ function renderBadges() {
         $("balloonText").textContent = wordBag("pujian");
         const bear = $("balloonBear");
         bear.hidden = false;
-        bear.src = popped % 2 ? "bubu/bubu-lucu.gif" : "bubu/bubu-love.png";
+        bear.src = popped % 2 ? "bubu/bubu-lucu.gif" : "bubu/love-alpha.webp";
         popSound();
         if (popped >= 6) { markDone("balon"); burstHearts(12); $("balloonText").textContent += " — Semua balon pecah! Pujiannya masih banyak stoknya, kayak sayangku."; }
       });
@@ -1839,7 +2089,7 @@ function renderBadges() {
         const win = segs[(idx + N - 1) % N] || segs[0];
         $("wheelResult").textContent = win.startsWith("Pujian")
           ? "🎉 " + wordBag("pujian")
-          : "🎉 Takdir berkata: " + win + " — siap-siap ya, sayang!";
+          : "🎉 Takdir berkata: " + win + " — siap-siap ya, Bebi!";
         markDone("roda"); burstHearts(8); popSound();
       }
     })(t0);
@@ -2005,7 +2255,7 @@ holdToFill($("loveBtn"), $("loveFill"), 2200, () => {
     stop(); caught = 0; area.innerHTML = "";
     $("starMsg").textContent = "Bintang tertangkap: 0/10 — tangkap mereka sebelum jatuh!";
     timer = setInterval(spawnStar, 620);
-    setTimeout(() => { if (caught < 10) { stop(); $("starMsg").textContent = "Waktunya habis — bintang: " + caught + "/10. Coba lagi, sayang!"; } }, 25000);
+    setTimeout(() => { if (caught < 10) { stop(); $("starMsg").textContent = "Waktunya habis — bintang: " + caught + "/10. Coba lagi, Bebi!"; } }, 25000);
   });
 })();
 
@@ -2191,47 +2441,76 @@ document.addEventListener("click", (e) => {
 });
 renderBadges();
 
-const STICKER_WALL = [{"s": "bubu/mega/angry-1.webp", "m": "Ngambek 😤"}, {"s": "bubu/mega/angry-2.gif", "m": "Ngambek 😤"}, {"s": "bubu/mega/angry-3.gif", "m": "Ngambek 😤"}, {"s": "bubu/mega/baby-1.gif", "m": "Imut 🐣"}, {"s": "bubu/mega/baby-2.gif", "m": "Imut 🐣"}, {"s": "bubu/mega/baby-3.gif", "m": "Imut 🐣"}, {"s": "bubu/mega/birthday-1.webp", "m": "Ultah 🎂"}, {"s": "bubu/mega/birthday-2.gif", "m": "Ultah 🎂"}, {"s": "bubu/mega/birthday-3.webp", "m": "Ultah 🎂"}, {"s": "bubu/mega/blush-1.gif", "m": "Malu-malu 🙈"}, {"s": "bubu/mega/blush-2.gif", "m": "Malu-malu 🙈"}, {"s": "bubu/mega/blush-3.gif", "m": "Malu-malu 🙈"}, {"s": "bubu/mega/bye-1.gif", "m": "Dadah 👋"}, {"s": "bubu/mega/bye-2.gif", "m": "Dadah 👋"}, {"s": "bubu/mega/bye-3.webp", "m": "Dadah 👋"}, {"s": "bubu/mega/cooking-1.webp", "m": "Masak 🍳"}, {"s": "bubu/mega/cooking-2.gif", "m": "Masak 🍳"}, {"s": "bubu/mega/cooking-3.webp", "m": "Masak 🍳"}, {"s": "bubu/mega/cry-1.webp", "m": "Sedih 🥺"}, {"s": "bubu/mega/cry-2.gif", "m": "Sedih 🥺"}, {"s": "bubu/mega/cry-3.webp", "m": "Sedih 🥺"}, {"s": "bubu/mega/dance-1.webp", "m": "Nari 💃"}, {"s": "bubu/mega/dance-2.gif", "m": "Nari 💃"}, {"s": "bubu/mega/dance-3.webp", "m": "Nari 💃"}, {"s": "bubu/mega/eating-1.gif", "m": "Makan 🍜"}, {"s": "bubu/mega/eating-2.gif", "m": "Makan 🍜"}, {"s": "bubu/mega/eating-3.gif", "m": "Makan 🍜"}, {"s": "bubu/mega/fighting-1.webp", "m": "Berantem 😾"}, {"s": "bubu/mega/fighting-2.gif", "m": "Berantem 😾"}, {"s": "bubu/mega/fighting-3.webp", "m": "Berantem 😾"}, {"s": "bubu/mega/flower-1.gif", "m": "Bunga 🌸"}, {"s": "bubu/mega/flower-2.gif", "m": "Bunga 🌸"}, {"s": "bubu/mega/flower-3.gif", "m": "Bunga 🌸"}, {"s": "bubu/mega/gaming-1.webp", "m": "Main Game 🎮"}, {"s": "bubu/mega/gaming-2.gif", "m": "Main Game 🎮"}, {"s": "bubu/mega/gaming-3.gif", "m": "Main Game 🎮"}, {"s": "bubu/mega/goodmorning-1.gif", "m": "Pagi ☀️"}, {"s": "bubu/mega/goodmorning-2.gif", "m": "Pagi ☀️"}, {"s": "bubu/mega/goodmorning-3.webp", "m": "Pagi ☀️"}, {"s": "bubu/mega/goodnight-1.gif", "m": "Malem 🌙"}, {"s": "bubu/mega/goodnight-2.webp", "m": "Malem 🌙"}, {"s": "bubu/mega/goodnight-3.webp", "m": "Malem 🌙"}, {"s": "bubu/mega/happy-1.gif", "m": "Senang 😄"}, {"s": "bubu/mega/happy-2.gif", "m": "Senang 😄"}, {"s": "bubu/mega/happy-3.gif", "m": "Senang 😄"}, {"s": "bubu/mega/heart-1.webp", "m": "Hati 💗"}, {"s": "bubu/mega/heart-2.gif", "m": "Hati 💗"}, {"s": "bubu/mega/heart-3.gif", "m": "Hati 💗"}, {"s": "bubu/mega/hello-1.gif", "m": "Halo 👋"}, {"s": "bubu/mega/hello-2.gif", "m": "Halo 👋"}, {"s": "bubu/mega/hug-1.gif", "m": "Peluk 🤗"}, {"s": "bubu/mega/hug-2.gif", "m": "Peluk 🤗"}, {"s": "bubu/mega/hug-3.gif", "m": "Peluk 🤗"}, {"s": "bubu/mega/jealous-1.gif", "m": "Cemburu 😒"}, {"s": "bubu/mega/jealous-2.gif", "m": "Cemburu 😒"}, {"s": "bubu/mega/jealous-3.gif", "m": "Cemburu 😒"}, {"s": "bubu/mega/kiss-1.webp", "m": "Cium 😘"}, {"s": "bubu/mega/kiss-2.gif", "m": "Cium 😘"}, {"s": "bubu/mega/kiss-3.gif", "m": "Cium 😘"}, {"s": "bubu/mega/laughing-1.webp", "m": "Ketawa 😂"}, {"s": "bubu/mega/laughing-2.gif", "m": "Ketawa 😂"}, {"s": "bubu/mega/laughing-3.gif", "m": "Ketawa 😂"}, {"s": "bubu/mega/love-1.gif", "m": "Cinta ❤️"}, {"s": "bubu/mega/love-2.gif", "m": "Cinta ❤️"}, {"s": "bubu/mega/love-3.gif", "m": "Cinta ❤️"}, {"s": "bubu/mega/missyou-1.gif", "m": "Kangen 🥹"}, {"s": "bubu/mega/missyou-2.gif", "m": "Kangen 🥹"}, {"s": "bubu/mega/missyou-3.webp", "m": "Kangen 🥹"}, {"s": "bubu/mega/music-1.gif", "m": "Musik 🎵"}, {"s": "bubu/mega/music-2.gif", "m": "Musik 🎵"}, {"s": "bubu/mega/music-3.gif", "m": "Musik 🎵"}, {"s": "bubu/mega/playing-1.gif", "m": "Main 🧸"}, {"s": "bubu/mega/playing-2.gif", "m": "Main 🧸"}, {"s": "bubu/mega/playing-3.gif", "m": "Main 🧸"}, {"s": "bubu/mega/propose-1.webp", "m": "Lamaran 💍"}, {"s": "bubu/mega/propose-2.gif", "m": "Lamaran 💍"}, {"s": "bubu/mega/propose-3.gif", "m": "Lamaran 💍"}, {"s": "bubu/mega/rain-1.webp", "m": "Hujan 🌧️"}, {"s": "bubu/mega/rain-2.webp", "m": "Hujan 🌧️"}, {"s": "bubu/mega/rain-3.webp", "m": "Hujan 🌧️"}, {"s": "bubu/mega/running-1.gif", "m": "Lari 🏃"}, {"s": "bubu/mega/running-2.gif", "m": "Lari 🏃"}, {"s": "bubu/mega/running-3.webp", "m": "Lari 🏃"}, {"s": "bubu/mega/sad-1.gif", "m": "Sedih 🥺"}, {"s": "bubu/mega/sad-2.gif", "m": "Sedih 🥺"}, {"s": "bubu/mega/sad-3.gif", "m": "Sedih 🥺"}, {"s": "bubu/mega/shy-1.gif", "m": "Malu 🙈"}, {"s": "bubu/mega/shy-2.gif", "m": "Malu 🙈"}, {"s": "bubu/mega/shy-3.gif", "m": "Malu 🙈"}, {"s": "bubu/mega/sick-1.gif", "m": "Sakit 🤒"}, {"s": "bubu/mega/sick-2.webp", "m": "Sakit 🤒"}, {"s": "bubu/mega/sick-3.webp", "m": "Sakit 🤒"}, {"s": "bubu/mega/sleep-1.gif", "m": "Tidur 😴"}, {"s": "bubu/mega/sleep-2.gif", "m": "Tidur 😴"}, {"s": "bubu/mega/sleep-3.gif", "m": "Tidur 😴"}, {"s": "bubu/mega/sorry-1.webp", "m": "Maaf 🥺"}, {"s": "bubu/mega/sorry-2.gif", "m": "Maaf 🥺"}, {"s": "bubu/mega/sorry-3.webp", "m": "Maaf 🥺"}, {"s": "bubu/mega/sseeyall-1.gif", "m": "Sseeyall ✨"}, {"s": "bubu/mega/sseeyall-2.gif", "m": "Sseeyall ✨"}, {"s": "bubu/mega/sseeyall-3.gif", "m": "Sseeyall ✨"}, {"s": "bubu/mega/thankyou-1.webp", "m": "Makasih 🙏"}, {"s": "bubu/mega/thankyou-2.webp", "m": "Makasih 🙏"}, {"s": "bubu/mega/thankyou-3.webp", "m": "Makasih 🙏"}, {"s": "bubu/mega/walking-1.gif", "m": "Jalan 🚶"}, {"s": "bubu/mega/walking-2.gif", "m": "Jalan 🚶"}, {"s": "bubu/mega/walking-3.gif", "m": "Jalan 🚶"}, {"s": "bubu/mega/winter-1.webp", "m": "Dingin 🧣"}, {"s": "bubu/mega/winter-2.gif", "m": "Dingin 🧣"}, {"s": "bubu/mega/winter-3.webp", "m": "Dingin 🧣"}, {"s": "bubu/mega/working-1.gif", "m": "Kerja 💼"}, {"s": "bubu/mega/working-2.gif", "m": "Kerja 💼"}, {"s": "bubu/mega/working-3.gif", "m": "Kerja 💼"}, {"s": "bubu/mega/stat-angry-1.jpg", "m": "Ngambek 😤"}, {"s": "bubu/mega/stat-baby-1.gif", "m": "Imut 🐣"}, {"s": "bubu/mega/stat-birthday-1.jpg", "m": "Ultah 🎂"}, {"s": "bubu/mega/stat-blush-1.gif", "m": "Malu-malu 🙈"}, {"s": "bubu/mega/stat-bye-1.jpg", "m": "Dadah 👋"}, {"s": "bubu/mega/stat-cooking-1.webp", "m": "Masak 🍳"}, {"s": "bubu/mega/stat-cry-1.webp", "m": "Sedih 🥺"}, {"s": "bubu/mega/stat-dance-1.jpg", "m": "Nari 💃"}, {"s": "bubu/mega/stat-eating-1.gif", "m": "Makan 🍜"}, {"s": "bubu/mega/stat-fighting-1.jpg", "m": "Berantem 😾"}, {"s": "bubu/mega/stat-flower-1.jpg", "m": "Bunga 🌸"}, {"s": "bubu/mega/stat-goodmorning-1.jpg", "m": "Pagi ☀️"}, {"s": "bubu/mega/stat-goodnight-1.webp", "m": "Malem 🌙"}, {"s": "bubu/mega/stat-happy-1.gif", "m": "Senang 😄"}, {"s": "bubu/mega/stat-heart-1.webp", "m": "Hati 💗"}, {"s": "bubu/mega/stat-hello-1.jpg", "m": "Halo 👋"}, {"s": "bubu/mega/stat-jealous-1.webp", "m": "Cemburu 😒"}, {"s": "bubu/mega/stat-laughing-1.jpg", "m": "Ketawa 😂"}, {"s": "bubu/mega/stat-love-1.webp", "m": "Cinta ❤️"}, {"s": "bubu/mega/stat-missyou-1.jpg", "m": "Kangen 🥹"}, {"s": "bubu/mega/stat-music-1.jpg", "m": "Musik 🎵"}, {"s": "bubu/mega/stat-playing-1.gif", "m": "Main 🧸"}, {"s": "bubu/mega/stat-propose-1.jpg", "m": "Lamaran 💍"}, {"s": "bubu/mega/stat-rain-1.webp", "m": "Hujan 🌧️"}, {"s": "bubu/mega/stat-running-1.jpg", "m": "Lari 🏃"}, {"s": "bubu/mega/stat-shy-1.gif", "m": "Malu 🙈"}, {"s": "bubu/mega/stat-sick-1.jpg", "m": "Sakit 🤒"}, {"s": "bubu/mega/stat-sleep-1.gif", "m": "Tidur 😴"}, {"s": "bubu/mega/stat-sorry-1.gif", "m": "Maaf 🥺"}, {"s": "bubu/mega/stat-thankyou-1.jpg", "m": "Makasih 🙏"}, {"s": "bubu/mega/stat-walking-1.webp", "m": "Jalan 🚶"}, {"s": "bubu/mega/stat-winter-1.jpg", "m": "Dingin 🧣"}, {"s": "bubu/mega/stat-working-1.gif", "m": "Kerja 💼"}];
+const STICKER_WALL = [{"s": "bubu/mega/angry-1.webp", "m": "Ngambek 😤"}, {"s": "bubu/mega/angry-2.gif", "m": "Ngambek 😤"}, {"s": "bubu/mega/angry-3.gif", "m": "Ngambek 😤"}, {"s": "bubu/mega/baby-1.gif", "m": "Imut 🐣"}, {"s": "bubu/mega/baby-2.gif", "m": "Imut 🐣"}, {"s": "bubu/mega/baby-3.gif", "m": "Imut 🐣"}, {"s": "bubu/mega/birthday-3.webp", "m": "Ultah 🎂"}, {"s": "bubu/mega/blush-1.gif", "m": "Malu-malu 🙈"}, {"s": "bubu/mega/blush-2.gif", "m": "Malu-malu 🙈"}, {"s": "bubu/mega/blush-3.gif", "m": "Malu-malu 🙈"}, {"s": "bubu/mega/bye-1.gif", "m": "Dadah 👋"}, {"s": "bubu/mega/bye-2.gif", "m": "Dadah 👋"}, {"s": "bubu/mega/bye-3.webp", "m": "Dadah 👋"}, {"s": "bubu/mega/cooking-1.webp", "m": "Masak 🍳"}, {"s": "bubu/mega/cooking-2.gif", "m": "Masak 🍳"}, {"s": "bubu/mega/cry-3.webp", "m": "Sedih 🥺"}, {"s": "bubu/mega/dance-1.webp", "m": "Nari 💃"}, {"s": "bubu/mega/eating-1.gif", "m": "Makan 🍜"}, {"s": "bubu/mega/eating-2.gif", "m": "Makan 🍜"}, {"s": "bubu/mega/eating-3.gif", "m": "Makan 🍜"}, {"s": "bubu/mega/fighting-2.gif", "m": "Berantem 😾"}, {"s": "bubu/mega/flower-2.gif", "m": "Bunga 🌸"}, {"s": "bubu/mega/flower-3.gif", "m": "Bunga 🌸"}, {"s": "bubu/mega/gaming-1.webp", "m": "Main Game 🎮"}, {"s": "bubu/mega/gaming-2.gif", "m": "Main Game 🎮"}, {"s": "bubu/mega/gaming-3.gif", "m": "Main Game 🎮"}, {"s": "bubu/mega/goodmorning-1.gif", "m": "Pagi ☀️"}, {"s": "bubu/mega/goodmorning-2.gif", "m": "Pagi ☀️"}, {"s": "bubu/mega/goodmorning-3.webp", "m": "Pagi ☀️"}, {"s": "bubu/mega/goodnight-1.gif", "m": "Malem 🌙"}, {"s": "bubu/mega/goodnight-2.webp", "m": "Malem 🌙"}, {"s": "bubu/mega/happy-1.gif", "m": "Senang 😄"}, {"s": "bubu/mega/happy-2.gif", "m": "Senang 😄"}, {"s": "bubu/mega/happy-3.gif", "m": "Senang 😄"}, {"s": "bubu/mega/heart-1.webp", "m": "Hati 💗"}, {"s": "bubu/mega/heart-2.gif", "m": "Hati 💗"}, {"s": "bubu/mega/heart-3.gif", "m": "Hati 💗"}, {"s": "bubu/mega/hello-1.gif", "m": "Halo 👋"}, {"s": "bubu/mega/hug-1.gif", "m": "Peluk 🤗"}, {"s": "bubu/mega/hug-2.gif", "m": "Peluk 🤗"}, {"s": "bubu/mega/hug-3.gif", "m": "Peluk 🤗"}, {"s": "bubu/mega/jealous-1.gif", "m": "Cemburu 😒"}, {"s": "bubu/mega/jealous-2.gif", "m": "Cemburu 😒"}, {"s": "bubu/mega/jealous-3.gif", "m": "Cemburu 😒"}, {"s": "bubu/mega/kiss-1.webp", "m": "Cium 😘"}, {"s": "bubu/mega/kiss-2.gif", "m": "Cium 😘"}, {"s": "bubu/mega/kiss-3.gif", "m": "Cium 😘"}, {"s": "bubu/mega/laughing-1.webp", "m": "Ketawa 😂"}, {"s": "bubu/mega/laughing-2.gif", "m": "Ketawa 😂"}, {"s": "bubu/mega/laughing-3.gif", "m": "Ketawa 😂"}, {"s": "bubu/mega/love-1.gif", "m": "Cinta ❤️"}, {"s": "bubu/mega/love-2.gif", "m": "Cinta ❤️"}, {"s": "bubu/mega/love-3.gif", "m": "Cinta ❤️"}, {"s": "bubu/mega/missyou-1.gif", "m": "Kangen 🥹"}, {"s": "bubu/mega/missyou-2.gif", "m": "Kangen 🥹"}, {"s": "bubu/mega/music-1.gif", "m": "Musik 🎵"}, {"s": "bubu/mega/music-3.gif", "m": "Musik 🎵"}, {"s": "bubu/mega/playing-1.gif", "m": "Main 🧸"}, {"s": "bubu/mega/playing-2.gif", "m": "Main 🧸"}, {"s": "bubu/mega/playing-3.gif", "m": "Main 🧸"}, {"s": "bubu/mega/propose-1.webp", "m": "Lamaran 💍"}, {"s": "bubu/mega/propose-2.gif", "m": "Lamaran 💍"}, {"s": "bubu/mega/propose-3.gif", "m": "Lamaran 💍"}, {"s": "bubu/mega/rain-2.webp", "m": "Hujan 🌧️"}, {"s": "bubu/mega/running-2.gif", "m": "Lari 🏃"}, {"s": "bubu/mega/running-3.webp", "m": "Lari 🏃"}, {"s": "bubu/mega/sad-1.gif", "m": "Sedih 🥺"}, {"s": "bubu/mega/sad-2.gif", "m": "Sedih 🥺"}, {"s": "bubu/mega/sad-3.gif", "m": "Sedih 🥺"}, {"s": "bubu/mega/shy-1.gif", "m": "Malu 🙈"}, {"s": "bubu/mega/shy-2.gif", "m": "Malu 🙈"}, {"s": "bubu/mega/shy-3.gif", "m": "Malu 🙈"}, {"s": "bubu/mega/sick-2.webp", "m": "Sakit 🤒"}, {"s": "bubu/mega/sick-3.webp", "m": "Sakit 🤒"}, {"s": "bubu/mega/sleep-1.gif", "m": "Tidur 😴"}, {"s": "bubu/mega/sleep-2.gif", "m": "Tidur 😴"}, {"s": "bubu/mega/sleep-3.gif", "m": "Tidur 😴"}, {"s": "bubu/mega/sorry-2.gif", "m": "Maaf 🥺"}, {"s": "bubu/mega/sseeyall-1.gif", "m": "Sseeyall ✨"}, {"s": "bubu/mega/sseeyall-2.gif", "m": "Sseeyall ✨"}, {"s": "bubu/mega/sseeyall-3.gif", "m": "Sseeyall ✨"}, {"s": "bubu/mega/thankyou-1.webp", "m": "Makasih 🙏"}, {"s": "bubu/mega/walking-1.gif", "m": "Jalan 🚶"}, {"s": "bubu/mega/walking-2.gif", "m": "Jalan 🚶"}, {"s": "bubu/mega/walking-3.gif", "m": "Jalan 🚶"}, {"s": "bubu/mega/winter-3.webp", "m": "Dingin 🧣"}, {"s": "bubu/mega/working-1.gif", "m": "Kerja 💼"}, {"s": "bubu/mega/working-2.gif", "m": "Kerja 💼"}, {"s": "bubu/mega/working-3.gif", "m": "Kerja 💼"}, {"s": "bubu/mega/stat-angry-1.jpg", "m": "Ngambek 😤"}, {"s": "bubu/mega/stat-baby-1.gif", "m": "Imut 🐣"}, {"s": "bubu/mega/stat-birthday-1.jpg", "m": "Ultah 🎂"}, {"s": "bubu/mega/stat-blush-1.gif", "m": "Malu-malu 🙈"}, {"s": "bubu/mega/stat-bye-1.jpg", "m": "Dadah 👋"}, {"s": "bubu/mega/stat-cooking-1.webp", "m": "Masak 🍳"}, {"s": "bubu/mega/stat-cry-1.webp", "m": "Sedih 🥺"}, {"s": "bubu/mega/stat-dance-1.jpg", "m": "Nari 💃"}, {"s": "bubu/mega/stat-eating-1.gif", "m": "Makan 🍜"}, {"s": "bubu/mega/stat-fighting-1.jpg", "m": "Berantem 😾"}, {"s": "bubu/mega/stat-flower-1.jpg", "m": "Bunga 🌸"}, {"s": "bubu/mega/stat-goodnight-1.webp", "m": "Malem 🌙"}, {"s": "bubu/mega/stat-happy-1.gif", "m": "Senang 😄"}, {"s": "bubu/mega/stat-heart-1.webp", "m": "Hati 💗"}, {"s": "bubu/mega/stat-hello-1.jpg", "m": "Halo 👋"}, {"s": "bubu/mega/stat-jealous-1.webp", "m": "Cemburu 😒"}, {"s": "bubu/mega/stat-love-1.webp", "m": "Cinta ❤️"}, {"s": "bubu/mega/stat-missyou-1.jpg", "m": "Kangen 🥹"}, {"s": "bubu/mega/stat-music-1.jpg", "m": "Musik 🎵"}, {"s": "bubu/mega/stat-playing-1.gif", "m": "Main 🧸"}, {"s": "bubu/mega/stat-propose-1.jpg", "m": "Lamaran 💍"}, {"s": "bubu/mega/stat-rain-1.webp", "m": "Hujan 🌧️"}, {"s": "bubu/mega/stat-running-1.jpg", "m": "Lari 🏃"}, {"s": "bubu/mega/stat-shy-1.gif", "m": "Malu 🙈"}, {"s": "bubu/mega/stat-sick-1.jpg", "m": "Sakit 🤒"}, {"s": "bubu/mega/stat-sleep-1.gif", "m": "Tidur 😴"}, {"s": "bubu/mega/stat-sorry-1.gif", "m": "Maaf 🥺"}, {"s": "bubu/mega/stat-thankyou-1.jpg", "m": "Makasih 🙏"}, {"s": "bubu/mega/stat-walking-1.webp", "m": "Jalan 🚶"}, {"s": "bubu/mega/stat-winter-1.jpg", "m": "Dingin 🧣"}, {"s": "bubu/mega/stat-working-1.gif", "m": "Kerja 💼"}];
 
 /* ============================================================
    GELOMBANG EKSPANSI — games, pabrik kata, utilitas
    ============================================================ */
-const BUBU_ALL = ["bubu/bubu-peluk.gif","bubu/bubu-cium.gif","bubu/bubu-cium2.gif","bubu/bubu-cium3.gif","bubu/bubu-dekat.gif","bubu/bubu-mawar.gif","bubu/bubu-tenang.gif","bubu/bubu-halo.gif","bubu/bubu-tidur.gif","bubu/bubu-tidur2.gif","bubu/bubu-tidur3.webp","bubu/bubu-sedih.gif","bubu/bubu-khawatir.gif","bubu/bubu-datar.gif","bubu/bubu-malam.gif","bubu/bubu-makan.gif","bubu/bubu-makan2.gif","bubu/bubu-makan3.gif","bubu/bubu-main.gif","bubu/bubu-boba.gif","bubu/bubu-santai.gif","bubu/bubu-insomnia.gif","bubu/bubu-kue.gif","bubu/bubu-lucu.gif","bubu/bubu-ngantuk.gif","bubu/bubu-intip.gif","bubu/bubu-nyengir.gif","bubu/bubu-nempel.gif","bubu/bubu-tepok.gif","bubu/bubu-jalan2.gif","bubu/bubu-berdua.gif","bubu/bubu-tengkurap.gif","bubu/bubu-kamar.gif","bubu/bubu-sayang.gif","bubu/bubu-love.png"];
-/* ---- Dinding Stiker "Dunia Bubu Dudu" (muat bertahap) ---- */
+const BUBU_ALL = ["bubu/bubu-peluk.gif","bubu/bubu-cium.gif","bubu/bubu-cium2.gif","bubu/bubu-cium3.gif","bubu/bubu-dekat.gif","bubu/bubu-mawar.gif","bubu/bubu-tenang.gif","bubu/bubu-halo.gif","bubu/bubu-tidur.gif","bubu/bubu-tidur2.gif","bubu/bubu-tidur3.webp","bubu/bubu-sedih.gif","bubu/bubu-khawatir.gif","bubu/bubu-datar.gif","bubu/bubu-malam.gif","bubu/bubu-makan.gif","bubu/bubu-makan2.gif","bubu/bubu-makan3.gif","bubu/bubu-main.gif","bubu/bubu-boba.gif","bubu/bubu-santai.gif","bubu/bubu-insomnia.gif","bubu/bubu-kue.gif","bubu/bubu-lucu.gif","bubu/bubu-ngantuk.gif","bubu/bubu-intip.gif","bubu/bubu-nyengir.gif","bubu/bubu-nempel.gif","bubu/bubu-tepok.gif","bubu/bubu-jalan2.gif","bubu/bubu-berdua.gif","bubu/bubu-tengkurap.gif","bubu/bubu-kamar.gif","bubu/bubu-sayang.gif","bubu/love-alpha.webp"];
+/* ---- Dinding Stiker RAKSASA "Dunia Bubu Dudu" (mega + full pool) ---- */
+const WALL_LABELS = { cium: "Cium 😘", peluk: "Peluk 🤗", sayang: "Sayang ❤️", tidur: "Bobok 😴", makan: "Mam 🍰", sedih: "Sedih 🥺", marah: "Ngambek 😤", ketawa: "Ketawa 😂", malu: "Malu 🙈", sakit: "Sakit 🤒", kerja: "Sibuk 💼", musik: "Musik 🎵", main: "Main 🎮", mandi: "Segar 🛁", hujan: "Hujan 🌧️", ultah: "Ultah 🎂", bunga: "Bunga 🌹", pagi: "Pagi 🌅", hai: "Hai 👋", kaget: "Kaget 😲", dingin: "Dingin ❄️", jalan: "Jalan 🛵", olahraga: "Sport 🏃", nikah: "Nikah 💍", campuran: "Campuran ✨" };
 (function () {
-  const wall = $("stickerWall"); if (!wall || typeof STICKER_WALL === "undefined") return;
+  const wall = $("stickerWall"); if (!wall) return;
+  const pool = [];
+  if (typeof STICKER_WALL !== "undefined") STICKER_WALL.forEach(w => pool.push({ s: w.s, m: [w.m] }));
+  if (typeof FULL_POOL !== "undefined") FULL_POOL.forEach(w => pool.push({ s: w.s, m: w.m.map(k => WALL_LABELS[k] || k) }));
+  const counter = $("wallCounter");
+  if (counter) counter.textContent = `🎉 ${pool.length.toLocaleString("id-ID")} stiker Bubu Dudu asli terkumpul di sini!`;
+  const counts = {};
+  pool.forEach(w => w.m.forEach(l => { counts[l] = (counts[l] || 0) + 1; }));
+  const labels = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).slice(0, 18);
+  let filter = "Semua", shown = 0;
   const PAGE = 24;
-  let shown = 0;
+  const chips = $("wallChips");
   const moreBtn = document.createElement("button");
   moreBtn.className = "btn btn-ghost"; moreBtn.style.gridColumn = "1 / -1";
+  function filtered() { return filter === "Semua" ? pool : pool.filter(w => w.m.includes(filter)); }
   function renderMore() {
+    const list = filtered();
     const frag = document.createDocumentFragment();
-    STICKER_WALL.slice(shown, shown + PAGE).forEach(item => {
+    list.slice(shown, shown + PAGE).forEach(item => {
       const b = document.createElement("button");
       b.type = "button";
-      b.innerHTML = `<img src="${item.s}" alt="Stiker Bubu Dudu — ${escapeHtml(item.m)}" loading="lazy" /><span style="font-size:11px;font-weight:700">${escapeHtml(item.m)}</span>`;
+      const label = item.m[0] || "Bubu Dudu";
+      b.innerHTML = `<img src="${item.s}" alt="Stiker Bubu Dudu — ${escapeHtml(label)}" loading="lazy" /><span style="font-size:11px;font-weight:700">${escapeHtml(label)}</span>`;
       b.addEventListener("click", () => {
-        $("stickerMsg").textContent = `Stiker "${item.m}" — Bubu & Dudu ikut merayakan harimu, Mi Amor.`;
+        $("stickerMsg").textContent = `Stiker "${label}" — Bubu & Dudu ikut merayakan harimu, Bebi.`;
         popSound(); burstHearts(3);
       });
       frag.appendChild(b);
     });
     shown += PAGE;
     wall.insertBefore(frag, moreBtn);
-    moreBtn.textContent = shown < STICKER_WALL.length ? `Muat Lagi 🎞️ (${shown}/${STICKER_WALL.length})` : "Udah semua — 146 stiker! 🎉";
-    moreBtn.disabled = shown >= STICKER_WALL.length;
+    moreBtn.textContent = shown < list.length ? `Muat Lagi 🎞️ (${Math.min(shown, list.length)}/${list.length})` : `Udah semua — ${list.length} stiker! 🎉`;
+    moreBtn.disabled = shown >= list.length;
+  }
+  if (chips) {
+    ["Semua", ...labels].forEach(l => {
+      const c = document.createElement("button");
+      c.type = "button"; c.textContent = l === "Semua" ? `Semua (${pool.length})` : `${l} (${counts[l]})`;
+      if (l === "Semua") c.className = "active";
+      c.addEventListener("click", () => {
+        filter = l; shown = 0;
+        chips.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+        c.classList.add("active");
+        wall.querySelectorAll("button:not(:last-child)").forEach(x => x.remove());
+        renderMore(); popSound();
+      });
+      chips.appendChild(c);
+    });
   }
   wall.appendChild(moreBtn);
   moreBtn.addEventListener("click", renderMore);
   renderMore();
 })();
 
-/* ---- Hujan stiker dari mega pool ---- */
-const MEGA_RAIN = (typeof STICKER_WALL !== "undefined")
-  ? STICKER_WALL.filter(w => /\.(gif|webp)$/i.test(w.s)).slice(0, 60).map(w => w.s) : [];
+/* ---- Hujan stiker: HANYA aset ber-alpha asli (tidak ada kotak putih) ---- */
+const MEGA_ALPHA = ["bubu/mega/angry-3.gif", "bubu/mega/birthday-3.webp", "bubu/mega/cooking-1.webp", "bubu/mega/cry-3.webp", "bubu/mega/gaming-1.webp", "bubu/mega/gaming-2.gif", "bubu/mega/goodmorning-1.gif", "bubu/mega/heart-1.webp", "bubu/mega/hug-2.gif", "bubu/mega/kiss-3.gif", "bubu/mega/laughing-3.gif", "bubu/mega/love-2.gif", "bubu/mega/love-3.gif", "bubu/mega/missyou-1.gif", "bubu/mega/propose-1.webp", "bubu/mega/rain-2.webp", "bubu/mega/running-2.gif", "bubu/mega/sick-2.webp", "bubu/mega/sick-3.webp", "bubu/mega/sleep-1.gif", "bubu/mega/stat-cooking-1.webp", "bubu/mega/stat-heart-1.webp", "bubu/mega/stat-walking-1.webp", "bubu/mega/thankyou-1.webp", "bubu/mega/winter-3.webp", "bubu/mega/working-1.gif", "bubu/mini/mini-circle.png", "bubu/mini/mini-halo.png", "bubu/mini/mini-pocky.png"];
+const FULL_ALPHA = (typeof FULL_POOL !== "undefined") ? FULL_POOL.filter(w => w.a).map(w => w.s) : [];
+const MEGA_RAIN = MEGA_ALPHA.concat(FULL_ALPHA);
 function bearRainMega(n) {
-  if (!MEGA_RAIN.length) return bearRain(n);
-  const layer = $("rainLayer");
+  if (window.__fxRain) { window.__fxRain(n, MEGA_RAIN); return; }
+  const layer = $("rainLayer"); if (!layer) return;
   for (let i = 0; i < n; i++) {
     const item = document.createElement("span");
     item.className = "rain-item";
@@ -2442,7 +2721,7 @@ function photoCategory(src, caption) {
       b.className = "ttt-cell"; b.addEventListener("click", () => play(i, b));
       grid.appendChild(b);
     });
-    $("tttMsg").textContent = "Giliran kamu, sayang.";
+    $("tttMsg").textContent = "Giliran kamu, Bebi.";
   }
   function win(bd) {
     const L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -2599,7 +2878,7 @@ function photoCategory(src, caption) {
       const ms = Math.round(performance.now() - t0);
       state = "idle"; box.classList.remove("go");
       box.textContent = `⚡ ${ms} ms!`;
-      $("reactMsg").textContent = ms < 250 ? "Secepat itu?! Kangenmu memang level kilat. Aku juga, tahu." : ms < 450 ? "Cepat! Kangen yang terlatih dengan baik." : "Pelan-pelan aja, sayang. Kangen nggak harus balapan — yang penting sampai.";
+      $("reactMsg").textContent = ms < 250 ? "Secepat itu?! Kangenmu memang level kilat. Aku juga, tahu." : ms < 450 ? "Cepat! Kangen yang terlatih dengan baik." : "Pelan-pelan aja, Bebi. Kangen nggak harus balapan — yang penting sampai.";
     }
   });
 })();
@@ -2849,7 +3128,7 @@ const BOTIL_WORDS = {
   "enak": "ena",
   "cium": "cup"
 };
-const BOTIL_PROTECT = ["Shalmaria Lastrima", "Shalmaria", "Mi Amor", "Farhan", "Bubu", "Dudu", "Yier", "Wingstop", "Mercu Buana", "S.Psi", "Braga"];
+const BOTIL_PROTECT = ["Shalmaria Lastrima", "Shalmaria", "Mi Amor", "Bebi", "Farhan", "Bubu", "Dudu", "Yier", "Wingstop", "Mercu Buana", "S.Psi", "Braga"];
 const BOTIL_KEYS = Object.keys(BOTIL_WORDS).sort(function (a, b) { return b.length - a.length; });
 const BOTIL_RE = new RegExp("(^|[^A-Za-zÀ-ÿ])(" + BOTIL_KEYS.join("|") + ")(?![A-Za-zÀ-ÿ])", "gi");
 
@@ -2981,3 +3260,1745 @@ function setBotilMode(on, save) {
 // Buat dipakai generator/konten dinamis lain bila perlu
 window.botilizeText = botilizeText;
 window.setBotilMode = setBotilMode;
+
+/* ============================================================
+   WAVE 3 — MESIN EFEK ANTI-LAG (satu canvas, satu rAF, pooling)
+   Semua efek partikel lama (confetti DOM, hati DOM, hujan stiker
+   DOM) dialihkan ke sini. Anggaran global keras: maks 120
+   partikel hidup; spam tombol digabung jadi satu pertunjukan.
+   ============================================================ */
+(function () {
+  const MAX = 120;
+  const PALETTE = ["#FF5C8A", "#FF9E00", "#FFC7D6", "#B07D4F", "#FF6B9D", "#F25C00"];
+  let canvas = null, ctx = null, raf = 0, running = false, hidden = false;
+  const pool = [];            // partikel hidup (objek dipakai ulang)
+  const dead = [];            // objek bekas untuk dipakai lagi
+  const imgCache = new Map(); // url -> Image
+  const lastRun = { confetti: 0, hearts: 0, rain: 0, burst: 0 };
+  const COOLDOWN = { confetti: 800, hearts: 350, rain: 1200, burst: 120 };
+
+  function reducedMotion() {
+    try {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+      if (document.body && /reduce|tenang/i.test(document.body.className)) return true;
+    } catch (e) {}
+    return false;
+  }
+  function ensureCanvas() {
+    if (canvas) return ctx !== null;
+    try {
+      canvas = document.createElement("canvas");
+      canvas.id = "fxCanvas";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.appendChild(canvas);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(innerWidth * dpr);
+      canvas.height = Math.floor(innerHeight * dpr);
+      ctx = canvas.getContext ? canvas.getContext("2d") : null;
+      if (ctx) ctx.scale(dpr, dpr);
+    } catch (e) { ctx = null; }
+    return ctx !== null;
+  }
+  let resizeT = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => { canvas = null; }, 250);
+  });
+  document.addEventListener("visibilitychange", () => {
+    hidden = document.hidden;
+    if (hidden && running) { cancelAnimationFrame(raf); running = false; }
+    else if (!hidden && pool.length) start();
+  });
+
+  function obtain() {
+    if (pool.length >= MAX) {
+      const old = pool.shift();       // daur ulang yang paling tua, instan
+      if (old) dead.push(old);
+    }
+    return dead.pop() || {};
+  }
+  function add(p) { const o = obtain(); Object.assign(o, p); pool.push(o); start(); }
+  function countKind(k) { let n = 0; for (const p of pool) if (p.kind === k) n++; return n; }
+
+  function start() {
+    if (running || hidden || !pool.length) return;
+    ensureCanvas();
+    running = true;
+    raf = requestAnimationFrame(tick);
+  }
+  let lastT = 0;
+  function tick(t) {
+    if (!running) return;
+    const dt = Math.min(50, t - (lastT || t)); lastT = t;
+    const f = dt / 16.7;
+    for (let i = pool.length - 1; i >= 0; i--) {
+      const p = pool[i];
+      p.life -= dt;
+      if (p.life <= 0) { pool.splice(i, 1); dead.push(p); continue; }
+      p.vy += (p.grav || 0) * f;
+      p.x += p.vx * f; p.y += p.vy * f;
+      p.rot += (p.vr || 0) * f;
+      if (p.kind === "confetti") p.x += Math.sin((p.life + p.seed) / 160) * 0.7 * f;
+      if (p.kind === "img" && p.y > innerHeight + 90) { pool.splice(i, 1); dead.push(p); }
+    }
+    draw();
+    if (pool.length) raf = requestAnimationFrame(tick);
+    else { running = false; if (ctx) ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  function drawHeart(x, y, s, color, alpha) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = alpha;
+    ctx.fillStyle = color; ctx.beginPath();
+    ctx.moveTo(0, 3);
+    ctx.bezierCurveTo(-5, -2, -2.6, -6, 0, -3.4);
+    ctx.bezierCurveTo(2.6, -6, 5, -2, 0, 3);
+    ctx.fill(); ctx.restore();
+  }
+  function draw() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of pool) {
+      const a = Math.max(0, Math.min(1, p.life / 350));
+      if (p.kind === "heart") drawHeart(p.x, p.y, p.size / 5, p.color, a);
+      else if (p.kind === "confetti") {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = a;
+        ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); ctx.restore();
+      } else if (p.kind === "spark") {
+        ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size / 4, 0, 7); ctx.fill(); ctx.restore();
+      } else if (p.kind === "star") {
+        ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = p.color; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 9, p.y - p.vy * 9); ctx.stroke();
+        drawHeart(p.x, p.y, 1.1, p.color, a); ctx.restore();
+      } else if (p.kind === "img") {
+        const im = imgCache.get(p.src);
+        if (im && im.complete && im.naturalWidth) {
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.min(1, a + 0.25);
+          ctx.drawImage(im, -p.size / 2, -p.size / 2, p.size, p.size); ctx.restore();
+        }
+      }
+    }
+  }
+  function imgFor(src) {
+    if (!imgCache.has(src)) {
+      if (imgCache.size > 28) imgCache.delete(imgCache.keys().next().value);
+      const im = new Image(); im.src = src; imgCache.set(src, im);
+    }
+    return imgCache.get(src);
+  }
+  const R = Math.random;
+
+  /* ---- API efek (menimpa versi DOM lama) ---- */
+  window.__fxSpawnConfetti = function (count) {
+    if (reducedMotion()) count = Math.min(count, 10);
+    const now = performance.now();
+    if (now - lastRun.confetti < COOLDOWN.confetti) count = Math.min(count, Math.max(0, 46 - countKind("confetti")));
+    lastRun.confetti = now;
+    for (let i = 0; i < count; i++) add({
+      kind: "confetti", x: R() * innerWidth, y: -20 - R() * innerHeight * 0.35,
+      vx: (R() - 0.5) * 1.6, vy: 2 + R() * 2.6, grav: 0.012, rot: R() * 6.3, vr: (R() - 0.5) * 0.24,
+      size: 7 + R() * 8, color: PALETTE[(R() * PALETTE.length) | 0], life: 2600 + R() * 1400, seed: R() * 900
+    });
+    return pool.length;
+  };
+  window.__fxBurstHearts = function (n, x, y) {
+    if (reducedMotion()) n = Math.min(n, 4);
+    const now = performance.now();
+    if (now - lastRun.hearts < COOLDOWN.hearts) n = Math.min(n, Math.max(0, 30 - countKind("heart")));
+    lastRun.hearts = now;
+    const cx = x != null ? x : innerWidth / 2, cy = y != null ? y : innerHeight * 0.55;
+    for (let i = 0; i < n; i++) add({
+      kind: "heart", x: cx + (R() - 0.5) * 130, y: cy + (R() - 0.5) * 40,
+      vx: (R() - 0.5) * 1.1, vy: -1.2 - R() * 1.8, grav: -0.008, rot: 0, vr: 0,
+      size: 11 + R() * 15, color: PALETTE[(R() * PALETTE.length) | 0], life: 1500 + R() * 900, seed: R() * 900
+    });
+    return pool.length;
+  };
+  window.__fxTapHeart = function (x, y) {
+    add({ kind: "heart", x, y, vx: (R() - 0.5) * 0.5, vy: -1.6, grav: -0.01, rot: 0, vr: 0, size: 15, color: "#FF5C8A", life: 950, seed: 0 });
+    for (let i = 0; i < 3; i++) add({ kind: "spark", x, y, vx: (R() - 0.5) * 2.4, vy: -R() * 2, grav: 0.03, rot: 0, vr: 0, size: 8, color: PALETTE[(R() * 3) | 0], life: 550, seed: 0 });
+  };
+  window.__fxSparkBurst = function (x, y) {
+    const now = performance.now();
+    if (now - lastRun.burst < COOLDOWN.burst) return;
+    lastRun.burst = now;
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * 6.28;
+      add({ kind: "spark", x, y, vx: Math.cos(a) * (1.4 + R()), vy: Math.sin(a) * (1.4 + R()), grav: 0.015, rot: 0, vr: 0, size: 9, color: PALETTE[(R() * PALETTE.length) | 0], life: 620, seed: 0 });
+    }
+  };
+  window.__fxShootingStar = function () {
+    add({ kind: "star", x: innerWidth * (0.25 + R() * 0.6), y: innerHeight * (0.08 + R() * 0.2), vx: 5.5 + R() * 3, vy: 2.4 + R() * 1.4, grav: 0, rot: 0, vr: 0, size: 10, color: "#FFD166", life: 1150, seed: 0 });
+  };
+  window.__fxRain = function (n, sources) {
+    if (reducedMotion()) n = Math.min(n, 4);
+    const now = performance.now();
+    if (now - lastRun.rain < COOLDOWN.rain) n = Math.min(n, Math.max(0, 22 - countKind("img")));
+    lastRun.rain = now;
+    if (!sources || !sources.length) return;
+    for (let i = 0; i < n; i++) {
+      const src = sources[(R() * sources.length) | 0];
+      imgFor(src);
+      add({ kind: "img", src, x: R() * innerWidth, y: -70 - R() * innerHeight * 0.4, vx: (R() - 0.5) * 0.5, vy: 1.7 + R() * 1.7, grav: 0.004, rot: (R() - 0.5) * 0.5, vr: (R() - 0.5) * 0.01, size: 46 + R() * 42, life: 9000, seed: 0 });
+    }
+    return pool.length;
+  };
+  window.__fx = {
+    MAX, alive: () => pool.length, countKind,
+    reset: () => { pool.length = 0; dead.length = 0; }
+  };
+})();
+
+/* Timpa fungsi efek lama dengan versi mesin canvas */
+function spawnConfetti(count) { return window.__fxSpawnConfetti(count || 40); }
+function burstHearts(n) { return window.__fxBurstHearts(n || 10); }
+function spawnTapHeart(x, y) { return window.__fxTapHeart(x, y); }
+function spawnSparkBurst(x, y) { return window.__fxSparkBurst(x, y); }
+function spawnShootingStar() { return window.__fxShootingStar(); }
+function bearRain(count) {
+  const srcs = (typeof MEGA_RAIN !== "undefined" && MEGA_RAIN.length) ? MEGA_RAIN : ["bubu/love-alpha.webp"];
+  return window.__fxRain(count || 10, srcs);
+}
+
+/* ============================================================
+   WAVE 3 — TAMAN BERMAIN BEBI (bagian 1: generator & alat)
+   ============================================================ */
+(function () {
+  const root = document.getElementById("tbRoot");
+  if (!root || typeof WORDS === "undefined") return;
+  const grid = document.createElement("div");
+  grid.className = "tb-grid";
+  root.appendChild(grid);
+  const R = Math.random;
+  const pick = arr => arr[(R() * arr.length) | 0];
+  function card(title, desc) {
+    const c = document.createElement("div");
+    c.className = "tb-card";
+    c.innerHTML = `<h3>${title}</h3>` + (desc ? `<p class="tb-desc">${desc}</p>` : "");
+    grid.appendChild(c);
+    return c;
+  }
+  function out(c, initial) {
+    const o = document.createElement("div");
+    o.className = "tb-out"; o.textContent = initial || "—";
+    c.appendChild(o); return o;
+  }
+  function btn(c, label, fn) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.textContent = label;
+    b.addEventListener("click", () => { popSound(); fn(); });
+    c.appendChild(b); return b;
+  }
+  function genCard(title, desc, cat, label) {
+    const c = card(title, desc), o = out(c, "Tekan tombolnya ya, Bebi.");
+    btn(c, label || "Kasih 💌", () => { o.textContent = wordBag(cat); burstHearts(2); });
+    return c;
+  }
+  const pad2 = n => String(n).padStart(2, "0");
+  const todayKey = () => { const d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+  function seedRand(s) {
+    let h = 2166136261;
+    for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+    return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  }
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  /* ---- 13 generator dari bank kata baru ---- */
+  genCard("Kata Sebelum Bobok 🌙", "Satu kalimat manis penutup hari, tiap tekan beda.", "bobok", "Bisikin 🌙");
+  genCard("Alasan Senyum Hari Ini 😊", "Kalau lagi manyun, tekan ini. Senyumnya nular.", "senyum", "Cari Alasan 😊");
+  genCard("Pembuka Chat Buat Farhan 💬", "Bingung mau chat apa? Pakai ini, tinggal salin.", "pembukaChat", "Kasih Pembuka 💬");
+  genCard("Menu Mam Buat Bebi 🍜", "Keputusan mam hari ini biar nggak debat.", "menuMam", "Tentuin Menu 🍜");
+  genCard("Cuaca Hati ☁️", "Ramalan cuaca khusus di hati Bebi hari ini.", "cuacaHati", "Cek Cuaca ☁️");
+  genCard("Gombalan Receh 😜", "Receh tapi tulus. Efek samping: senyum-senyum sendiri.", "gombal", "Gombalin 😜");
+  genCard("Pantun Mini Dua Baris 🎋", "Pantun pendek buat diselipin di chat.", "pantunMini", "Kasih Pantun 🎋");
+  genCard("Kata Rindu 💭", "Buat hari-hari pas kita lagi jauh.", "rinduKata", "Ungkapin 💭");
+  genCard("Kata Mimpi ✨", "Doa kecil sebelum mimpi indah.", "mimpi", "Bisikin ✨");
+  genCard("Kata Peluk 🤗", "Peluk dalam bentuk kata, sah dipakai kapan aja.", "pelukKata", "Peluk 🤗");
+  genCard("Kata Maaci 🥹", "Terima kasih versi paling tulus.", "maaciKata", "Bilang Maaci 🥹");
+  genCard("Selamat Pagi Spesial 🌅", "Sapaan pagi yang nggak itu-itu aja.", "selamatPagi", "Sapa Pagi 🌅");
+
+  /* ---- Ramalan cinta harian (tetap sepanjang hari) ---- */
+  (function () {
+    const c = card("Ramalan Cinta Harian 🔮", "Ramalan hari ini tetap — kayak sayangku, nggak berubah-ubah.");
+    const o = out(c, "Ramalan hari ini belum dibuka.");
+    btn(c, "Buka Ramalan 🔮", () => {
+      const rnd = seedRand("ramalan" + todayKey());
+      const lines = WORDS.ramalan;
+      o.textContent = lines[Math.floor(rnd() * lines.length)];
+      burstHearts(4);
+    });
+  })();
+
+  /* ---- Puisi nama (akrostik SHALMARIA) ---- */
+  (function () {
+    const c = card("Puisi Nama Buat Bebi 📝", "Setiap huruf namamu punya barisnya sendiri.");
+    const o = out(c, "Tekan tombolnya, puisinya kebuka baris demi baris.");
+    const AKRO = [
+      ["S", "Selalu jadi alasan senyumku pulang kerja."],
+      ["H", "Hadirmu bikin hari yang biasa jadi istimewa."],
+      ["A", "Aku bersyukur semesta mempertemukan kita."],
+      ["L", "Lelahku hilang tiap dengar suaramu."],
+      ["M", "Manismu nggak pernah gagal bikin aku meleleh."],
+      ["A", "Aku janji nemenin langkahmu, termasuk sidang-sidang hidup berikutnya."],
+      ["R", "Rumah buatku itu sederhana: di mana ada kamu."],
+      ["I", "Indah itu kamu, tanpa perlu definisi lain."],
+      ["A", "Akhirnya selalu kamu — hari ini, besok, seterusnya."]
+    ];
+    btn(c, "Baca Puisinya 📝", () => {
+      o.innerHTML = AKRO.map(([l, t]) => `<b>${l}</b> — ${escapeHtml(t)}`).join("<br>");
+      burstHearts(5);
+    });
+  })();
+
+  /* ---- Pantun nama ---- */
+  (function () {
+    const c = card("Pantun Nama 🎋", "Pantun yang bintang utamanya nama Bebi.");
+    const o = out(c, "Satu pantun, khusus hari ini.");
+    const T = [
+      "Pergi ke pasar beli pepaya,\npulangnya mampir beli kelapa.\nShalmaria senyum sedikit saja,\nhatiku langsung lupa dunia.",
+      "Bunga melati di tepi taman,\nharumnya sampai ke ujung desa.\nShalmaria itu bukan sekadar teman,\ndia rumah, dia segalanya.",
+      "Naik perahu ke tengah danau,\nlihat bintang jatuh satu-satu.\nShalmaria, kalau kamu mau tahu,\ndoaku tiap malam selalu tentangmu.",
+      "Burung merpati terbang ke awan,\nhinggap sebentar di dahan jati.\nShalmaria lulusan kebanggaan,\nS.Psi cantik pemilik hati."
+    ];
+    let i = 0;
+    btn(c, "Kasih Pantun 🎋", () => { o.innerHTML = escapeHtml(T[i++ % T.length]).replace(/\n/g, "<br>"); });
+  })();
+
+  /* ---- Bintang nama ---- */
+  (function () {
+    const c = card("Rasi Bintang Nama 🌌", "Tulis nama, langit malam gambar rasi bintangnya.");
+    const inp = document.createElement("input");
+    inp.type = "text"; inp.value = "Shalmaria"; inp.maxLength = 18; inp.setAttribute("aria-label", "Nama");
+    c.appendChild(inp);
+    const pre = document.createElement("pre");
+    pre.className = "tb-out"; pre.style.fontFamily = "monospace"; pre.style.lineHeight = "1.25"; pre.textContent = "—";
+    c.appendChild(pre);
+    btn(c, "Gambar Rasinya 🌌", () => {
+      const name = (inp.value || "Bebi").trim();
+      const rnd = seedRand("rasi" + name.toLowerCase());
+      let s = "";
+      for (let y = 0; y < 7; y++) {
+        for (let x = 0; x < 26; x++) s += rnd() < 0.13 ? (rnd() < 0.3 ? "✦" : "·") : " ";
+        s += "\n";
+      }
+      pre.textContent = s + "✦ Rasi " + name + " — bersinar paling terang ✦";
+      burstHearts(3);
+    });
+  })();
+
+  /* ---- Nama bayi beruang ---- */
+  (function () {
+    const c = card("Nama Bayi Beruang 🧸", "Kalau Bubu & Dudu punya anak, namanya siapa ya?");
+    const o = out(c, "Tekan buat kasih nama si kecil.");
+    const A = ["Mochi", "Pipi", "Lulu", "Coco", "Boni", "Tata", "Kiki", "Nana", "Bubu Junior", "Dudut"];
+    const B = ["si Gemas", "Peluk", "Manja", "Ngantuk", "Ceria", "Sayang", "Peyuk", "Tutu"];
+    btn(c, "Kasih Nama 🧸", () => { o.textContent = `Namanya: ${pick(A)} ${pick(B)}! Pasti lutuk banget kayak Bebi. 🧸`; });
+  })();
+
+  /* ---- Kalkulator cinta ---- */
+  (function () {
+    const c = card("Kalkulator Cinta 💘", "Dua nama masuk, persen sayang keluar. Hasilnya ilmiah* (*kata Farhan).");
+    const i1 = document.createElement("input"); i1.type = "text"; i1.value = "Farhan"; i1.setAttribute("aria-label", "Nama pertama");
+    const i2 = document.createElement("input"); i2.type = "text"; i2.value = "Shalmaria"; i2.setAttribute("aria-label", "Nama kedua");
+    c.appendChild(i1); c.appendChild(i2);
+    const o = out(c, "—");
+    btn(c, "Hitung 💘", () => {
+      const a = (i1.value || "A").trim().toLowerCase(), b = (i2.value || "B").trim().toLowerCase();
+      const rnd = seedRand("cinta" + [a, b].sort().join("+"));
+      const pct = 86 + Math.floor(rnd() * 15);
+      const verdict = pct >= 97 ? "Level: ditakdirkan. Jangan dipisahkan, berbahaya." : pct >= 92 ? "Level: lengket kayak perangko edisi terbatas." : "Level: manis stabil, tinggal ditambah peyuk.";
+      o.innerHTML = `<span class="tb-count" style="font-size:26px">${pct}%</span> — ${verdict}`;
+      burstHearts(8); spawnConfetti(24);
+    });
+  })();
+
+  /* ---- Penerjemah botil ---- */
+  (function () {
+    const c = card("Penerjemah Botil 🍼", "Ketik kalimat biasa, keluar versi botil ala kita.");
+    const t = document.createElement("textarea");
+    t.rows = 3; t.placeholder = "Contoh: Aku kangen kamu, makasih ya sayang, semangat!";
+    t.setAttribute("aria-label", "Kalimat yang mau dibotilkan");
+    c.appendChild(t);
+    const o = out(c, "Hasil botilnya muncul di sini.");
+    btn(c, "Botilkan 🍼", () => {
+      const v = t.value.trim();
+      if (!v) { o.textContent = "Ketik dulu kalimatnya, Bebi."; return; }
+      o.textContent = typeof window.botilizeText === "function" ? window.botilizeText(v, true) : v;
+      burstHearts(3);
+    });
+  })();
+
+  /* ---- Kuis botil ---- */
+  (function () {
+    const c = card("Kuis Botil 🎓", "Seberapa hafal Bebi sama bahasa botil kita?");
+    const o = out(c, "Soal muncul di sini. Skor dicatat!");
+    const PAIRS = [["kangen", "tanen"], ["semangat", "cemangat"], ["terima kasih", "maaci"], ["makan", "mam"], ["minum", "num"], ["susu", "tutu"], ["kamu", "kamo"], ["nggak", "ndak"], ["sayang", "cayang"], ["tidur", "bobok"], ["peluk", "peyuk"]];
+    let score = 0, total = 0, current = null;
+    const optBox = document.createElement("div"); c.appendChild(optBox);
+    function next() {
+      current = pick(PAIRS);
+      total++;
+      const wrongs = PAIRS.filter(p => p !== current).sort(() => R() - 0.5).slice(0, 2).map(p => p[1]);
+      const opts = [current[1], ...wrongs].sort(() => R() - 0.5);
+      o.textContent = `Soal ${total}: "${current[0]}" dalam bahasa botil artinya…`;
+      optBox.innerHTML = "";
+      opts.forEach(op => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn btn-ghost tb-quiz-opt"; b.textContent = op;
+        b.addEventListener("click", () => {
+          if (op === current[1]) { score++; o.textContent = `Betul! 🎉 Skor: ${score}/${total}. Pintell!`; burstHearts(4); }
+          else o.textContent = `Ups, yang betul "${current[1]}". Skor: ${score}/${total}. Coba lagi!`;
+          popSound();
+          optBox.innerHTML = "";
+          btn2.disabled = false;
+        });
+        optBox.appendChild(b);
+      });
+    }
+    const btn2 = btn(c, "Mulai / Soal Berikutnya ➡️", () => { btn2.disabled = true; next(); });
+  })();
+
+  /* ---- Acak kata ---- */
+  (function () {
+    const c = card("Acak Kata Cayang 🔤", "Susun lagi huruf yang diacak jadi kata botil.");
+    const o = out(c, "—");
+    const inp = document.createElement("input");
+    inp.type = "text"; inp.placeholder = "Tebakanmu…"; inp.setAttribute("aria-label", "Tebakan kata");
+    c.appendChild(inp);
+    const WORDS_ACAK = ["TANEN", "CEMANGAT", "MAACI", "PEYUK", "BOBOK", "TUTU", "KAMO", "CAYANG", "MAM", "NUM"];
+    let target = "";
+    function newWord() {
+      target = pick(WORDS_ACAK);
+      let s = target.split("").sort(() => R() - 0.5).join("");
+      if (s === target) s = s.split("").reverse().join("");
+      o.textContent = "Huruf acak: " + s.split("").join(" · ");
+      inp.value = "";
+    }
+    btn(c, "Kata Baru 🎲", newWord);
+    btn(c, "Cek Jawaban ✅", () => {
+      if (!target) { o.textContent = "Tekan 'Kata Baru' dulu ya."; return; }
+      if (inp.value.trim().toUpperCase() === target) { o.textContent = `Betul! Kata itu "${target}" 🎉`; burstHearts(6); target = ""; }
+      else o.textContent = "Belum tepat, coba lagi. Petunjuk: ini kata botil.";
+    });
+    newWord();
+  })();
+
+  /* ---- Mood tracker ---- */
+  (function () {
+    const c = card("Pelacak Mood Bebi 📅", "Ketuk tanggalnya buat ganti mood. Tersimpan otomatis.");
+    const MOODS = ["😊", "🥰", "😴", "🥺", "😤", "🤒", ""];
+    const data = store.get("sc_moodcal_v1", {});
+    const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+    const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+    const label = document.createElement("p");
+    label.className = "tb-score";
+    label.textContent = now.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+    c.appendChild(label);
+    const g = document.createElement("div"); g.className = "tb-mood-grid"; c.appendChild(g);
+    for (let i = 0; i < first; i++) g.appendChild(document.createElement("span"));
+    for (let d = 1; d <= days; d++) {
+      const key = y + "-" + pad2(m + 1) + "-" + pad2(d);
+      const b = document.createElement("button");
+      b.type = "button";
+      const render = () => { b.innerHTML = `<span class="tb-day-label">${d}</span>${data[key] || "·"}`; };
+      render();
+      b.addEventListener("click", () => {
+        const cur = MOODS.indexOf(data[key] || "");
+        const nxt = MOODS[(cur + 1) % MOODS.length];
+        if (nxt) data[key] = nxt; else delete data[key];
+        store.set("sc_moodcal_v1", data); render(); popSound();
+      });
+      g.appendChild(b);
+    }
+  })();
+
+  /* ---- Diary mini ---- */
+  (function () {
+    const c = card("Diary Mini Bebi 📔", "Catatan kecil per tanggal. Cuma tersimpan di HP ini.");
+    const dateInp = document.createElement("input");
+    dateInp.type = "date"; dateInp.value = todayKey(); dateInp.setAttribute("aria-label", "Tanggal diary");
+    c.appendChild(dateInp);
+    const t = document.createElement("textarea");
+    t.rows = 3; t.placeholder = "Hari ini Bebi ngapain aja…"; t.setAttribute("aria-label", "Isi diary");
+    c.appendChild(t);
+    const o = out(c, "—");
+    const data = store.get("sc_diary_v1", {});
+    function load() { t.value = data[dateInp.value] || ""; o.textContent = data[dateInp.value] ? "Catatan tanggal ini sudah ada, tinggal ubah kalau mau." : "Belum ada catatan di tanggal ini."; }
+    dateInp.addEventListener("change", load);
+    btn(c, "Simpan 📔", () => {
+      if (t.value.trim()) data[dateInp.value] = t.value.trim(); else delete data[dateInp.value];
+      store.set("sc_diary_v1", data);
+      o.textContent = "Tersimpan! 📔 Total catatan: " + Object.keys(data).length + ".";
+      burstHearts(3);
+    });
+    load();
+  })();
+
+  /* ---- Tantangan 7 hari sayang ---- */
+  (function () {
+    const c = card("Tantangan 7 Hari Sayang 💪", "Tujuh misi manis. Centang tiap selesai — progresnya tersimpan.");
+    const ITEMS = [
+      "Hari 1: Kirim satu chat pembuka paling manis ke Farhan.",
+      "Hari 2: Foto selfie paling lutuk, kirim ke Farhan.",
+      "Hari 3: Bilang 'maaci' pakai bahasa botil di chat.",
+      "Hari 4: Ceritain satu hal kecil yang bikin senyum hari ini.",
+      "Hari 5: Minta dipeluk (virtual sah) tanpa alasan.",
+      "Hari 6: Pilih menu mam buat berdua dari generator di taman ini.",
+      "Hari 7: Tulis satu janji kecil buat minggu depan."
+    ];
+    const state = store.get("sc_tant7_v1", [false, false, false, false, false, false, false]);
+    const o = out(c, "");
+    function progress() {
+      const n = state.filter(Boolean).length;
+      o.textContent = `Progres: ${n}/7 selesai.` + (n === 7 ? " SEMUA SELESAI! Bebi juaraaa 🏆" : "");
+      if (n === 7) spawnConfetti(40);
+    }
+    ITEMS.forEach((txt, i) => {
+      const row = document.createElement("label");
+      row.className = "tb-check";
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = !!state[i];
+      cb.addEventListener("change", () => { state[i] = cb.checked; store.set("sc_tant7_v1", state); progress(); popSound(); });
+      row.appendChild(cb);
+      row.appendChild(document.createTextNode(txt));
+      c.appendChild(row);
+    });
+    progress();
+    btn(c, "Ulang dari Awal 🔁", () => {
+      for (let i = 0; i < 7; i++) state[i] = false;
+      store.set("sc_tant7_v1", state);
+      c.querySelectorAll("input[type=checkbox]").forEach(x => { x.checked = false; });
+      progress();
+    });
+  })();
+
+  /* ---- Hitung mundur ketemu ---- */
+  (function () {
+    const c = card("Hitung Mundur Ketemu ⏳", "Atur tanggal ketemu berikutnya — situs yang menghitung sisanya.");
+    const inp = document.createElement("input");
+    inp.type = "date"; inp.setAttribute("aria-label", "Tanggal ketemu");
+    const saved = store.get("sc_ketemu_v1", "");
+    if (saved) inp.value = saved;
+    c.appendChild(inp);
+    const o = out(c, "Atur tanggalnya dulu ya, Bebi.");
+    function update() {
+      if (!inp.value) return;
+      const target = new Date(inp.value + "T00:00:00");
+      const diff = target - new Date();
+      if (diff <= 0) { o.textContent = "Hari ini harinya! 🎉 Peyuk yang banyak ya."; return; }
+      const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, mm = Math.floor(diff / 6e4) % 60, ss = Math.floor(diff / 1e3) % 60;
+      o.innerHTML = `Ketemu lagi dalam <span class="tb-count">${d} hari ${h} jam ${mm} menit ${ss} detik</span> — sabar ya, tanennya lagi ditabung.`;
+    }
+    btn(c, "Simpan Tanggalnya ⏳", () => { store.set("sc_ketemu_v1", inp.value); update(); burstHearts(3); });
+    update();
+    setInterval(update, 1000);
+  })();
+
+  /* ---- Pengingat minum tutu ---- */
+  (function () {
+    const c = card("Pengingat Minum Tutu 🥛", "Atur pengingat — nanti beruangnya yang teriak.");
+    const sel = document.createElement("select");
+    sel.setAttribute("aria-label", "Jeda pengingat");
+    sel.innerHTML = `<option value="60">1 menit (tes)</option><option value="1800">30 menit</option><option value="3600">1 jam</option><option value="7200">2 jam</option>`;
+    c.appendChild(sel);
+    const o = out(c, "Pengingat belum jalan.");
+    let timer = null, bear = null;
+    btn(c, "Mulai Pengingat ⏰", () => {
+      clearTimeout(timer);
+      const secs = parseInt(sel.value, 10);
+      o.textContent = `Siap! Pengingat bunyi ${secs >= 60 ? Math.round(secs / 60) + " menit" : secs + " detik"} lagi.`;
+      timer = setTimeout(() => {
+        o.innerHTML = "🥛 Waktunya num tutu / air putih, Bebi! Jangan sampai dehidrasi.";
+        if (!bear) { bear = document.createElement("img"); bear.style.width = "84px"; bear.src = "bubu/love-alpha.webp"; bear.alt = ""; c.appendChild(bear); }
+        burstHearts(10); popSound(); setTimeout(popSound, 250); setTimeout(popSound, 500);
+      }, secs * 1000);
+    });
+  })();
+
+  /* ---- Stopwatch tanen ---- */
+  (function () {
+    const c = card("Stopwatch Tanen ⏱️", "Berapa lama Bebi bisa nahan tanen? Mulai… sekarang!");
+    const o = out(c, "00:00.0");
+    o.style.fontSize = "26px"; o.style.textAlign = "center"; o.classList.add("tb-count");
+    let start = 0, intv = null;
+    const row = document.createElement("div"); row.className = "tb-row"; c.appendChild(row);
+    function mkb(label, fn) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = label; b.addEventListener("click", () => { popSound(); fn(); }); row.appendChild(b); return b; }
+    mkb("Mulai ▶️", () => {
+      if (intv) return;
+      start = Date.now();
+      intv = setInterval(() => {
+        const e = Date.now() - start;
+        o.textContent = `${pad2(Math.floor(e / 6e4))}:${pad2(Math.floor(e / 1e3) % 60)}.${Math.floor((e % 1000) / 100)}`;
+      }, 47);
+    });
+    mkb("Berhenti ⏹️", () => {
+      if (!intv) return;
+      clearInterval(intv); intv = null;
+      const e = (Date.now() - start) / 1000;
+      o.textContent += e < 60 ? " — baru sebentar udah tanen? Sama, aku juga." : " — kuat banget nahannya. Peyuk sebagai hadiah!";
+      burstHearts(5);
+    });
+  })();
+
+  /* ---- Timer peyuk (tahan tombol) ---- */
+  (function () {
+    const c = card("Peyuk Virtual 🤗", "Tekan dan TAHAN tombolnya 5 detik — peyuknya lagi diisi.");
+    const o = out(c, "Peyuk: 0%");
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.textContent = "TAHAN BUAT PEYUK 🤗";
+    b.style.width = "100%"; b.style.minHeight = "56px";
+    c.appendChild(b);
+    let intv = null, pct = 0;
+    function begin(e) {
+      e.preventDefault();
+      if (intv) return;
+      pct = 0;
+      intv = setInterval(() => {
+        pct += 4;
+        o.textContent = "Peyuk: " + Math.min(100, pct) + "% " + "🤗".repeat(Math.ceil(pct / 25));
+        if (pct >= 100) {
+          clearInterval(intv); intv = null;
+          o.textContent = "Peyuk 100% terkirim! Hangatnya sampai sana kan? 🤗🤎";
+          burstHearts(14); spawnConfetti(20);
+        }
+      }, 200);
+    }
+    function end() { if (intv && pct < 100) { clearInterval(intv); intv = null; o.textContent = "Yah, lepas di " + pct + "%. Tahan lagi sampai penuh ya."; } }
+    b.addEventListener("pointerdown", begin);
+    b.addEventListener("pointerup", end);
+    b.addEventListener("pointerleave", end);
+  })();
+
+  /* ---- Undangan kencan ---- */
+  (function () {
+    const c = card("Undangan Kencan 💌", "Pilih tanggal, jam, dan tempat — undangannya terkirim ke WhatsApp Farhan.");
+    const d = document.createElement("input"); d.type = "date"; d.setAttribute("aria-label", "Tanggal kencan");
+    const t = document.createElement("input"); t.type = "time"; t.setAttribute("aria-label", "Jam kencan");
+    const p = document.createElement("input"); p.type = "text"; p.placeholder = "Tempatnya di mana?"; p.setAttribute("aria-label", "Tempat kencan");
+    c.appendChild(d); c.appendChild(t); c.appendChild(p);
+    const a = document.createElement("a");
+    a.className = "btn"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Kirim Undangan via WA 💌";
+    a.style.display = "inline-block"; a.style.textDecoration = "none";
+    c.appendChild(a);
+    function sync() {
+      const msg = `Hai sayang! 💌 Undangan kencan resmi buat kamu:\n📅 Tanggal: ${d.value || "(belum dipilih)"}\n🕖 Jam: ${t.value || "(belum dipilih)"}\n📍 Tempat: ${p.value || "(rahasia dulu)"}\nDress code: paling ganteng. Konfirmasi ya! — Bebi 🤎`;
+      a.href = "https://wa.me/6282258934843?text=" + encodeURIComponent(msg);
+    }
+    [d, t, p].forEach(x => x.addEventListener("input", sync));
+    sync();
+  })();
+
+  /* ---- Kotak kejutan harian ---- */
+  (function () {
+    const c = card("Kotak Kejutan Harian 🎁", "Satu kejutan per hari. Besok isinya beda lagi.");
+    const o = out(c, "Kotaknya masih tertutup…");
+    const img = document.createElement("img");
+    img.style.width = "110px"; img.style.display = "none"; img.alt = "";
+    c.appendChild(img);
+    btn(c, "Buka Kotaknya 🎁", () => {
+      const rnd = seedRand("kejutan" + todayKey());
+      const kind = Math.floor(rnd() * 3);
+      img.style.display = "none";
+      if (kind === 0) {
+        const cats = Object.keys(WORDS);
+        o.textContent = "Kejutan kata: " + WORDS[cats[Math.floor(rnd() * cats.length)]][Math.floor(rnd() * 10)];
+      } else if (kind === 1 && typeof FULL_POOL !== "undefined" && FULL_POOL.length) {
+        const s = FULL_POOL[Math.floor(rnd() * FULL_POOL.length)];
+        img.src = s.s; img.style.display = "block";
+        o.textContent = "Kejutan stiker hari ini! Simpan di hati ya.";
+      } else {
+        o.textContent = "Kejutan misi: hari ini Bebi wajib senyum tiap ingat Farhan. Minimal 10 kali.";
+      }
+      burstHearts(8); spawnConfetti(18);
+    });
+  })();
+
+  /* ---- Roda hadiah kecil ---- */
+  (function () {
+    const c = card("Roda Hadiah Kecil 🎡", "Putar rodanya, dapat hadiah receh yang sah ditagih ke Farhan.");
+    const PRIZES = ["Satu peyuk ekstra", "Dibeliin camilan", "Satu lagu dinyanyiin", "Pijatan 5 menit", "Satu pujian spesial", "Bebas milih menu mam", "Satu cium kening", "Cerita sebelum bobok"];
+    const wheel = document.createElement("div");
+    wheel.style.cssText = "position:relative;width:170px;height:170px;margin:8px auto;border-radius:50%;border:5px solid var(--cokelat);background:conic-gradient(#FFC7D6 0 45deg,#FFE3A3 45deg 90deg,#FFD6E8 90deg 135deg,#FFF1DC 135deg 180deg,#FFC7D6 180deg 225deg,#FFE3A3 225deg 270deg,#FFD6E8 270deg 315deg,#FFF1DC 315deg 360deg);transition:transform 3.4s cubic-bezier(.15,.9,.25,1);display:flex;align-items:center;justify-content:center;font-size:34px;";
+    wheel.textContent = "🎡";
+    c.appendChild(wheel);
+    const o = out(c, "Hadiahnya menunggu diputar.");
+    let rot = 0, spinning = false;
+    btn(c, "Putar Rodanya 🎡", () => {
+      if (spinning) return;
+      spinning = true;
+      const idx = (R() * PRIZES.length) | 0;
+      rot += 360 * 5 + (360 - idx * 45 - 22);
+      wheel.style.transform = `rotate(${rot}deg)`;
+      o.textContent = "Berputar… berputar…";
+      setTimeout(() => {
+        spinning = false;
+        o.textContent = "🎁 Hadiah Bebi: " + PRIZES[idx] + "! Tagih ke Farhan, sah.";
+        burstHearts(8);
+      }, 3500);
+    });
+  })();
+
+  /* ---- Sertifikat Bebi Terlucu ---- */
+  (function () {
+    const c = card("Sertifikat Bebi Terlucu 🏆", "Sertifikat resmi, bisa diunduh dan dipamerin.");
+    const inp = document.createElement("input");
+    inp.type = "text"; inp.value = "Shalmaria Lastrima"; inp.setAttribute("aria-label", "Nama di sertifikat");
+    c.appendChild(inp);
+    const link = document.createElement("a");
+    link.className = "btn"; link.textContent = "Unduh Sertifikat 🏆"; link.style.display = "none"; link.style.textDecoration = "none";
+    c.appendChild(link);
+    btn(c, "Buatkan Sertifikat 🏆", () => {
+      const cv = document.createElement("canvas"); cv.width = 1000; cv.height = 700;
+      const x = cv.getContext("2d");
+      const grad = x.createLinearGradient(0, 0, 0, 700);
+      grad.addColorStop(0, "#FFFDF8"); grad.addColorStop(1, "#FFE9F2");
+      x.fillStyle = grad; x.fillRect(0, 0, 1000, 700);
+      x.strokeStyle = "#B07D4F"; x.lineWidth = 10; x.strokeRect(24, 24, 952, 652);
+      x.strokeStyle = "#FFC7D6"; x.lineWidth = 3; x.strokeRect(44, 44, 912, 612);
+      x.fillStyle = "#8A5A33"; x.textAlign = "center";
+      x.font = "bold 44px Georgia, serif"; x.fillText("SERTIFIKAT RESMI", 500, 130);
+      x.font = "26px Georgia, serif"; x.fillText("dengan bangga diberikan kepada", 500, 190);
+      x.font = "bold 58px Georgia, serif"; x.fillStyle = "#E56B9F";
+      x.fillText(inp.value || "Bebi", 500, 280);
+      x.fillStyle = "#8A5A33"; x.font = "bold 40px Georgia, serif";
+      x.fillText("🏆 BEBI TERLUCU SEDUNIA 🏆", 500, 350);
+      x.font = "23px Georgia, serif";
+      x.fillText("Atas prestasinya yang konsisten: bikin Farhan senyum,", 500, 420);
+      x.fillText("meleleh, dan bersyukur setiap hari tanpa libur.", 500, 455);
+      x.font = "20px Georgia, serif";
+      x.fillText(new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }), 500, 540);
+      x.font = "italic 24px Georgia, serif"; x.fillText("— Farhan, yang paling sayang —", 500, 600);
+      link.href = cv.toDataURL("image/png");
+      link.download = "sertifikat-bebi-terlucu.png";
+      link.style.display = "inline-block";
+      burstHearts(10); spawnConfetti(30);
+    });
+  })();
+})();
+
+/* ============================================================
+   WAVE 3 — TAMAN BERMAIN BEBI (bagian 2: permainan)
+   ============================================================ */
+(function () {
+  const root = document.getElementById("tbRoot");
+  if (!root) return;
+  const grid = root.querySelector(".tb-grid");
+  if (!grid) return;
+  const R = Math.random;
+  const pick = arr => arr[(R() * arr.length) | 0];
+  function card(title, desc) {
+    const c = document.createElement("div");
+    c.className = "tb-card";
+    c.innerHTML = `<h3>${title}</h3>` + (desc ? `<p class="tb-desc">${desc}</p>` : "");
+    grid.appendChild(c);
+    return c;
+  }
+  function out(c, initial) {
+    const o = document.createElement("div");
+    o.className = "tb-out"; o.textContent = initial || "—";
+    c.appendChild(o); return o;
+  }
+  function btn(c, label, fn) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.textContent = label;
+    b.addEventListener("click", () => { popSound(); fn(); });
+    c.appendChild(b); return b;
+  }
+  function stage(c, cls) {
+    const s = document.createElement("div");
+    s.className = "tb-stage" + (cls ? " " + cls : "");
+    c.appendChild(s); return s;
+  }
+  let AC = null;
+  function tone(freq, dur, type, vol, when) {
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      const t = AC.currentTime + (when || 0);
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol || 0.15, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.3));
+      o.connect(g); g.connect(AC.destination);
+      o.start(t); o.stop(t + (dur || 0.3));
+    } catch (e) {}
+  }
+
+  /* ---- Tangkap tutu ---- */
+  (function () {
+    const c = card("Tangkap Tutu 🍼", "Geser keranjangnya, tangkap botol tutu yang jatuh. Jangan sampai 3 lolos!");
+    const s = stage(c);
+    const basket = document.createElement("div");
+    basket.className = "tb-basket"; basket.textContent = "🧺";
+    basket.style.left = "50%"; s.appendChild(basket);
+    const o = out(c, "Tekan Mulai, lalu geser jarimu di arena.");
+    let playing = false, score = 0, missed = 0, bx = 50, bottles = [], last = 0, spawnT = 0;
+    s.addEventListener("pointermove", e => {
+      const r = s.getBoundingClientRect();
+      bx = Math.max(4, Math.min(96, (e.clientX - r.left) / r.width * 100));
+      basket.style.left = bx + "%";
+    });
+    function loop(t) {
+      if (!playing) return;
+      const dt = Math.min(40, t - last); last = t;
+      spawnT -= dt;
+      if (spawnT <= 0) {
+        spawnT = 620 + R() * 500;
+        const b = document.createElement("div");
+        b.className = "tb-fall"; b.textContent = "🍼";
+        b.style.left = (6 + R() * 88) + "%"; b.style.top = "-34px";
+        s.appendChild(b);
+        bottles.push({ el: b, y: -34, x: parseFloat(b.style.left), v: 0.11 + R() * 0.09 });
+      }
+      const H = s.clientHeight;
+      bottles = bottles.filter(bt => {
+        bt.y += bt.v * dt;
+        bt.el.style.top = bt.y + "px";
+        if (bt.y > H - 52 && Math.abs(bt.x - bx) < 11) {
+          score++; bt.el.remove(); tone(880, 0.12, "sine", 0.12);
+          o.textContent = `Skor: ${score} 🍼 | Lolos: ${missed}/3`;
+          return false;
+        }
+        if (bt.y > H - 8) {
+          missed++; bt.el.remove();
+          o.textContent = `Skor: ${score} 🍼 | Lolos: ${missed}/3`;
+          if (missed >= 3) { playing = false; o.textContent = `Selesai! Bebi nangkap ${score} tutu. Lumayan buat stok peyuk. 🍼`; burstHearts(6); }
+          return false;
+        }
+        return true;
+      });
+      if (playing) requestAnimationFrame(loop);
+    }
+    btn(c, "Mulai Main 🍼", () => {
+      bottles.forEach(b => b.el.remove()); bottles = [];
+      score = 0; missed = 0; playing = true; last = performance.now();
+      o.textContent = "Skor: 0 🍼 | Lolos: 0/3";
+      requestAnimationFrame(loop);
+    });
+  })();
+
+  /* ---- Balapan beruang ---- */
+  (function () {
+    const c = card("Balapan Beruang 🏁", "Ketuk tombol secepatnya — beruang Bebi harus menang dari beruang tetangga!");
+    const o = out(c, "Siap di garis start…");
+    const mk = (emoji, label) => {
+      const row = document.createElement("div");
+      row.className = "tb-racer";
+      row.innerHTML = `<span style="display:inline-block;transition:margin .15s">${emoji}</span> ${label}`;
+      c.insertBefore(row, o);
+      return row.querySelector("span");
+    };
+    const mine = mk("🐻", "Beruang Bebi");
+    const cpu = mk("🐼", "Beruang Tetangga");
+    let my = 0, cp = 0, racing = false, cpuInt = null;
+    btn(c, "KETUK BUAT LARI! 🏃", () => {
+      if (!racing) {
+        racing = true; my = 0; cp = 0;
+        cpuInt = setInterval(() => {
+          cp += 1.4 + R() * 2.6;
+          cpu.style.marginLeft = Math.min(82, cp) + "%";
+          if (cp >= 82 && racing) finish(false);
+        }, 210);
+        o.textContent = "Balapan jalan! Ketuk terus!";
+      }
+      my += 2.6 + R() * 2.2;
+      mine.style.marginLeft = Math.min(82, my) + "%";
+      if (my >= 82 && racing) finish(true);
+    });
+    function finish(won) {
+      racing = false; clearInterval(cpuInt);
+      o.textContent = won ? "MENANG! 🏆 Beruang Bebi juara — hadiahnya peyuk dari Farhan." : "Yah, kalah tipis. Beruang tetangga lagi hoki. Balas di ronde berikutnya!";
+      if (won) { burstHearts(10); spawnConfetti(26); }
+    }
+  })();
+
+  /* ---- Mancing hati ---- */
+  (function () {
+    const c = card("Mancing Hati 🎣", "Hati muncul sebentar-sebentar di kolam. Ketuk buat nangkap, 20 detik!");
+    const s = stage(c);
+    const o = out(c, "Tekan Mulai buat mancing.");
+    let playing = false, score = 0, endT = 0, spawnInt = null;
+    btn(c, "Mulai Mancing 🎣", () => {
+      if (playing) return;
+      playing = true; score = 0; endT = Date.now() + 20000;
+      o.textContent = "Waktu jalan… tangkap hatinya!";
+      clearInterval(spawnInt);
+      spawnInt = setInterval(() => {
+        if (Date.now() > endT) {
+          clearInterval(spawnInt); playing = false;
+          s.querySelectorAll(".tb-fall").forEach(x => x.remove());
+          o.textContent = `Waktu habis! Bebi nangkap ${score} hati. Semua hatinya buat Farhan ya. 🎣`;
+          burstHearts(6);
+          return;
+        }
+        const h = document.createElement("div");
+        h.className = "tb-fall"; h.textContent = pick(["❤️", "💖", "💗", "🤎"]);
+        h.style.left = (8 + R() * 84) + "%"; h.style.top = (8 + R() * 70) + "%";
+        h.style.cursor = "pointer"; h.style.fontSize = "30px";
+        h.addEventListener("pointerdown", () => {
+          score++; tone(990, 0.1, "sine", 0.1); h.remove();
+          o.textContent = `Ketangkap: ${score} ❤️ | Sisa ${Math.ceil((endT - Date.now()) / 1000)} dtk`;
+        });
+        s.appendChild(h);
+        setTimeout(() => h.remove(), 950);
+      }, 620);
+    });
+  })();
+
+  /* ---- Lempar cincin hati ---- */
+  (function () {
+    const c = card("Lempar Cincin Hati 💍", "Jarumnya jalan bolak-balik. Lempar pas jarum di zona tengah!");
+    const bar = document.createElement("div");
+    bar.style.cssText = "position:relative;height:26px;border-radius:999px;background:linear-gradient(90deg,#FFE3A3,#FFC7D6 42%,#FF5C8A 50%,#FFC7D6 58%,#FFE3A3);margin:10px 0;border:2px solid var(--cokelat-soft)";
+    const needle = document.createElement("div");
+    needle.style.cssText = "position:absolute;top:-6px;width:6px;height:36px;background:#5A3A1A;border-radius:3px;left:0%";
+    bar.appendChild(needle); c.appendChild(bar);
+    const o = out(c, "5 lemparan. Zona merah muda di tengah = pas di hati Bebi.");
+    let pos = 0, dir = 1, throws = 0, score = 0, raf = null;
+    function anim() {
+      pos += dir * 1.6;
+      if (pos > 98) { pos = 98; dir = -1; }
+      if (pos < 0) { pos = 0; dir = 1; }
+      needle.style.left = pos + "%";
+      raf = requestAnimationFrame(anim);
+    }
+    anim();
+    btn(c, "Lempar! 💍", () => {
+      if (throws >= 5) { throws = 0; score = 0; o.textContent = "Ronde baru! 5 lemparan lagi."; return; }
+      throws++;
+      const d = Math.abs(pos - 50);
+      if (d <= 5) { score += 3; o.textContent = `PAS DI TENGAH! 💍 +3 poin (lemparan ${throws}/5, total ${score})`; burstHearts(6); }
+      else if (d <= 14) { score += 1; o.textContent = `Kena pinggir hati! +1 poin (lemparan ${throws}/5, total ${score})`; }
+      else o.textContent = `Meleset… hati Bebi geser dikit (lemparan ${throws}/5, total ${score})`;
+      if (throws === 5) o.textContent += score >= 9 ? " — JUARA CINCIN! 💍🏆" : " — tekan Lempar buat ronde baru.";
+    });
+  })();
+
+  /* ---- Piano hati ---- */
+  (function () {
+    const c = card("Piano Hati 🎹", "Mainkan nada-nada manis. Beruangnya ikut joget tiap nada.");
+    const bear = document.createElement("img");
+    bear.src = "bubu/love-alpha.webp"; bear.alt = ""; bear.style.cssText = "width:74px;display:block;margin:0 auto 6px;transition:transform .15s";
+    c.appendChild(bear);
+    const keys = document.createElement("div");
+    keys.className = "tb-piano"; c.appendChild(keys);
+    const NOTES = [[261.6, "Do"], [293.7, "Re"], [329.6, "Mi"], [349.2, "Fa"], [392, "Sol"], [440, "La"], [493.9, "Si"], [523.3, "Do"]];
+    NOTES.forEach(([f, name], i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = ["🎵", "🎶", "💗", "🎵", "🎶", "💗", "🎵", "🎶"][i];
+      b.setAttribute("aria-label", "Nada " + name);
+      b.addEventListener("pointerdown", () => {
+        tone(f, 0.5, "triangle", 0.18);
+        bear.style.transform = `translateY(-8px) rotate(${i % 2 ? 5 : -5}deg)`;
+        setTimeout(() => { bear.style.transform = ""; }, 160);
+      });
+      keys.appendChild(b);
+    });
+    const o = out(c, "Coba mainkan: Do Mi Sol Do — itu nada 'aku sayang kamu'.");
+    o.style.marginTop = "10px";
+  })();
+
+  /* ---- Mesin gelembung ---- */
+  (function () {
+    const c = card("Mesin Gelembung 🫧", "Gelembung naik terus. Letupkan sebanyak-banyaknya!");
+    const s = stage(c);
+    const o = out(c, "Gelembung diletupkan: 0");
+    let popped = 0, visible = false;
+    function spawnBubble() {
+      if (!visible || s.querySelectorAll(".tb-bubble").length > 13) return;
+      const b = document.createElement("div");
+      b.className = "tb-bubble";
+      const size = 26 + R() * 36;
+      b.style.width = b.style.height = size + "px";
+      b.style.left = (4 + R() * 88) + "%";
+      b.style.bottom = "-50px";
+      s.appendChild(b);
+      const rise = b.animate([{ transform: "translateY(0)" }, { transform: `translateY(-${s.clientHeight + 70}px)` }], { duration: 4200 + R() * 2600, easing: "linear" });
+      rise.onfinish = () => b.remove();
+      b.addEventListener("pointerdown", () => {
+        popped++; tone(1200 + R() * 500, 0.08, "sine", 0.08);
+        o.textContent = "Gelembung diletupkan: " + popped + " 🫧";
+        b.remove();
+      });
+    }
+    setInterval(spawnBubble, 750);
+    new IntersectionObserver(en => { visible = en[0].isIntersecting; }, { threshold: 0.2 }).observe(s);
+  })();
+
+  /* ---- Kembang api sentuh ---- */
+  (function () {
+    const c = card("Kembang Api Sentuh 🎆", "Ketuk langitnya — tiap ketukan jadi kembang api hati.");
+    const s = stage(c, "sky");
+    s.style.minHeight = "190px"; s.style.cursor = "pointer";
+    s.innerHTML = `<div style="position:absolute;inset:auto 0 8px;text-align:center;font-size:26px">🐻🐼</div><p style="color:#FFE3A3;text-align:center;margin-top:12px;font-size:13px">✦ ketuk di mana aja di langit ini ✦</p>`;
+    const o = out(c, "Langitnya masih sepi. Ketuk ya.");
+    let n = 0;
+    s.addEventListener("pointerdown", e => {
+      n++;
+      window.__fxSparkBurst(e.clientX, e.clientY);
+      setTimeout(() => window.__fxSparkBurst(e.clientX + 24, e.clientY - 14), 90);
+      window.__fxBurstHearts(3, e.clientX, e.clientY);
+      tone(520 + R() * 300, 0.25, "sine", 0.06);
+      o.textContent = `Kembang api ke-${n} meledak buat Bebi. 🎆`;
+    });
+  })();
+
+  /* ---- Papan gambar bebi ---- */
+  (function () {
+    const c = card("Papan Gambar Bebi 🎨", "Gambar apa aja — hati, beruang, atau wajah Farhan (opsional).");
+    const cv = document.createElement("canvas");
+    cv.className = "tb-canvas"; cv.width = 640; cv.height = 420;
+    c.appendChild(cv);
+    const x = cv.getContext("2d");
+    x.fillStyle = "#FFFDF8"; x.fillRect(0, 0, 640, 420);
+    x.lineWidth = 5; x.lineCap = "round"; x.strokeStyle = "#FF5C8A";
+    const row = document.createElement("div"); row.className = "tb-row"; c.appendChild(row);
+    ["#FF5C8A", "#FF9E00", "#8A5A33", "#5B8DEF", "#3FA34D", "#5A3A1A"].forEach(col => {
+      const b = document.createElement("button");
+      b.type = "button"; b.style.cssText = `background:${col};min-height:44px;border-radius:10px;border:2px solid #FFFDF8`;
+      b.setAttribute("aria-label", "Warna " + col);
+      b.addEventListener("click", () => { x.strokeStyle = col; popSound(); });
+      row.appendChild(b);
+    });
+    let drawing = false, lx = 0, ly = 0;
+    function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 640 / r.width, (e.clientY - r.top) * 420 / r.height]; }
+    cv.addEventListener("pointerdown", e => { drawing = true; [lx, ly] = pos(e); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", e => {
+      if (!drawing) return;
+      const [nx, ny] = pos(e);
+      x.beginPath(); x.moveTo(lx, ly); x.lineTo(nx, ny); x.stroke();
+      lx = nx; ly = ny;
+    });
+    cv.addEventListener("pointerup", () => { drawing = false; });
+    const row2 = document.createElement("div"); row2.className = "tb-row"; c.appendChild(row2);
+    const clear = document.createElement("button");
+    clear.type = "button"; clear.className = "btn btn-ghost"; clear.textContent = "Hapus Semua 🧹";
+    clear.addEventListener("click", () => { x.fillStyle = "#FFFDF8"; x.fillRect(0, 0, 640, 420); popSound(); });
+    row2.appendChild(clear);
+    const dl = document.createElement("a");
+    dl.className = "btn"; dl.textContent = "Unduh Gambar 💾"; dl.style.textDecoration = "none";
+    dl.addEventListener("click", () => { dl.href = cv.toDataURL("image/png"); dl.download = "gambar-bebi.png"; });
+    row2.appendChild(dl);
+  })();
+
+  /* ---- Tebak foto zoom ---- */
+  (function () {
+    const c = card("Tebak Foto Zoom 🔍", "Foto ini dizoom jauh. Tebak ini foto apa!");
+    const wrap = document.createElement("div");
+    wrap.className = "tb-photo-zoom";
+    const img = document.createElement("img");
+    img.alt = "Foto zoom buat ditebak";
+    wrap.appendChild(img); c.appendChild(wrap);
+    const o = out(c, "Perhatikan baik-baik…");
+    const optBox = document.createElement("div"); c.appendChild(optBox);
+    let current = null;
+    function round() {
+      current = pick(PHOTOS);
+      img.src = current[0];
+      img.style.transform = `scale(3.4)`;
+      img.style.transformOrigin = `${15 + R() * 70}% ${15 + R() * 70}%`;
+      const others = PHOTOS.filter(p => p !== current).sort(() => R() - 0.5).slice(0, 2);
+      const opts = [current, ...others].sort(() => R() - 0.5);
+      o.textContent = "Foto apa ini?";
+      optBox.innerHTML = "";
+      opts.forEach(p => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn btn-ghost tb-quiz-opt";
+        b.textContent = p[1].replace(/\s*[^\p{L}\p{N} ,.!?'’-].*$/u, "").slice(0, 60) || p[1].slice(0, 60);
+        b.addEventListener("click", () => {
+          if (p === current) {
+            img.style.transform = "scale(1)";
+            o.textContent = "Betul! 🎉 " + current[1];
+            burstHearts(6); optBox.innerHTML = "";
+            const nx = document.createElement("button");
+            nx.type = "button"; nx.className = "btn"; nx.textContent = "Foto Berikutnya ➡️";
+            nx.addEventListener("click", round);
+            optBox.appendChild(nx);
+          } else o.textContent = "Belum tepat — perhatikan lagi detailnya.";
+          popSound();
+        });
+        optBox.appendChild(b);
+      });
+    }
+    btn(c, "Mulai / Acak Lagi 🔍", round);
+  })();
+
+  /* ---- Susun menara hati ---- */
+  (function () {
+    const c = card("Menara Hati 🏗️", "Bloknya jalan sendiri. Ketuk arena buat menjatuhkan — tumpuk setinggi mungkin!");
+    const s = document.createElement("div");
+    s.className = "tb-stack-zone"; c.appendChild(s);
+    const o = out(c, "Tekan Mulai, lalu ketuk arena buat menjatuhkan blok.");
+    let blocks = [], cur = null, raf = null, playing = false, floor = 0;
+    function newBlock() {
+      const prev = blocks[blocks.length - 1];
+      const w = prev ? prev.w : 46;
+      cur = { x: 0, w, dir: 1 };
+      const el = document.createElement("div");
+      el.className = "tb-block"; el.textContent = "💗";
+      el.style.width = w + "%"; el.style.bottom = (floor * 21) + "px"; el.style.left = "0%";
+      s.appendChild(el); cur.el = el;
+    }
+    function anim() {
+      if (!playing || !cur) return;
+      cur.x += cur.dir * 1.15;
+      if (cur.x + cur.w > 100) { cur.x = 100 - cur.w; cur.dir = -1; }
+      if (cur.x < 0) { cur.x = 0; cur.dir = 1; }
+      cur.el.style.left = cur.x + "%";
+      raf = requestAnimationFrame(anim);
+    }
+    function drop() {
+      if (!playing || !cur) return;
+      const prev = blocks[blocks.length - 1];
+      if (prev) {
+        const left = Math.max(cur.x, prev.x), right = Math.min(cur.x + cur.w, prev.x + prev.w);
+        if (right <= left) {
+          playing = false; cancelAnimationFrame(raf);
+          o.textContent = `Bloknya jatuh! Menara Bebi setinggi ${floor} lantai. Lumayan — kayak sayang kita, fondasinya kuat.`;
+          burstHearts(5);
+          return;
+        }
+        cur.x = left; cur.w = right - left;
+        cur.el.style.left = cur.x + "%"; cur.el.style.width = cur.w + "%";
+      }
+      blocks.push({ x: cur.x, w: cur.w });
+      floor++;
+      tone(500 + floor * 40, 0.12, "sine", 0.1);
+      o.textContent = `Lantai ${floor} berdiri! Terus tumpuk.`;
+      if (floor >= 8) {
+        playing = false;
+        o.textContent = "🏆 MENARA PENUH! 8 lantai hati buat Bebi. Sempurna.";
+        spawnConfetti(36); burstHearts(10);
+        return;
+      }
+      newBlock();
+    }
+    s.addEventListener("pointerdown", drop);
+    btn(c, "Mulai Bangun 🏗️", () => {
+      s.querySelectorAll(".tb-block").forEach(x => x.remove());
+      blocks = []; floor = 0; playing = true;
+      newBlock(); cancelAnimationFrame(raf); anim();
+    });
+  })();
+
+  /* ---- Lompat beruang ---- */
+  (function () {
+    const c = card("Lompat Beruang 🐻", "Ketuk arena biar beruangnya lompat melewati batu. Jangan nabrak!");
+    const s = stage(c);
+    s.style.minHeight = "150px"; s.style.cursor = "pointer";
+    const bear = document.createElement("div");
+    bear.style.cssText = "position:absolute;left:12%;bottom:8px;font-size:36px";
+    bear.textContent = "🐻";
+    s.appendChild(bear);
+    const o = out(c, "Tekan Mulai, ketuk arena buat lompat.");
+    let playing = false, by = 0, vy = 0, obs = [], score = 0, last = 0, spawnT = 0;
+    function loop(t) {
+      if (!playing) return;
+      const dt = Math.min(40, t - last); last = t;
+      vy -= 0.0035 * dt; by += vy * dt;
+      if (by <= 0) { by = 0; vy = 0; }
+      bear.style.bottom = (8 + by) + "px";
+      spawnT -= dt;
+      if (spawnT <= 0) {
+        spawnT = 1300 + R() * 900;
+        const ob = document.createElement("div");
+        ob.style.cssText = "position:absolute;bottom:8px;font-size:26px;left:96%";
+        ob.textContent = "🪨";
+        s.appendChild(ob);
+        obs.push({ el: ob, x: 96 });
+      }
+      obs = obs.filter(ob => {
+        ob.x -= 0.055 * dt;
+        ob.el.style.left = ob.x + "%";
+        if (ob.x < 16 && ob.x > 6 && by < 26) {
+          playing = false;
+          o.textContent = `Nabrak! Skor Bebi: ${score}. Beruangnya pusing dikit, tapi tetap lutuk.`;
+          burstHearts(3);
+          return false;
+        }
+        if (ob.x < 4) { score++; o.textContent = "Skor: " + score + " 🪨 terlewati"; ob.el.remove(); return false; }
+        return true;
+      });
+      if (playing) requestAnimationFrame(loop);
+    }
+    s.addEventListener("pointerdown", () => { if (playing && by === 0) vy = 0.62; });
+    btn(c, "Mulai Lompat 🐻", () => {
+      obs.forEach(x => x.el.remove()); obs = [];
+      score = 0; by = 0; vy = 0; playing = true; last = performance.now();
+      o.textContent = "Lompat… lompat…";
+      requestAnimationFrame(loop);
+    });
+  })();
+
+  /* ---- Labirin hati ---- */
+  (function () {
+    const c = card("Labirin Hati 🌀", "Jalanin beruangnya pakai tombol arah sampai ketemu hati di ujung.");
+    const MAZE = [
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, 0, 0, 0, 1, 0, 1],
+      [1, 0, 1, 0, 1, 0, 1],
+      [1, 0, 1, 0, 0, 0, 1],
+      [1, 0, 1, 1, 1, 0, 1],
+      [1, 0, 0, 0, 0, 0, 1],
+      [1, 1, 1, 1, 1, 1, 1]
+    ];
+    const g = document.createElement("div");
+    g.className = "tb-maze"; g.style.gridTemplateColumns = "repeat(7, 1fr)";
+    c.appendChild(g);
+    const o = out(c, "🐻 mulai dari kiri atas. ❤️ di kanan bawah.");
+    let px = 1, py = 1;
+    function render() {
+      g.innerHTML = "";
+      MAZE.forEach((row, y) => row.forEach((cell, x) => {
+        const d = document.createElement("div");
+        d.className = cell ? "wall" : "path";
+        d.textContent = (x === px && y === py) ? "🐻" : (x === 5 && y === 5) ? "❤️" : "";
+        g.appendChild(d);
+      }));
+    }
+    function move(dx, dy) {
+      const nx = px + dx, ny = py + dy;
+      if (MAZE[ny] && MAZE[ny][nx] === 0) { px = nx; py = ny; popSound(); render(); }
+      if (px === 5 && py === 5) { o.textContent = "Ketemu hatinya! 🎉 Kayak Farhan yang akhirnya ketemu Bebi."; burstHearts(10); }
+    }
+    render();
+    const pad = document.createElement("div");
+    pad.style.cssText = "display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:8px";
+    pad.innerHTML = `<span></span><button type="button" class="btn" data-m="0,-1">⬆️</button><span></span><button type="button" class="btn" data-m="-1,0">⬅️</button><button type="button" class="btn" data-m="0,1">⬇️</button><button type="button" class="btn" data-m="1,0">➡️</button>`;
+    pad.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { const [dx, dy] = b.dataset.m.split(",").map(Number); move(dx, dy); }));
+    c.appendChild(pad);
+    btn(c, "Ulang dari Awal 🔁", () => { px = 1; py = 1; render(); o.textContent = "Dari awal lagi. Pelan-pelan ya."; });
+  })();
+})();
+
+/* ============================================================
+   WAVE 3 — TAMAN BERMAIN BEBI (bagian 3: mainan visual)
+   ============================================================ */
+(function () {
+  const root = document.getElementById("tbRoot");
+  if (!root) return;
+  const grid = root.querySelector(".tb-grid");
+  if (!grid) return;
+  const R = Math.random;
+  const pick = arr => arr[(R() * arr.length) | 0];
+  function card(title, desc) {
+    const c = document.createElement("div");
+    c.className = "tb-card";
+    c.innerHTML = `<h3>${title}</h3>` + (desc ? `<p class="tb-desc">${desc}</p>` : "");
+    grid.appendChild(c);
+    return c;
+  }
+  function out(c, initial) {
+    const o = document.createElement("div");
+    o.className = "tb-out"; o.textContent = initial || "—";
+    c.appendChild(o); return o;
+  }
+  function btn(c, label, fn) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.textContent = label;
+    b.addEventListener("click", () => { popSound(); fn(); });
+    c.appendChild(b); return b;
+  }
+  function stage(c, cls) {
+    const s = document.createElement("div");
+    s.className = "tb-stage" + (cls ? " " + cls : "");
+    c.appendChild(s); return s;
+  }
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const ALPHA_BEARS = (typeof MEGA_RAIN !== "undefined" && MEGA_RAIN.length) ? MEGA_RAIN : ["bubu/love-alpha.webp"];
+  const CAT_PHOTOS = PHOTOS.filter(p => /kucing|anak bulu/i.test(p[1]) || /foto8[567]\.jpg/.test(p[0]));
+
+  /* ---- Cari perbedaan ---- */
+  (function () {
+    const c = card("Cari Perbedaan 🔎", "Ada 3 lingkaran warna aneh di foto ini. Ketuk semuanya!");
+    const wrap = document.createElement("div");
+    wrap.className = "tb-diff-wrap";
+    const photo = pick(PHOTOS);
+    const base = document.createElement("img");
+    base.src = photo[0]; base.alt = "Foto cari perbedaan";
+    wrap.appendChild(base);
+    const SPOTS = [{ x: 22, y: 30 }, { x: 64, y: 55 }, { x: 42, y: 78 }];
+    let found = 0;
+    SPOTS.forEach((sp, i) => {
+      const layer = document.createElement("img");
+      layer.src = photo[0]; layer.alt = "";
+      layer.style.cssText = `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;clip-path:circle(9% at ${sp.x}% ${sp.y}%);filter:hue-rotate(${70 + i * 60}deg) saturate(1.8);pointer-events:none`;
+      wrap.appendChild(layer);
+      const hit = document.createElement("button");
+      hit.type = "button"; hit.className = "tb-patch";
+      hit.style.cssText = `left:${sp.x - 9}%;top:${sp.y - 9}%;width:18%;padding-top:18%`;
+      hit.setAttribute("aria-label", "Area perbedaan");
+      hit.addEventListener("click", () => {
+        if (hit.classList.contains("found")) return;
+        hit.classList.add("found"); found++;
+        o.textContent = `Ketemu ${found}/3 perbedaan!`;
+        popSound(); burstHearts(3);
+        if (found === 3) { o.textContent = "SEMUA KETEMU! 🔎🎉 Mata Bebi jeli banget."; spawnConfetti(24); }
+      });
+      wrap.appendChild(hit);
+    });
+    c.appendChild(wrap);
+    const o = out(c, "Baru 0/3. Perhatikan warna yang beda sendiri.");
+  })();
+
+  /* ---- Tebak lagu ---- */
+  (function () {
+    const c = card("Tebak Suara Lagu 🎧", "Dengar 3 detik pertama. Lagu kita yang keberapa ini?");
+    const o = out(c, "Tekan Putar Cuplikan.");
+    const optBox = document.createElement("div"); c.appendChild(optBox);
+    let audio = null, current = -1;
+    btn(c, "Putar Cuplikan 3 Detik 🎧", () => {
+      current = (R() * CONFIG.SONGS.length) | 0;
+      if (audio) { audio.pause(); }
+      audio = new Audio(CONFIG.SONGS[current]);
+      audio.play().catch(() => {});
+      setTimeout(() => { if (audio) audio.pause(); }, 3000);
+      o.textContent = "Lagi diputar… itu lagu nomor berapa?";
+      optBox.innerHTML = "";
+      CONFIG.SONGS.forEach((s, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn btn-ghost tb-quiz-opt"; b.textContent = "Lagu " + (i + 1);
+        b.addEventListener("click", () => {
+          if (i === current) { o.textContent = `Betul! Itu Lagu ${i + 1} 🎉`; burstHearts(6); }
+          else o.textContent = `Bukan — itu tadi Lagu ${current + 1}. Dengar lagi yuk.`;
+          optBox.innerHTML = "";
+        });
+        optBox.appendChild(b);
+      });
+    });
+  })();
+
+  /* ---- Radio Bebi ---- */
+  (function () {
+    const c = card("Radio Bebi 📻", "Backsound lucu diputar acak terus-menerus, kayak radio khusus Bebi.");
+    const o = out(c, "Radio masih mati.");
+    let audio = null, playing = false, order = [], oi = 0;
+    function next() {
+      if (oi >= order.length) { order = CONFIG.LUCU.map((_, i) => i).sort(() => R() - 0.5); oi = 0; }
+      const t = CONFIG.LUCU[order[oi++]];
+      if (audio) { audio.pause(); }
+      audio = new Audio(t.src);
+      audio.addEventListener("ended", () => { if (playing) next(); });
+      audio.play().catch(() => {});
+      o.textContent = "📻 Lagi main: " + t.title + " — backsound lucu buat nemenin Bebi.";
+    }
+    btn(c, "Nyalakan / Matikan Radio 📻", () => {
+      playing = !playing;
+      if (playing) next();
+      else { if (audio) audio.pause(); o.textContent = "Radio dimatikan. Sepi… nyalakan lagi ya."; }
+    });
+  })();
+
+  /* ---- Mode foto keluarga (kucing) ---- */
+  (function () {
+    const c = card("Foto Keluarga: Si Anak Bulu 🐱", "Slideshow khusus anggota keluarga paling berbulu.");
+    const img = document.createElement("img");
+    img.style.cssText = "width:100%;border-radius:12px;display:block";
+    img.alt = "Foto kucing kesayangan";
+    c.appendChild(img);
+    const o = out(c, CAT_PHOTOS.length ? "" : "Foto kucingnya lagi disiapkan.");
+    let i = 0, intv = null;
+    function show() {
+      if (!CAT_PHOTOS.length) return;
+      img.src = CAT_PHOTOS[i % CAT_PHOTOS.length][0];
+      o.textContent = CAT_PHOTOS[i % CAT_PHOTOS.length][1];
+      i++;
+    }
+    show();
+    btn(c, "Putar / Jeda Slideshow 🐱", () => {
+      if (intv) { clearInterval(intv); intv = null; o.textContent += " (jeda)"; }
+      else { intv = setInterval(show, 3200); }
+    });
+    btn(c, "Foto Berikutnya ➡️", show);
+  })();
+
+  /* ---- Surat suara ---- */
+  (function () {
+    const c = card("Surat Suara 🔊", "Surat mini yang dibacakan keras-keras. Pakai earphone biar makin berasa.");
+    const bear = document.createElement("img");
+    bear.src = "bubu/love-alpha.webp"; bear.alt = ""; bear.style.cssText = "width:76px;display:block;margin:0 auto";
+    c.appendChild(bear);
+    const o = out(c, "Suratnya masih dilipat.");
+    const LINES = [
+      "Buat Bebi,",
+      "Makasih ya udah lahir ke dunia dan milih jalan yang ketemu aku.",
+      "Kamu itu S.Psi paling hebat, pacar paling lutuk, dan rumah paling hangat.",
+      "Hari ini, besok, dan seterusnya — aku di pihakmu.",
+      "Sayang selalu, Farhan 🤎"
+    ];
+    btn(c, "Buka & Bacakan 🔊", () => {
+      o.innerHTML = "";
+      LINES.forEach((l, i) => setTimeout(() => {
+        o.innerHTML += escapeHtml(l) + "<br>";
+        bear.style.transform = `rotate(${i % 2 ? 4 : -4}deg) scale(1.06)`;
+      }, i * 850));
+      try {
+        if ("speechSynthesis" in window) {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(LINES.join(" "));
+          u.lang = "id-ID"; u.rate = 0.96;
+          speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+      setTimeout(() => burstHearts(8), LINES.length * 850);
+    });
+  })();
+
+  /* ---- Pohon harapan ---- */
+  (function () {
+    const c = card("Pohon Harapan 🌳", "Tiap daun menyimpan satu harapan. Petik daunnya.");
+    const tree = document.createElement("div");
+    tree.style.cssText = "text-align:center;line-height:1.15";
+    c.appendChild(tree);
+    const o = out(c, "Ada 12 daun. Petik satu.");
+    for (let i = 0; i < 12; i++) {
+      const leaf = document.createElement("button");
+      leaf.type = "button"; leaf.className = "tb-leaf"; leaf.textContent = "🌿";
+      leaf.setAttribute("aria-label", "Daun harapan");
+      leaf.addEventListener("click", () => {
+        if (leaf.textContent !== "🌿") return;
+        leaf.textContent = "💌";
+        o.textContent = "Harapan: " + wordBag(R() < 0.5 ? "janji" : "afirmasi");
+        popSound(); burstHearts(3);
+      });
+      tree.appendChild(leaf);
+      if (i % 4 === 3) tree.appendChild(document.createElement("br"));
+    }
+    const trunk = document.createElement("div");
+    trunk.textContent = "🪵🌳🪵"; trunk.style.fontSize = "20px";
+    tree.appendChild(trunk);
+  })();
+
+  /* ---- Akuarium hati ---- */
+  (function () {
+    const c = card("Akuarium Hati 🐠", "Ketuk airnya buat kasih makan — ikan-ikan hati langsung berkumpul.");
+    const s = stage(c);
+    s.style.background = "linear-gradient(180deg,#BFE8FF,#7FC8F8)";
+    s.style.minHeight = "170px"; s.style.cursor = "pointer";
+    const fishes = [];
+    for (let i = 0; i < 5; i++) {
+      const f = document.createElement("div");
+      f.className = "tb-fish";
+      f.textContent = pick(["🐠", "🐟", "❤️", "🐡", "💗"]);
+      f.style.left = (10 + R() * 75) + "%";
+      f.style.top = (12 + R() * 65) + "%";
+      s.appendChild(f); fishes.push(f);
+    }
+    const wander = setInterval(() => {
+      fishes.forEach(f => {
+        f.style.left = (6 + R() * 84) + "%";
+        f.style.top = (8 + R() * 72) + "%";
+      });
+    }, 2600);
+    const o = out(c, "Ikan-ikannya lagi santai berenang.");
+    let fed = 0;
+    s.addEventListener("pointerdown", e => {
+      const r = s.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+      fed++;
+      fishes.forEach(f => { f.style.left = (x - 6 + R() * 12) + "%"; f.style.top = (y - 6 + R() * 12) + "%"; });
+      o.textContent = `Nyam! Sudah ${fed}x kasih makan. Ikan-ikan senang, kayak aku tiap ketemu Bebi.`;
+      popSound();
+    });
+  })();
+
+  /* ---- Jam pasir rindu ---- */
+  (function () {
+    const c = card("Jam Pasir Rindu ⏳", "Balik jamnya. Pasirnya habis dalam 10 detik — rindunya nggak pernah habis.");
+    const o = out(c, "Jamnya masih diam.");
+    const big = document.createElement("div");
+    big.className = "tb-big-emoji"; big.textContent = "⏳";
+    big.style.transition = "transform .6s";
+    c.insertBefore(big, o);
+    btn(c, "Balik Jamnya ⏳", () => {
+      big.style.transform = "rotate(180deg)";
+      let left = 10;
+      o.textContent = "Pasirnya jalan… " + left + " detik.";
+      const intv = setInterval(() => {
+        left--;
+        if (left <= 0) {
+          clearInterval(intv);
+          big.style.transform = "";
+          o.textContent = "Pasir habis. Isi rindunya: " + wordBag("rinduKata");
+          burstHearts(7);
+        } else o.textContent = "Pasirnya jalan… " + left + " detik.";
+      }, 1000);
+    });
+  })();
+
+  /* ---- Lonceng beruang ---- */
+  (function () {
+    const c = card("Lonceng Beruang 🔔", "Bunyikan loncengnya — beruangnya langsung joget.");
+    const bear = document.createElement("img");
+    bear.src = pick(ALPHA_BEARS); bear.alt = "";
+    bear.style.cssText = "width:96px;height:96px;object-fit:contain;display:block;margin:0 auto";
+    c.appendChild(bear);
+    const o = out(c, "Loncengnya belum bunyi.");
+    let n = 0;
+    btn(c, "Bunyikan 🔔", () => {
+      n++;
+      bear.src = pick(ALPHA_BEARS);
+      try {
+        const AC2 = window.__tbAC || (window.__tbAC = new (window.AudioContext || window.webkitAudioContext)());
+        const t = AC2.currentTime, osc = AC2.createOscillator(), g = AC2.createGain();
+        osc.frequency.value = 1568; osc.type = "sine";
+        g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.7);
+        osc.connect(g); g.connect(AC2.destination); osc.start(t); osc.stop(t + 0.7);
+      } catch (e) {}
+      o.textContent = `Ding! 🔔 Lonceng bunyi ${n}x. Beruangnya joget terus.`;
+      if (n % 10 === 0) { burstHearts(10); o.textContent += " 10x! Pesta kecil buat Bebi 🎉"; }
+    });
+  })();
+
+  /* ---- Cermin ajaib ---- */
+  (function () {
+    const c = card("Cermin Ajaib 🪞", "Cermin, cermin di dinding — siapa paling lutuk hari ini?");
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "position:relative;border-radius:50% 50% 14px 14px;overflow:hidden;border:6px solid var(--cokelat-soft)";
+    const img = document.createElement("img");
+    img.style.cssText = "width:100%;display:block";
+    img.alt = "Foto di cermin ajaib";
+    wrap.appendChild(img);
+    const spark = document.createElement("div");
+    spark.style.cssText = "position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:space-between;padding:8px;font-size:20px;pointer-events:none";
+    spark.textContent = "✨ ✨";
+    wrap.appendChild(spark);
+    c.appendChild(wrap);
+    const o = out(c, "Cerminnya lagi ngaca dulu…");
+    btn(c, "Tanya Cermin 🪞", () => {
+      const p = pick(PHOTOS);
+      img.src = p[0];
+      o.textContent = "Kata cermin: " + wordBag("pujian");
+      burstHearts(5);
+    });
+  })();
+
+  /* ---- Bingkai foto lucu ---- */
+  (function () {
+    const c = card("Bingkai Foto Lucu 🖼️", "Pasang bingkai lucu ke foto acak, unduh hasilnya.");
+    const wrap = document.createElement("div");
+    wrap.className = "tb-framepick";
+    const img = document.createElement("img");
+    img.alt = "Foto berbingkai";
+    wrap.appendChild(img); c.appendChild(wrap);
+    let current = pick(PHOTOS), frameCls = "tb-frame-1";
+    img.src = current[0]; wrap.className = "tb-framepick " + frameCls;
+    const row = document.createElement("div"); row.className = "tb-row"; c.appendChild(row);
+    [["Oranye 🧡", "tb-frame-1"], ["Pink Manis 💗", "tb-frame-2"], ["Cokelat Klasik 🤎", "tb-frame-3"]].forEach(([label, cls]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn-ghost"; b.textContent = label;
+      b.addEventListener("click", () => { frameCls = cls; wrap.className = "tb-framepick " + cls; popSound(); });
+      row.appendChild(b);
+    });
+    btn(c, "Foto Lain 🎲", () => { current = pick(PHOTOS); img.src = current[0]; });
+    const dl = document.createElement("a");
+    dl.className = "btn"; dl.textContent = "Unduh Berbingkai 💾"; dl.style.textDecoration = "none";
+    dl.addEventListener("click", () => {
+      const im = new Image();
+      im.onload = () => {
+        const cv = document.createElement("canvas");
+        cv.width = im.naturalWidth + 48; cv.height = im.naturalHeight + 48;
+        const x = cv.getContext("2d");
+        x.fillStyle = frameCls === "tb-frame-2" ? "#E56B9F" : frameCls === "tb-frame-3" ? "#8A5A33" : "#FF9E00";
+        x.fillRect(0, 0, cv.width, cv.height);
+        x.drawImage(im, 24, 24);
+        dl.href = cv.toDataURL("image/png"); dl.download = "foto-berbingkai.png";
+      };
+      im.src = current[0];
+    });
+    c.appendChild(dl);
+  })();
+
+  /* ---- Stiker maker ---- */
+  (function () {
+    const c = card("Stiker Maker 🐻", "Seret beruang-beruangnya ke atas foto. Susun selutuk mungkin!");
+    const s = stage(c);
+    s.style.minHeight = "230px";
+    const bg = document.createElement("img");
+    const photo = pick(PHOTOS);
+    bg.src = photo[0]; bg.alt = "";
+    bg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover";
+    s.appendChild(bg);
+    const bears = [];
+    for (let i = 0; i < 3; i++) {
+      const b = document.createElement("img");
+      b.src = ALPHA_BEARS[i % ALPHA_BEARS.length];
+      b.className = "tb-sticker-drag"; b.alt = "";
+      b.style.left = (12 + i * 30) + "%"; b.style.top = (55 + (i % 2) * 18) + "%";
+      s.appendChild(b); bears.push(b);
+      let drag = null;
+      b.addEventListener("pointerdown", e => {
+        drag = { dx: e.clientX - b.offsetLeft, dy: e.clientY - b.offsetTop };
+        b.setPointerCapture(e.pointerId);
+      });
+      b.addEventListener("pointermove", e => {
+        if (!drag) return;
+        const r = s.getBoundingClientRect();
+        b.style.left = Math.max(0, Math.min(r.width - 60, e.clientX - r.left - 30)) + "px";
+        b.style.top = Math.max(0, Math.min(r.height - 60, e.clientY - r.top - 30)) + "px";
+      });
+      b.addEventListener("pointerup", () => { drag = null; popSound(); });
+    }
+    const o = out(c, "Seret beruangnya. Kalau sudah, unduh hasilnya.");
+    const dl = document.createElement("a");
+    dl.className = "btn"; dl.textContent = "Unduh Hasilnya 💾"; dl.style.textDecoration = "none";
+    dl.addEventListener("click", () => {
+      const im = new Image();
+      im.onload = () => {
+        const cv = document.createElement("canvas");
+        cv.width = 800; cv.height = 600;
+        const x = cv.getContext("2d");
+        x.drawImage(im, 0, 0, 800, 600);
+        let loaded = 0;
+        bears.forEach(b => {
+          const bi = new Image();
+          bi.onload = () => {
+            const r = s.getBoundingClientRect();
+            x.drawImage(bi, parseFloat(b.style.left) / r.width * 800, parseFloat(b.style.top) / r.height * 600, 110, 110);
+            if (++loaded === bears.length) { dl.href = cv.toDataURL("image/png"); dl.download = "stiker-maker.png"; o.textContent = "Hasilnya siap diunduh (tekan tombolnya sekali lagi kalau belum jalan)."; }
+          };
+          bi.src = b.src;
+        });
+      };
+      im.src = photo[0];
+    });
+    c.appendChild(dl);
+  })();
+
+  /* ---- Koleksi stiker lencana ---- */
+  (function () {
+    const c = card("Koleksi Stiker Lencana 🏅", "Tiap hari ada satu stiker lencana baru buat dikoleksi. Kumpulkan semua 12!");
+    const SET = ALPHA_BEARS.slice(0, 12);
+    const got = new Set(store.get("sc_koleksi_v1", []));
+    const g = document.createElement("div");
+    g.className = "tb-collect"; c.appendChild(g);
+    const o = out(c, "");
+    function render() {
+      g.innerHTML = "";
+      SET.forEach((src, i) => {
+        const f = document.createElement("figure");
+        if (!got.has(i)) f.className = "locked";
+        f.innerHTML = `<img src="${src}" alt="" loading="lazy" /><figcaption>${got.has(i) ? "Lencana " + (i + 1) : "???"}</figcaption>`;
+        g.appendChild(f);
+      });
+      o.textContent = `Koleksi Bebi: ${got.size}/12 lencana.` + (got.size === 12 ? " LENGKAP! Kolektor sejati 🏆" : "");
+    }
+    render();
+    btn(c, "Ambil Lencana Hari Ini 🏅", () => {
+      const day = Math.floor(Date.now() / 864e5);
+      const idx = day % 12;
+      if (got.has(idx)) { o.textContent = "Lencana hari ini sudah diambil. Besok ada yang baru!"; return; }
+      got.add(idx);
+      store.set("sc_koleksi_v1", [...got]);
+      render();
+      o.textContent = `Dapat lencana nomor ${idx + 1}! Koleksi: ${got.size}/12.`;
+      burstHearts(8);
+    });
+  })();
+})();
+
+/* ============================================================
+   WAVE 3 — EFEK TAMBAHAN (kursor, ledakan seksi, idle, riak,
+   banner musiman, kejutan semenit)
+   ============================================================ */
+(function () {
+  const R = Math.random;
+  const ALPHA = (typeof MEGA_RAIN !== "undefined" && MEGA_RAIN.length) ? MEGA_RAIN : ["bubu/love-alpha.webp"];
+
+  /* ---- Banner musiman / hari spesial ---- */
+  (function () {
+    const el = document.getElementById("seasonBanner");
+    if (!el) return;
+    const now = new Date(), m = now.getMonth() + 1, d = now.getDate();
+    let msg = "";
+    if (m === 11 && d === 23) msg = "🎉 HARI JADI KITA! 23 November — hari paling bersejarah di semesta Farhan & Bebi. 🎉";
+    else if (m === 12 && d >= 20) msg = "🎄 Musim liburan! Waktunya mam enak, bobok siang, dan peyuk ekstra.";
+    else if (m === 1 && d <= 3) msg = "🎆 Tahun baru, sayangnya tetap sama: makin besar tiap hari.";
+    else if (m === 2 && d === 14) msg = "💘 Hari Valentine — tapi di situs ini, tiap hari Valentine.";
+    else if (now.getDay() === 5) msg = "🌙 Malam Jumat — eh, malam Sabtu maksudnya. Waktunya santai bareng Bebi.";
+    else if (now.getDay() === 0 || now.getDay() === 6) msg = "🌞 Akhir pekan! Mode: rebahan + lutuk maksimal.";
+    if (msg) { el.textContent = msg; el.hidden = false; }
+  })();
+
+  /* ---- Kejutan semenit ---- */
+  (function () {
+    const box = document.createElement("div");
+    box.id = "surpriseBear";
+    box.title = "Kejutan semenit — ketuk aku!";
+    const img = document.createElement("img");
+    img.alt = "Stiker kejutan";
+    box.appendChild(img);
+    document.body.appendChild(box);
+    function rotate() { img.src = ALPHA[(R() * ALPHA.length) | 0]; }
+    rotate();
+    setInterval(rotate, 60000);
+    box.addEventListener("click", e => {
+      window.__fxSparkBurst(e.clientX, e.clientY);
+      window.__fxBurstHearts(5, e.clientX, e.clientY);
+      rotate(); popSound();
+    });
+  })();
+
+  /* ---- Beruang idle (30 detik tanpa sentuhan) ---- */
+  (function () {
+    const box = document.createElement("div");
+    box.id = "idleBears"; box.hidden = true;
+    box.innerHTML = `<img src="${ALPHA[1] || ALPHA[0]}" alt="" /><img src="${ALPHA[4] || ALPHA[0]}" alt="" />`;
+    document.body.appendChild(box);
+    let timer = null;
+    function arm() {
+      clearTimeout(timer);
+      box.hidden = true;
+      timer = setTimeout(() => {
+        box.querySelectorAll("img").forEach(im => { im.src = ALPHA[(R() * ALPHA.length) | 0]; });
+        box.hidden = false;
+      }, 30000);
+    }
+    ["pointerdown", "keydown", "scroll"].forEach(ev => window.addEventListener(ev, arm, { passive: true }));
+    arm();
+  })();
+
+  /* ---- Riak hati saat mengetuk di mana saja (dijaga, halus) ---- */
+  (function () {
+    let last = 0;
+    document.addEventListener("pointerdown", e => {
+      const now = performance.now();
+      if (now - last < 240) return;
+      last = now;
+      if (e.target.closest("button, a, input, textarea, select, canvas, .tb-stage")) return;
+      window.__fxTapHeart(e.clientX, e.clientY);
+    }, { passive: true });
+  })();
+
+  /* ---- Jejak kursor hati (khusus mouse) ---- */
+  (function () {
+    if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return;
+    let last = 0, lastX = 0, lastY = 0;
+    document.addEventListener("pointermove", e => {
+      const now = performance.now();
+      if (now - last < 130) return;
+      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 26) return;
+      last = now; lastX = e.clientX; lastY = e.clientY;
+      window.__fxTapHeart(e.clientX, e.clientY);
+    }, { passive: true });
+  })();
+
+  /* ---- Ledakan stiker saat seksi masuk layar ---- */
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    const seen = new WeakSet();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting || seen.has(en.target)) return;
+        seen.add(en.target);
+        const r = en.target.getBoundingClientRect();
+        window.__fxBurstHearts(3, r.left + r.width / 2, Math.max(60, r.top + 30));
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll("main section").forEach(s => io.observe(s));
+  })();
+})();
