@@ -6,7 +6,7 @@
   <title>Semangat, Mi Amor ❤️ — Untuk Shalmaria</title>
   <meta name="description" content="Sebuah halaman kecil penuh sayang, dari Farhan untuk Shalmaria Lastrima (Mi Amor)." />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="style.css?v=bubududu1" />
+  <link rel="stylesheet" href="style.css?v=bubududu2" />
 </head>
 <!--
   Name: Mohamad Farhan
@@ -32,10 +32,17 @@
       <img id="gateSuccessBear" class="gate-reaction" src="bubu/bubu-halo.gif" alt="" hidden />
       <h2 class="gate-title">Ada surat buat kamu 💌</h2>
       <p class="gate-hint">Masukin passcode-nya dulu yaa..<br />Petunjuk: <strong>tanggal spesial kita 💌 (DDMM)</strong></p>
+      <div class="lang-choice" data-nobotil>
+        <p class="lang-choice-label">Bahasa situsnya mau yang mana? 🍼</p>
+        <div class="lang-choice-btns">
+          <button type="button" id="langBiasa" class="lang-btn active">Bahasa Biasa 🙂</button>
+          <button type="button" id="langBotil" class="lang-btn">Bahasa Botil 🍼</button>
+        </div>
+      </div>
       <div class="gate-dots" id="gateDots" aria-hidden="true">
         <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
       </div>
-      <p class="gate-msg" id="gateMsg" aria-live="polite"></p>
+      <p class="gate-msg" id="gateMsg" aria-live="polite" data-bebi></p>
       <div class="gate-pad" id="gatePad">
         <button type="button" data-key="1">1</button>
         <button type="button" data-key="2">2</button>
@@ -58,6 +65,7 @@
     <div class="top-left">
       <button id="themeToggle" type="button" aria-label="Ganti warna">🎨</button>
       <button id="nightToggle" type="button" aria-label="Mode malam">🌙</button>
+      <button id="botilToggle" type="button" aria-label="Ganti bahasa botil" title="Bahasa Botil" data-nobotil>🍼</button>
     </div>
     <div class="clock-wrap">
       <div id="clockTime">00:00:00</div>
@@ -96,7 +104,7 @@
       <div id="petalLayer" aria-hidden="true"></div>
       <div class="card hero-card">
         <img src="bubu/bubu-love.png" alt="Bubu dan Dudu berpelukan" class="hero-bears" id="heroBears" title="Psst… ketuk kami 7x, ada rahasia" />
-        <h1 class="typewriter-title"><span id="typewriter"></span><span class="caret">|</span></h1>
+        <h1 class="typewriter-title" data-bebi><span id="typewriter"></span><span class="caret">|</span></h1>
         <figure class="special-frame">
           <img class="frame-bear fb-left" src="bubu/bubu-pegang.gif" alt="" aria-hidden="true" />
           <img class="frame-bear fb-right" src="bubu/bubu-pegang2.gif" alt="" aria-hidden="true" />
@@ -110,6 +118,10 @@
           <div class="player-info">
             <span id="trackTitle">Lagu 1</span>
             <span id="trackState">berhenti</span>
+          </div>
+          <div class="pl-segment" data-nobotil role="group" aria-label="Pilih playlist">
+            <button type="button" id="plKita" class="pl-btn active">💗 Lagu Kita</button>
+            <button type="button" id="plLucu" class="pl-btn">🧸 Backsound Lucu</button>
           </div>
           <div class="player-progress" id="progressWrap" role="progressbar" aria-label="Progres lagu">
             <div class="player-progress-fill" id="progressFill"></div>
@@ -218,7 +230,7 @@
           <p class="envelope-label">Ketuk amplopnya buat buka</p>
         </div>
         <article class="letter" id="letter" hidden>
-          <h3 class="letter-title">Untuk Mi Amor-ku, Shalmaria Lastrima</h3>
+          <h3 class="letter-title" data-bebi>Untuk Mi Amor-ku, Shalmaria Lastrima</h3>
           <p>Sayang, makasih ya udah berjuang sejauh ini. Aku lihat sendiri capeknya kamu, begadangnya, air matanya — dan lihat sekarang, kamu berhasil sampai di garis ini. Sidangmu, gelarmu, semua itu bukti kamu sekuat itu.</p>
           <p>Kalau suatu hari kamu capek lagi, ingat: kamu nggak pernah jalan sendirian. Ada aku, selalu, di setiap langkahmu. Semangat terus ya, cintaku. Perjalanan kita masih panjang, dan aku mau ada di semua babnya.</p>
           <p class="letter-sign">— Dari yang paling sayang kamu,<br /><strong>Farhan ❤️</strong></p>
@@ -232,7 +244,7 @@
       <div class="card card-wide">
         <div class="section-head">
           <img src="bubu/bubu-nonton.gif" alt="" class="section-bear" loading="lazy" />
-          <h2 class="section-title">Galeri Mi Amor 📸</h2>
+          <h2 class="section-title" data-bebi>Galeri Mi Amor 📸</h2>
           <img src="bubu/bubu-nonton.gif" alt="" class="section-bear flip" loading="lazy" />
         </div>
         <p class="section-desc">Koleksi foto favoritku dari kamu — dibuka sama foto awal kenal kita, ditutup sama foto-foto kita berdua. Ketuk buat lihat lebih besar.</p>
@@ -328,7 +340,7 @@
     <!-- ================= BANNER MODE MALAM ================= -->
     <section id="nightBanner" hidden>
       <div class="card">
-        <h2 class="section-title">Selamat Malam, Mi Amor 🌙</h2>
+        <h2 class="section-title" data-bebi>Selamat Malam, Mi Amor 🌙</h2>
         <p class="section-desc">Udah malam… Bubu &amp; Dudu aja udah ngantuk. Kamu juga istirahat ya, mimpi indah — semoga mimpinya ada akunya.</p>
         <img src="bubu/bubu-tidur.gif" alt="Bubu dan Dudu tidur bareng" class="done-bear" loading="lazy" />
         <img src="bubu/bubu-malam.gif" alt="" class="done-bear" loading="lazy" />
@@ -609,7 +621,7 @@
         </div>
         <div class="share-card" id="shareCard">
           <img class="share-photo" id="sharePhoto" src="foto/foto11.jpg" alt="Foto Shalmaria tersenyum di Jalan Braga" />
-          <p class="share-title">Untuk Mi Amor ❤️</p>
+          <p class="share-title" data-bebi>Untuk Mi Amor ❤️</p>
           <p class="share-from">dari Farhan</p>
           <p class="share-days" id="shareDays"></p>
           <img class="share-qr" src="qr-hati.png" alt="QR hati menuju halaman ini" />
@@ -818,6 +830,7 @@
       </div>
       <div class="homescreen-hint">📲 Tips: buka menu browser → "Tambahkan ke Layar Utama" biar halaman ini jadi aplikasi kecil di HP kamu.</div>
       <p class="footer-sub">Bubu 🐼 &amp; Dudu (Yier 一二) 🐻 ikut nemenin di setiap sudut halaman ini.</p>
+      <p class="footer-credit">Musik lucu: Kevin MacLeod (incompetech.com) — lisensi CC BY 4.0 🎵</p>
     </footer>
   </main>
 
@@ -866,6 +879,6 @@
   <div id="fireflyLayer" aria-hidden="true"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-  <script src="script.js?v=bubududu1"></script>
+  <script src="script.js?v=bubududu2"></script>
 </body>
 </html>

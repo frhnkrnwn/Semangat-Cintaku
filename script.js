@@ -12,6 +12,16 @@ const CONFIG = {
   ANNIVERSARY: { day: 23, month: 11, year: 2023 }, // 23 November 2023
   SITE_URL: "https://frhnkrnwn.github.io/Semangat-Cintaku/",
   SONGS: ["song.mp3", "song2.mp3", "song3.mp3", "song4.mp3", "song5.mp3"],
+  HER_BEBI: "Bebi", // panggilan sayang versi bahasa botil (buat judul/sapaan/alamat surat)
+  // Backsound lucu: instrumental bebas royalti dari Kevin MacLeod (CC BY 4.0)
+  LUCU: [
+    { src: "lucu1.mp3", title: "Fluffing a Duck" },
+    { src: "lucu2.mp3", title: "Carefree" },
+    { src: "lucu3.mp3", title: "Monkeys Spinning Monkeys" },
+    { src: "lucu4.mp3", title: "Sneaky Snitch" },
+    { src: "lucu5.mp3", title: "Merry Go" },
+    { src: "lucu6.mp3", title: "Quirky Dog" }
+  ],
   // Foto pertama = foto awal kenal (paling spesial).
   PHOTOS: [
     ["foto/foto-awal.jpg", "Awal cerita kita 🤎 — foto pertama pas kita baru kenal. Dari momen sekecil ini, semuanya mulai."],
@@ -739,6 +749,10 @@ let shuffleOn = false;
 
 function trackLabel() {
   const src = playlist[trackIndex];
+  if (playlistMode === "lucu") {
+    const t = CONFIG.LUCU.find(function (x) { return x.src === src; });
+    return "🧸 " + (t ? t.title : src) + " (" + (trackIndex + 1) + "/" + playlist.length + ")";
+  }
   const idx = CONFIG.SONGS.indexOf(src);
   return "Lagu " + (idx + 1) + " dari " + CONFIG.SONGS.length;
 }
@@ -791,7 +805,7 @@ if (playerShuffle) {
     shuffleOn = !shuffleOn;
     playerShuffle.classList.toggle("active", shuffleOn);
     const current = playlist[trackIndex];
-    playlist = shuffleOn ? shuffle(CONFIG.SONGS) : CONFIG.SONGS.slice();
+    playlist = shuffleOn ? shuffle(activeSongs()) : activeSongs();
     trackIndex = playlist.indexOf(current);
     if (trackTitle) trackTitle.textContent = trackLabel();
   });
@@ -810,6 +824,42 @@ if (startMusicBtn) {
     startMusicBtn.textContent = "🎵 Musiknya jalan buat kamu 🎵";
   });
 }
+
+// ===== Dua playlist: "Lagu Kita" & "Backsound Lucu" =====
+let playlistMode = "kita";
+try { if (localStorage.getItem("sc_plmode") === "lucu") playlistMode = "lucu"; } catch (e) { /* abaikan */ }
+
+function activeSongs() {
+  return playlistMode === "lucu"
+    ? CONFIG.LUCU.map(function (t) { return t.src; })
+    : CONFIG.SONGS.slice();
+}
+
+function syncPlButtons() {
+  const k = document.getElementById("plKita");
+  const l = document.getElementById("plLucu");
+  if (k) k.classList.toggle("active", playlistMode === "kita");
+  if (l) l.classList.toggle("active", playlistMode === "lucu");
+}
+
+function setPlaylistMode(mode) {
+  if (mode === playlistMode) { syncPlButtons(); return; }
+  const wasPlaying = bgMusic && !bgMusic.paused;
+  playlistMode = mode;
+  try { localStorage.setItem("sc_plmode", mode); } catch (e) { /* abaikan */ }
+  playlist = shuffleOn ? shuffle(activeSongs()) : activeSongs();
+  loadTrack(0, wasPlaying);
+  syncPlButtons();
+}
+
+(function initPlaylistMode() {
+  if (playlistMode === "lucu") playlist = activeSongs();
+  const k = document.getElementById("plKita");
+  const l = document.getElementById("plLucu");
+  if (k) k.addEventListener("click", function () { setPlaylistMode("kita"); });
+  if (l) l.addEventListener("click", function () { setPlaylistMode("lucu"); });
+  syncPlButtons();
+})();
 
 loadTrack(0, false);
 playMusic();
@@ -2734,3 +2784,200 @@ function photoCategory(src, caption) {
   });
   syncSticky();
 })();
+
+// ============================================================
+//  BAHASA BOTIL 🍼 — babytalk ala anak ~3 tahun (cadel), BUKAN alay.
+//  Kosakata resmi Farhan & Bebi didahulukan, ekstensi cadel kedua.
+//  Tanpa pemanjangan huruf. Mesinnya menukar teks tampil per kata,
+//  menyimpan teks asli, dan memulihkannya persis saat dimatikan.
+//  Angka, tanggal, nama (Shalmaria/Farhan/Mi Amor) tidak disentuh.
+// ============================================================
+const BOTIL_PHRASES = [
+  ["terima kasih", "maaci"],
+  ["sama-sama", "ama-ama"]
+];
+const BOTIL_WORDS = {
+  // --- Kosakata resmi Farhan (persis dari kamus mereka) ---
+  "kangen": "tanen",
+  "semangat": "cemangat",
+  "makan": "mam",
+  "minum": "num",
+  "susu": "tutu",
+  "kamu": "kamo",
+  "tidak": "ndak",
+  "nggak": "ndak",
+  "enggak": "ndak",
+  // --- Ekstensi cadel anak kecil (singkat & sederhana) ---
+  "sayang": "cayang",
+  "sayangku": "cayangku",
+  "tidur": "bobok",
+  "peluk": "peyuk",
+  "takut": "atut",
+  "sakit": "tatit",
+  "ini": "ni",
+  "itu": "tu",
+  "sama": "ama",
+  "pergi": "pegi",
+  "belum": "belom",
+  "baru": "balu",
+  "orang": "olang",
+  "lucu": "ucu",
+  "kasih": "kacih",
+  "selamat": "celamat",
+  "senyum": "cenyum",
+  "sedih": "cedih",
+  "senang": "cenang",
+  "semua": "cemua",
+  "selalu": "celalu",
+  "semoga": "cemoga",
+  "seperti": "ceperti",
+  "sedikit": "cedikit",
+  "siapa": "ciapa",
+  "sini": "cini",
+  "sana": "cana",
+  "suka": "cuka",
+  "sudah": "udah",
+  "saja": "aja",
+  "bisa": "bica",
+  "masih": "macih",
+  "pintar": "pintal",
+  "pacar": "pacal",
+  "kabar": "kabal",
+  "hari": "hali",
+  "cantik": "canti",
+  "capek": "cape",
+  "enak": "ena",
+  "cium": "cup"
+};
+const BOTIL_PROTECT = ["Shalmaria Lastrima", "Shalmaria", "Mi Amor", "Farhan", "Bubu", "Dudu", "Yier", "Wingstop", "Mercu Buana", "S.Psi", "Braga"];
+const BOTIL_KEYS = Object.keys(BOTIL_WORDS).sort(function (a, b) { return b.length - a.length; });
+const BOTIL_RE = new RegExp("(^|[^A-Za-zÀ-ÿ])(" + BOTIL_KEYS.join("|") + ")(?![A-Za-zÀ-ÿ])", "gi");
+
+function botilMatchCase(orig, repl) {
+  if (orig.length > 1 && orig === orig.toUpperCase()) return repl.toUpperCase();
+  if (orig.charAt(0) === orig.charAt(0).toUpperCase()) return repl.charAt(0).toUpperCase() + repl.slice(1);
+  return repl;
+}
+
+function botilizeText(text, useBebi) {
+  if (!text) return text;
+  let out = text;
+  // Di judul/sapaan/alamat surat, "Mi Amor" jadi panggilan botilnya: Bebi
+  if (useBebi) out = out.replace(/Mi Amor/g, CONFIG.HER_BEBI);
+  // Lindungi nama & istilah khusus pakai placeholder
+  const masks = [];
+  BOTIL_PROTECT.forEach(function (name, i) {
+    if (out.indexOf(name) !== -1) {
+      const ph = "\uE000" + i + "\uE001";
+      masks.push([ph, name]);
+      out = out.split(name).join(ph);
+    }
+  });
+  // Frasa dulu, baru kata per kata
+  BOTIL_PHRASES.forEach(function (pair) {
+    const re = new RegExp("(^|[^A-Za-zÀ-ÿ])(" + pair[0] + ")(?![A-Za-zÀ-ÿ])", "gi");
+    out = out.replace(re, function (m, pre, word) { return pre + botilMatchCase(word, pair[1]); });
+  });
+  out = out.replace(BOTIL_RE, function (m, pre, word) {
+    return pre + botilMatchCase(word, BOTIL_WORDS[word.toLowerCase()]);
+  });
+  masks.forEach(function (pair) { out = out.split(pair[0]).join(pair[1]); });
+  return out;
+}
+
+const botilOriginals = new Map();
+let botilOnState = false;
+
+function botilSkipNode(node) {
+  const el = node.parentElement;
+  if (!el) return true;
+  if (el.closest("script, style, noscript, textarea, input, select, [data-nobotil]")) return true;
+  return false;
+}
+
+function botilTransformNode(node) {
+  if (botilSkipNode(node)) return;
+  const current = node.nodeValue;
+  if (!current || !current.trim()) return;
+  let original;
+  if (botilOriginals.has(node)) {
+    original = botilOriginals.get(node);
+    const expected = botilizeText(original, !!node.parentElement.closest("[data-bebi]"));
+    if (current === expected) return; // gema dari transform sendiri
+    original = current; // situs menulis teks baru: jadikan ini aslinya
+    botilOriginals.set(node, original);
+  } else {
+    original = current;
+    botilOriginals.set(node, original);
+  }
+  const out = botilizeText(original, !!node.parentElement.closest("[data-bebi]"));
+  if (out !== current) node.nodeValue = out;
+}
+
+function botilWalk(root) {
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(botilTransformNode);
+}
+
+function botilRestoreAll() {
+  botilOriginals.forEach(function (orig, node) {
+    if (node.isConnected && node.nodeValue !== orig) node.nodeValue = orig;
+  });
+  botilOriginals.clear();
+}
+
+const botilObserver = new MutationObserver(function (muts) {
+  if (!botilOnState) return;
+  muts.forEach(function (m) {
+    if (m.type === "characterData") botilTransformNode(m.target);
+    m.addedNodes.forEach(function (nd) {
+      if (nd.nodeType === 3) botilTransformNode(nd);
+      else if (nd.nodeType === 1) botilWalk(nd);
+    });
+  });
+});
+
+function syncLangUI() {
+  const b = document.getElementById("langBotil");
+  const s = document.getElementById("langBiasa");
+  const t = document.getElementById("botilToggle");
+  if (b) b.classList.toggle("active", botilOnState);
+  if (s) s.classList.toggle("active", !botilOnState);
+  if (t) t.classList.toggle("active", botilOnState);
+}
+
+function setBotilMode(on, save) {
+  botilOnState = !!on;
+  if (save !== false) {
+    try { localStorage.setItem("sc_lang", botilOnState ? "botil" : "biasa"); } catch (e) { /* abaikan */ }
+  }
+  if (botilOnState) {
+    botilWalk(document.body);
+    botilObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+  } else {
+    botilObserver.disconnect();
+    botilRestoreAll();
+  }
+  syncLangUI();
+}
+
+(function initBotil() {
+  const b = document.getElementById("langBotil");
+  const s = document.getElementById("langBiasa");
+  const t = document.getElementById("botilToggle");
+  if (b) b.addEventListener("click", function () { setBotilMode(true); });
+  if (s) s.addEventListener("click", function () { setBotilMode(false); });
+  if (t) t.addEventListener("click", function () { setBotilMode(!botilOnState); });
+  let saved = null;
+  try { saved = localStorage.getItem("sc_lang"); } catch (e) { /* abaikan */ }
+  if (saved === "botil") setBotilMode(true, false);
+  else syncLangUI();
+})();
+
+// Buat dipakai generator/konten dinamis lain bila perlu
+window.botilizeText = botilizeText;
+window.setBotilMode = setBotilMode;
