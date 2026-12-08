@@ -131,6 +131,7 @@
     { id: "buket", name: "Rangkai Buket", e: "💐", h: "Rangkai Buket" },
     { id: "carisurat", name: "Cari Surat Tersembunyi", e: "🔎", h: "Cari Surat Tersembunyi" },
     { id: "surat", name: "Surat Untuk Kamu", e: "💌", h: "Surat Untuk Kamu" },
+    { id: "fotobaru", name: "Foto Baru Buat Bebi", e: "✨", h: "Foto Baru" },
     { id: "galeri", name: "Galeri Foto Bebi", e: "📸", h: "Galeri" },
     { id: "semangat", name: "Mesin Penyemangat", e: "💪", h: "Mesin Penyemangat" },
     { id: "peluk", name: "Peluk Virtual", e: "🤗", h: "Peluk Virtual" },
