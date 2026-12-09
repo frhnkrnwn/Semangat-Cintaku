@@ -1931,6 +1931,17 @@ function burstHearts(n) {
 }
 function launchConfetti() { spawnConfetti(60); }
 function openOverlay(id) { const el = $(id); if (el) el.classList.add("open"); }
+// Jaga aria-hidden selalu sinkron dengan status .open pada overlay rahasia,
+// supaya pembaca layar & fokus keyboard tidak pernah masuk ke modal yang tertutup.
+(function syncOverlayAria() {
+  ["secretOverlay", "promiseOverlay"].forEach(function (id) {
+    const ov = document.getElementById(id);
+    if (!ov) return;
+    const sync = () => ov.setAttribute("aria-hidden", ov.classList.contains("open") ? "false" : "true");
+    new MutationObserver(sync).observe(ov, { attributes: true, attributeFilter: ["class"] });
+    sync();
+  });
+})();
 function isPlaying() { return bgMusic && !bgMusic.paused; }
 function togglePlay() { if (isPlaying()) pauseMusic(); else playMusic(); }
 (function () {
@@ -5129,11 +5140,14 @@ function photoCategory(src, caption) {
     const btn = e.target.closest("[data-filter]"); if (!btn) return;
     document.querySelectorAll(".gf-btn[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
     const f = btn.dataset.filter;
+    let anyVisible = false;
     gal.querySelectorAll(".polaroid").forEach(card => {
       const src = card.querySelector("img").getAttribute("src");
       const show = f === "semua" || (f === "favorit" ? favSet.has(src) : card.dataset.cat === f);
       card.style.display = show ? "" : "none";
+      if (show) anyVisible = true;
     });
+    const ge = $("galleryEmpty"); if (ge) ge.hidden = anyVisible;
   });
   $("galleryShuffle").addEventListener("click", () => {
     const cards = [...gal.children];
@@ -5581,14 +5595,26 @@ function photoCategory(src, caption) {
   });
   function modeRain(cls, txt, n) {
     const layer = $("rainLayer");
+    if (!layer) return;
+    // Jaga DOM tetap ramping: item mode hujan/salju yang masih hidup dibatasi,
+    // sisanya yang paling tua dibuang dulu (efek visualnya tetap sama penuh).
+    const alive = layer.querySelectorAll(".mode-rain-item, .mode-snow-item");
+    const MAXMODE = 80;
+    if (alive.length + n > MAXMODE) {
+      const excess = alive.length + n - MAXMODE;
+      for (let i = 0; i < excess && i < alive.length; i++) alive[i].remove();
+    }
     for (let i = 0; i < n; i++) {
       const s = document.createElement("span");
       s.className = cls; s.textContent = txt;
       s.style.left = Math.random() * 96 + "vw";
       s.style.fontSize = (14 + Math.random() * 16) + "px";
-      s.style.animationDuration = (1.8 + Math.random() * 2) + "s";
+      const dur = 1.8 + Math.random() * 2;
+      s.style.animationDuration = dur + "s";
       layer.appendChild(s);
       s.addEventListener("animationend", () => s.remove());
+      // Cadangan: kalau animationend tidak sempat terpanggil (tab berpindah, dsb.), tetap dibersihkan.
+      setTimeout(() => s.remove(), dur * 1000 + 600);
     }
   }
   $("rainModeBtn").addEventListener("click", () => modeRain("mode-rain-item", "💧", 26));
@@ -7022,6 +7048,7 @@ function bearRain(count) {
     }
     render();
     const pad = document.createElement("div");
+    pad.className = "tb-maze-pad";
     pad.style.cssText = "display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:8px";
     pad.innerHTML = `<span></span><button type="button" class="btn" data-m="0,-1">⬆️</button><span></span><button type="button" class="btn" data-m="-1,0">⬅️</button><button type="button" class="btn" data-m="0,1">⬇️</button><button type="button" class="btn" data-m="1,0">➡️</button>`;
     pad.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { const [dx, dy] = b.dataset.m.split(",").map(Number); move(dx, dy); }));
@@ -7618,9 +7645,12 @@ function bearRain(count) {
     filters.addEventListener("click", function (e) {
       var btn = e.target.closest ? e.target.closest("[data-filter]") : null;
       if (!btn || btn.dataset.filter !== "baru") return;
+      var anyVisible = false;
       Array.prototype.forEach.call(gal.children, function (fig) {
         fig.style.display = fig.dataset.new === "1" ? "" : "none";
+        if (fig.style.display !== "none") anyVisible = true;
       });
+      var ge = document.getElementById("galleryEmpty"); if (ge) ge.hidden = anyVisible;
     });
   }
 
