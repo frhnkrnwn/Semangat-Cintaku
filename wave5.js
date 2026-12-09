@@ -992,6 +992,15 @@
     let tiles = [], blank = totalCells - 1, moves = 0, over = false;
     const out = api.out("Klik ubin di sebelah kotak kosong buat menggeser. Susun fotonya sampai utuh!");
     const grid = el("div", "w5-puzzle"); grid.style.setProperty("--cols", n); stage.appendChild(grid);
+    // Samakan rasio ubin dengan rasio asli foto supaya irisan tidak gepeng.
+    const probe = new Image();
+    probe.onload = function () {
+      if (!probe.naturalWidth || !probe.naturalHeight) return;
+      const ar = probe.naturalWidth / probe.naturalHeight;
+      grid.style.setProperty("--imgAR", ar.toFixed(4));
+      if (ar < 0.75) grid.style.maxWidth = "250px";
+    };
+    probe.src = cfg.img;
     for (let i = 0; i < totalCells; i++) tiles.push(i);
     // acak dengan langkah valid dari posisi selesai (pasti bisa diselesaikan)
     let cur = blank;
